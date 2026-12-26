@@ -1,0 +1,41 @@
+GESTOR DE ASCENSORES — BETA 0.3
+
+NOVEDADES
+- Bienvenida con selección de técnico e inicio de jornada.
+- Registro de informes asociados a una jornada, con cronómetro automático.
+- Motivos de intervención múltiples, atrapamiento y comprobaciones de mantenimiento semestral.
+- Trabajos pendientes visibles durante la jornada.
+- Resumen diario con tiempo efectivo, desplazamiento y una hora automática de pausa comida.
+- Edición de informes y corrección de horarios.
+- Módulo Equipos: clientes, contactos, edificios y ascensores.
+- Ubicación concreta del ascensor y captura opcional de coordenadas GPS (requiere permiso y HTTPS).
+- Buscador dinámico de equipos por matrícula, número, marca, cliente, dirección y ubicación.
+- Selector de idioma español/italiano. Los datos escritos por el usuario no se traducen.
+
+DATOS Y ACTUALIZACIÓN
+- Esta versión conserva la clave de almacenamiento local de Beta 0.1/0.2 para mantener los datos existentes.
+- Aun así, antes de actualizar, exporta una copia JSON desde Copias en la aplicación anterior.
+- Los datos se guardan en el almacenamiento local de Safari/PWA y no se envían a servidores.
+- No borres los datos del sitio ni desinstales la aplicación durante la actualización.
+- GitHub Pages publica los archivos de la aplicación; no subas copias JSON ni datos de clientes al repositorio.
+
+TIEMPOS
+- El tiempo efectivo suma las duraciones de los informes guardados.
+- La pausa comida se registra automáticamente como 1 hora.
+- El desplazamiento es el tiempo de jornada restante después de descontar el tiempo efectivo y la pausa comida.
+- Si el tiempo efectivo supera el tiempo disponible después de la pausa, el desplazamiento se muestra como cero.
+
+NOTAS
+- La geolocalización requiere autorización del usuario y conexión HTTPS.
+- El buscador filtra los equipos mientras se escribe.
+- Se recomienda exportar copias de seguridad con regularidad.
+
+ACTUALIZAR EN GITHUB PAGES
+1. Antes de actualizar, abre Beta 0.2 y exporta una copia JSON desde Copias.
+2. Descarga y descomprime este ZIP.
+3. En el repositorio de GitHub, sube los seis archivos extraídos a la carpeta raíz y acepta reemplazar los anteriores.
+4. Confirma los cambios (Commit changes) y espera a que GitHub Pages termine de publicar.
+5. Abre la dirección de la aplicación en Safari y recarga. Después vuelve a abrir el icono de la pantalla de inicio.
+6. No borres los datos de Safari ni desinstales la aplicación: los registros locales usan la misma clave de almacenamiento para conservar la información de Beta 0.2.
+
+IMPORTANTE: no subas el archivo JSON de copia de seguridad al repositorio público de GitHub; puede contener datos de clientes y edificios.
