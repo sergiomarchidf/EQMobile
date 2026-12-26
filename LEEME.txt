@@ -1,6 +1,6 @@
-EQ MOBILE — BETA 0.6.8
-EQ Elevate: identidad visual inspirada en los ascensores, escáner prioritario
-del técnico y menú Home común. Evolución de Beta 0.6.7.
+EQ MOBILE — BETA 0.6.9
+EQ Elevate · Flujo de trabajo guiado / relevo técnico
+Evolución de Beta 0.6.8 Mobile.
 
 INSTALACIÓN EN GITHUB PAGES
 1. Descomprime el ZIP.
@@ -11,7 +11,7 @@ INSTALACIÓN EN GITHUB PAGES
    LEAFLET-LICENSE.txt, qrcode.js y QR-LICENSE.txt.
 3. Confirma los cambios (commit) y espera a que GitHub Pages complete
    el despliegue. Cierra y abre la PWA; en Safari recarga si sigue
-   apareciendo la versión anterior. Comprueba Beta 0.6.8 en el pie.
+   apareciendo la versión anterior. Comprueba Beta 0.6.9 en el pie.
 4. Esta beta utiliza nuevas claves de almacenamiento local y medios,
    con 300 equipos y datos DEMO. Los datos de versiones anteriores no
    se migran ni se borran físicamente.
@@ -24,6 +24,92 @@ Tecnico2  2000 | Tecnician
 Tecnico3  3000 | Tecnician
 Admin y Assistant comparten permisos de gestión; los otros tres son de
 campo. Los nombres de usuario no distinguen mayúsculas de minúsculas.
+
+NOVEDADES 0.6.9 (prevalecen sobre las notas históricas siguientes)
+- QR inteligente: al identificar un equipo propone una llamada asignada,
+  incidencia pendiente, reparación o mantenimiento semestral según el
+  registro. Otra intervención sigue siendo posible. No acepta una llamada
+  ni crea un borrador hasta que el técnico pulsa la opción correspondiente.
+- Informe guiado en tres pasos. 1. Intervención (equipo, motivo, ticket).
+  2. Trabajo realizado (descripción, comprobaciones, fotos, materiales,
+  componentes y nota interna). 3. Finalización (pendiente/parado, relación
+  de incidencias, firma obligatoria, consentimiento PDF y guardar).
+  Los pasos se pueden consultar y el cierre revalida todos los campos.
+- Si existe borrador, aparece Continuar informe en portada. Al escanear
+  otra máquina se protege ese borrador. Sólo los informes cerrados
+  computan como trabajo efectivo confirmado.
+- Mi ruta muestra hasta tres intervenciones, primero por prioridad y,
+  si se concede GPS, por distancia aproximada en línea recta. Las llamadas
+  asignadas fuera de zona pueden aparecer. Favoritos privados por perfil
+  y hasta 12 equipos recientes.
+- Relevo técnico: incidencias abiertas con referencias, último informe,
+  notas internas, materiales pendientes de compra/instalación y enlace
+  al informe de origen con fotos. Historial de componentes desde informes
+  y registros de instalación: no inventa sustituciones.
+- Contactos del edificio con llamada directa (tel:); indicaciones de acceso
+  editables por gestión. No guardar PIN, contraseñas ni códigos de acceso.
+  Duración orientativa opcional de llamadas (1–720 minutos) en gestión:
+  no modifica los tiempos de jornada.
+- Preparar texto revisa espacios/saltos de línea localmente. Si encuentra
+  palabras sobre pendientes o repuestos muestra sugerencias revisables.
+  Nunca crea diagnósticos ni rellena checks, ni cambia un estado sin
+  acción explícita. Sigue disponible el dictado del dispositivo.
+- Aviso de coincidencias de llamadas/borradores de otros técnicos EN EL
+  REGISTRO LOCAL, sin impedir la intervención autorizada fuera de zona.
+- Notas internas no aparecen en el PDF de cliente. Demo de notas,
+  indicaciones de acceso, componentes y duraciones ficticias.
+- Mantiene datos ficticios (300 equipos), estilo EQ Elevate, bandera
+  italiana, login Mobile, traducción ES/IT, permisos, mapas, calendario,
+  informes, gastos, repuestos, estadísticas y demás módulos existentes.
+
+ANÁLISIS DEL WORKFLOW MINIMALISTA
+Objetivo: que un técnico con poca experiencia tecnológica identifique
+una máquina, sepa qué hacer y termine el registro sin memorizar menús.
+
+A. LLEGAR Y TRABAJAR
+1. Login -> Acciones. Escanear QR es el acceso más visible.
+2. Ficha -> leer el equipo y seleccionar la intervención sugerida.
+   No hay que volver al buscador si el QR ya lo identificó; sí se permite
+   seleccionar otra intervención.
+3. Informe -> completar bloques en orden. El usuario ve sólo uno abierto;
+   los demás muestran su estado y se pueden revisar. El camino
+   recomendado deja el motivo preseleccionado cuando procede.
+4. Firmar y guardar -> regresar a Inicio (o entrega PDF si autorizada).
+   No hay cierre sin las comprobaciones y firma exigidas.
+   El tiempo efectivo se registra sólo al guardar correctamente.
+B. CONTINUAR O BUSCAR
+- Si quedó un informe abierto, Continuar informe desde Acciones.
+- Si no sabe dónde ir, Mi ruta -> tres recomendaciones -> ficha.
+- Si conoce el equipo, buscar en Inicio / favoritos / recientes.
+- Si otra persona intervino antes, ficha -> Relevo técnico -> informe de
+  origen. No hay que recorrer todas las visitas anteriores.
+C. CIERRE DE JORNADA
+- Mi gestión -> Finalizar jornada -> revisar hoja -> corregir si procede
+  -> confirmar. Anular requiere confirmación y mantiene lógica previa.
+
+Decisiones: no añadir botones permanentes a los cuatro accesos operativos.
+Los accesos contextuales aparecen cuando aportan información; el progreso
+no sustituye la verificación técnica. Los estados de una incidencia siguen
+exigiendo cierre explícito. Oficina/Admin mantienen su panel y gestión.
+Los textos nuevos están localizados ES/IT.
+
+PRUEBAS Y LÍMITES
+- Validación de sintaxis JavaScript y nueve baterías automatizadas del
+  flujo y regresiones con DOM, GPS, cámara, medios y mapas simulados;
+  revisión de render HTML, permisos, QR, tiempos, firma y conservación
+  de borrador, aceptación cancelada, incidencias, favoritos, relevo.
+- No se ha ejecutado en iPhone/Android físico. El navegador del entorno
+  de prueba no dispone del ejecutable Chromium; no se ha verificado la
+  interacción táctil real. Se recomienda probar en Safari instalado.
+- PWA local de demostración: no hay backend, autenticación real,
+  sincronización entre teléfonos, notificaciones remotas, IA generativa
+  ni envío automático de correos. El GPS/directorio dependen del permiso
+  local y los servicios externos de conectividad. No usar con datos
+  reales ni como único sistema crítico antes de implantar servidor,
+  seguridad y pruebas de campo. Se respeta el reinicio de datos de cada
+  beta: las claves anteriores permanecen aisladas.
+- La propuesta de texto no es IA de diagnóstico; sólo formatea y muestra
+  palabras clave. Todas las decisiones técnicas deben ser del técnico.
 
 NOVEDADES 0.6.8 (prevalecen sobre las notas históricas siguientes)
 - EQ Elevate: superficies de acero claro, botones redondos inspirados en
