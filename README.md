@@ -1,2 +1,2 @@
-# gestor-ascensores-
-Aplicación personal para gestionar edificios y ascensores
+# eqmobile
+Aplicación personal para gestionar personal, clientes y ascensores
