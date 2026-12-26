@@ -1,835 +1,99 @@
-EQ MOBILE — BETA 0.6.10
-EQ Elevate · Filtros de mantenimiento, navegación por iconos y geografía
-Evolución de Beta 0.6.9 Jornada.
+EQ MOBILE — BETA 0.6.11
+Edición italiana — nueva base de pruebas local
 
-AJUSTE ITALIANO (misma beta 0.6.10)
-- Login y aplicación en italiano por defecto. Ufficio/Assistant y
-  Tecnico1–3 no tienen selector de idioma. Sólo el administrador
-  principal (Admin) puede elegir IT o ES; su elección es independiente.
-- Perfiles DEMO: Admin (Amministratore, 0000), Ufficio (0001), Tecnico1
-  (1000), Tecnico2 (2000), Tecnico3 (3000). Oficina sigue siendo alias
-  de acceso compatible del usuario Ufficio, si no hay conflicto.
-- Traducción al italiano de los datos ficticios predeterminados:
-  fichas, llamadas, informes, averías, materiales, avisos, calendario,
-  presupuesto, firmas DEMO y notas de relevo. Los nombres personales,
-  textos ingresados manualmente y los informes existentes del técnico
-  se conservan literalmente; no hay servicio de traducción externo.
-  Los valores internos de categorías y los IDs no cambian.
-- Mantiene las claves eqmobile.data.0610, eqmobile.media.0610 y sesión
-  0610 de la beta ya instalada; no reinicia ni borra registros.
-- Migración local única de los textos DEMO conocidos. Comprobada con
-  una copia de almacenamiento de 0.6.10 y registros escritos por el
-  usuario; además, 3 perfiles y selector restringido verificados.
-- Se ha comprobado el texto de las principales vistas y la lógica
-  de idioma. No se ha probado físicamente en iPhone.
-- Si se actualiza DESDE 0.6.10, se conserva su base local. Las notas
-  de instalación y datos nuevos de la versión original se refieren
-  a actualizaciones desde betas anteriores.
+INSTALACIÓN
+1. Descomprimir y sustituir TODOS los archivos de la raíz del repositorio GitHub Pages.
+2. Esperar que GitHub Pages termine de publicar; cerrar y volver a abrir la PWA.
+3. Verificar el pie de página: EQ Mobile · Beta 0.6.11.
+4. Si el iPhone aún muestra la versión anterior, abrir la URL en Safari y recargar.
+   No es necesario borrar la app instalada ni limpiar datos de otras versiones.
 
-INSTALACIÓN EN GITHUB PAGES
-1. Descomprime el ZIP.
-2. En la raíz del repositorio gestor-ascensores-, sustituye los TRECE
-   archivos sueltos (sin carpeta):
-   index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png,
-   logo-full.png, logo-symbol.png, LEEME.txt, leaflet.js, leaflet.css,
-   LEAFLET-LICENSE.txt, qrcode.js y QR-LICENSE.txt.
-3. Confirma los cambios (commit) y espera a que GitHub Pages complete
-   el despliegue. Cierra y abre la PWA; en Safari recarga si sigue
-   apareciendo la versión anterior. Comprueba Beta 0.6.10 en el pie.
-4. Esta beta utiliza nuevas claves de almacenamiento local y medios,
-   con 300 equipos y datos DEMO. Los datos de versiones anteriores no
-   se migran ni se borran físicamente.
+PERFILES DE DEMOSTRACIÓN
+Admin             0000  Administración
+Ufficio           0001  Assistant (alias Oficina)
+Tecnico1          1000  Técnico
+Tecnico2          2000  Técnico
+Tecnico3          3000  Técnico
+Commercialista1   9999  Commerciale
 
-PERFILES DE PRUEBA
-Admin     0000 | Admin
-Ufficio   0001 | Assistente (alias Oficina)
-Tecnico1  1000 | Tecnician
-Tecnico2  2000 | Tecnician
-Tecnico3  3000 | Tecnician
-Admin y Assistant comparten permisos de gestión; los otros tres son de
-campo. Los nombres de usuario no distinguen mayúsculas de minúsculas.
+NOVEDADES 0.6.11 (prevalecen sobre cualquier nota histórica)
+- Italiano predeterminado; Admin conserva el selector de idioma. Nuevas etiquetas
+  comerciales/operativas redactadas en italiano; algunas no tienen equivalente
+  español al seleccionar ES. No se traducen textos redactados por el usuario.
+- Admin se llama Admin. La gestión del técnico elimina los accesos duplicados a
+  informes de mejora y la franja «jornada en curso» en pestañas secundarias.
+- Mi perfil: marcar furgón y asignar matrícula. El inventario y los gastos
+  conservan la matrícula original aunque cambie el conductor. Administración:
+  Gestione furgoni, gastos por matrícula/técnico/fecha, inventario, kilometraje.
+- Listas de zona: los técnicos comienzan en Mi zona. Transferencias reversibles
+  de llamadas, mantenimiento del semestre y órdenes de reparación planificadas.
+  Se conserva la trazabilidad; las intervenciones activas con borrador no se
+  transfieren mientras exista trabajo en curso.
+- En generar llamada, «Ascensore fermo» actualiza el estado. Si no se ha escogido
+  técnico, se asigna al de la ruta del equipo parado. Notificación de nueva llamada
+  con enlace a su ficha. La señal de parada no se elimina por cancelar la llamada:
+  requiere confirmar puesta en servicio en informe o desde la ficha de llamada.
+- Ausencias previstas y vigentes del calendario; etiquetas diferenciadas y motivo,
+  inicio, fin y duración en actividad/personal. No se registran diagnósticos.
+- Assistant: no ofrece acceso a mapa de ruta general, conserva mapa operativo
+  y ruta sugerida de llamadas.
+- Admin/Assistant crean órdenes de reparación, seleccionan uno o varios técnicos.
+  El primero en iniciar el informe actúa de responsable. Los colaboradores
+  registran intervalos de trabajo individuales; el informe único conserva sus horas
+  y la suma total. Los tiempos se imputan a cada jornada al cerrar el informe.
+  No se permite guardar mientras haya algún colaborador trabajando. La jornada
+  de un colaborador no puede cerrarse hasta que termine el informe compartido.
+  En caso de reasignación del responsable, se conservan los tiempos ya realizados.
+- Commerciale: tareas por informes pendientes, parados, recambio solicitado o
+  informes de mejora. Abrir una mejora por Commerciale/Admin crea borrador de
+  presupuesto vinculado automáticamente. Se registra la decisión de descarte.
+  Presupuestos con líneas, precios, descuento, condiciones, PDF con logotipo,
+  estados, confirmación, seguimiento y planificación por Assistant. Se vincula la
+  orden existente en lugar de duplicar una incidencia. Consuntivo de coste interno
+  por técnico, materiales, desplazamiento y margen estimado; validación final.
+  Catálogo, proveedores, contratos, agenda de seguimiento, archivo de PDFs/links,
+  mapa de oportunidades, estadísticas y modernizaciones en versión básica local.
+- Se incluyen 300 equipos ficticios, llamadas nuevas, vehículos y recambios,
+  órdenes con múltiples participantes, presupuestos en estados diferentes y
+  ausencia programada. Los registros DEMO no representan instalaciones reales.
 
-NOVEDADES 0.6.10 (prevalecen sobre las notas históricas siguientes)
-- Mantenimientos: tres filtros con contador — Todos, Pendientes y
-  Realizados. Pendientes incluye los que aún están en plazo y los
-  vencidos; Realizados corresponde al semestre vigente. El buscador
-  de palabras clave se combina con el filtro. Técnico ve su ruta;
-  Admin/Assistant la empresa completa.
-- Las cuatro pestañas de cada categoría incorporan iconos y texto,
-  conservando el diseño EQ Elevate y la selección resaltada.
-- Situación de llamadas: provincia, municipio y barrio/zona. Catálogo
-  local de 378 municipios del Lazio: RM 121, FR 91, LT 33, RI 73, VT 60.
-  Para Roma se incorporan los 334 barrios urbanos, 22 rioni históricos
-  y 101 zonas funcionales de la delimitación de octubre de 2026
-  (457 registros con código, agrupados por nombre en el filtro).
-  Los barrios y zonas de los demás municipios, y los nombres locales
-  alternativos de Roma, aparecen automáticamente al registrarlos en
-  las fichas de equipos. No se asignan barrios por inferencia GPS.
-- Autocompletado de direcciones: al escribir a partir de dos caracteres,
-  sugiere hasta doce coincidencias del directorio de equipos, sin
-  consultar Google. Se pueden usar calle, número, municipio o barrio.
-  Agrupa equipos de la misma dirección y municipio, incluso si la
-  capitalización cambia; mantiene separadas direcciones iguales de
-  municipios distintos. Selección táctil o por flechas/Enter.
-  Al seleccionar, filtra los contadores de llamadas, equipos parados,
-  el mapa y la lista de detalle. Quitar filtro restaura la selección
-  territorial. Si no existen equipos registrados en esa zona, 0.
-- Técnicos activos en Operaciones (pantalla inicial de Admin y
-  Assistant), con indicador de jornadas abiertas, tres vistas rápidas
-  y acceso a la lista completa. No aparece para los técnicos.
-- Mantiene Finalizar jornada y Anular jornada en Acciones (pantalla
-  principal de técnico), QR, informes guiados y demás módulos.
-- Nueva clave de prueba: eqmobile.data.0610, medios 0610 y sesión 0610.
-  Como en las otras betas nuevas, carga de nuevo los 300 equipos DEMO;
-  los registros de versiones anteriores permanecen aislados.
+PRUEBAS RECOMENDADAS
+A. Admin: entrar en Operaciones; generar llamada, seleccionar equipo y técnico,
+   activar «Ascensore fermo», guardar. Equipo en listado de parados.
+   Cerrar sesión y entrar como ese técnico: Notificaciones > Visualizza chiamata.
+B. Tec1: Mi gestione > Rapporti di miglioramento > Nuovo rapporto; seleccionar
+   equipo, introducir título/descripción, guardar. Cerrar sesión. Entrar como
+   Commercialista1; abrir el informe. Comprobar el borrador automático.
+   Añadir línea de material/mano de obra y exportar PDF; registrar envío/aceptación.
+   Ufficio: Pianificazione > Lavori da pianificare > seleccionar presupuesto.
+C. Admin: crear reparación con Tecnico1 y Tecnico2. Salir. Tecnico1 > Riparazioni,
+   abrir la orden y comenzar como responsable. Cerrar sesión sin finalizar jornada.
+   Tecnico2 > Riparazioni > Inizia lavoro; después Termina lavoro. Salir.
+   Volver a Tecnico1, completar descripción, decisión de incidentes y firma, guardar.
+   Commercialista1 > Lavori da verificare. Validar y comprobar las horas en el informe.
+D. Técnico: editar Furgone en Mi perfil; añadir gasto y material; cambiar matrícula.
+   Admin/Assistant: Gestione furgoni > seleccionar matrícula anterior y comprobar
+   historial; Gestión de gastos > filtrar por fechas y matrícula.
+E. Transferencia: Técnico1 > Llamadas > Tutta l'azienda > llamada no iniciada de
+   otro técnico > Prendi in carico; devolver desde su ficha. Filtro Mi zona al entrar.
+F. Admin/Assistant: Gestión de personal y actividad; consultar ausencia programada de
+   Tecnico3. Assistant conserva las llamadas y los equipos; no ve Mappa percorso.
 
-FUENTES GEOGRÁFICAS (solo nomenclatura, no mapas ni direcciones externas)
-- Municipios: datos de 01/01/2026, ISTAT vía Tuttitalia:
-  https://www.tuttitalia.it/lazio/27-province/numero-comuni/
-  https://www.tuttitalia.it/lazio/provincia-di-roma/36-comuni/
-  https://www.tuttitalia.it/lazio/provincia-di-frosinone/70-comuni/
-  https://www.tuttitalia.it/lazio/provincia-di-latina/31-comuni/
-  https://www.tuttitalia.it/lazio/provincia-di-rieti/83-comuni/
-  https://www.tuttitalia.it/lazio/provincia-di-viterbo/19-comuni/
-- Roma: Deliberazione A.C. n. 150/2026, Roma Capitale, catálogo
-  I Quartieri di Roma. La nuova mappa della città (pp. 23–31).
-  https://www.comune.roma.it/web-resources/cms/documents/Opuscolo_Quartieri_Roma.pdf
-  https://www.comune.roma.it/web/it/i-quartieri-di-roma.page
-- Las calles se obtienen exclusivamente de las fichas de equipos y,
-  si falta una dirección propia, de su ficha cliente. No pretende ser
-  un callejero universal. Las zonas de los otros 377 municipios dependen
-  de las denominaciones guardadas en el directorio, que puede ampliarse.
-
-PRUEBAS 0.6.10
-- Diez baterías automatizadas (nueve regresiones y nueva prueba
-  de filtros, catálogos, dirección duplicada y diferente municipio,
-  autocompletado, selección de teclado, mapa/lista, iconos, roles,
-  traducciones y acceso a finalizar/anular jornada).
-- Sintaxis JavaScript y caché PWA comprobadas. No se ha verificado
-  la interfaz táctil en dispositivos iPhone/Android reales.
-- No hay sincronización entre dispositivos ni backend; la actividad
-  de técnicos corresponde a la base local de esta beta.
-
-NOVEDADES 0.6.9 (prevalecen sobre las notas históricas siguientes)
-- QR inteligente: al identificar un equipo propone una llamada asignada,
-  incidencia pendiente, reparación o mantenimiento semestral según el
-  registro. Otra intervención sigue siendo posible. No acepta una llamada
-  ni crea un borrador hasta que el técnico pulsa la opción correspondiente.
-- Informe guiado en tres pasos. 1. Intervención (equipo, motivo, ticket).
-  2. Trabajo realizado (descripción, comprobaciones, fotos, materiales,
-  componentes y nota interna). 3. Finalización (pendiente/parado, relación
-  de incidencias, firma obligatoria, consentimiento PDF y guardar).
-  Los pasos se pueden consultar y el cierre revalida todos los campos.
-- Si existe borrador, aparece Continuar informe en portada. Al escanear
-  otra máquina se protege ese borrador. Sólo los informes cerrados
-  computan como trabajo efectivo confirmado.
-- Mi ruta muestra hasta tres intervenciones, primero por prioridad y,
-  si se concede GPS, por distancia aproximada en línea recta. Las llamadas
-  asignadas fuera de zona pueden aparecer. Favoritos privados por perfil
-  y hasta 12 equipos recientes.
-- Relevo técnico: incidencias abiertas con referencias, último informe,
-  notas internas, materiales pendientes de compra/instalación y enlace
-  al informe de origen con fotos. Historial de componentes desde informes
-  y registros de instalación: no inventa sustituciones.
-- Contactos del edificio con llamada directa (tel:); indicaciones de acceso
-  editables por gestión. No guardar PIN, contraseñas ni códigos de acceso.
-  Duración orientativa opcional de llamadas (1–720 minutos) en gestión:
-  no modifica los tiempos de jornada.
-- Preparar texto revisa espacios/saltos de línea localmente. Si encuentra
-  palabras sobre pendientes o repuestos muestra sugerencias revisables.
-  Nunca crea diagnósticos ni rellena checks, ni cambia un estado sin
-  acción explícita. Sigue disponible el dictado del dispositivo.
-- Aviso de coincidencias de llamadas/borradores de otros técnicos EN EL
-  REGISTRO LOCAL, sin impedir la intervención autorizada fuera de zona.
-- Notas internas no aparecen en el PDF de cliente. Demo de notas,
-  indicaciones de acceso, componentes y duraciones ficticias.
-- Mantiene datos ficticios (300 equipos), estilo EQ Elevate, bandera
-  italiana, login Mobile, traducción ES/IT, permisos, mapas, calendario,
-  informes, gastos, repuestos, estadísticas y demás módulos existentes.
-
-ANÁLISIS DEL WORKFLOW MINIMALISTA
-Objetivo: que un técnico con poca experiencia tecnológica identifique
-una máquina, sepa qué hacer y termine el registro sin memorizar menús.
-
-A. LLEGAR Y TRABAJAR
-1. Login -> Acciones. Escanear QR es el acceso más visible.
-2. Ficha -> leer el equipo y seleccionar la intervención sugerida.
-   No hay que volver al buscador si el QR ya lo identificó; sí se permite
-   seleccionar otra intervención.
-3. Informe -> completar bloques en orden. El usuario ve sólo uno abierto;
-   los demás muestran su estado y se pueden revisar. El camino
-   recomendado deja el motivo preseleccionado cuando procede.
-4. Firmar y guardar -> regresar a Inicio (o entrega PDF si autorizada).
-   No hay cierre sin las comprobaciones y firma exigidas.
-   El tiempo efectivo se registra sólo al guardar correctamente.
-B. CONTINUAR O BUSCAR
-- Si quedó un informe abierto, Continuar informe desde Acciones.
-- Si no sabe dónde ir, Mi ruta -> tres recomendaciones -> ficha.
-- Si conoce el equipo, buscar en Inicio / favoritos / recientes.
-- Si otra persona intervino antes, ficha -> Relevo técnico -> informe de
-  origen. No hay que recorrer todas las visitas anteriores.
-C. CIERRE DE JORNADA
-- Acciones (pantalla principal) -> Finalizar jornada -> revisar hoja -> corregir si procede
-  -> confirmar. Anular requiere confirmación y mantiene lógica previa.
-
-Decisiones: no añadir botones permanentes a los cuatro accesos operativos.
-Los accesos contextuales aparecen cuando aportan información; el progreso
-no sustituye la verificación técnica. Los estados de una incidencia siguen
-exigiendo cierre explícito. Oficina/Admin mantienen su panel y gestión.
-Los textos nuevos están localizados ES/IT.
-
-PRUEBAS Y LÍMITES
-- Validación de sintaxis JavaScript y nueve baterías automatizadas del
-  flujo y regresiones con DOM, GPS, cámara, medios y mapas simulados;
-  revisión de render HTML, permisos, QR, tiempos, firma y conservación
-  de borrador, aceptación cancelada, incidencias, favoritos, relevo.
-- No se ha ejecutado en iPhone/Android físico. El navegador del entorno
-  de prueba no dispone del ejecutable Chromium; no se ha verificado la
-  interacción táctil real. Se recomienda probar en Safari instalado.
-- PWA local de demostración: no hay backend, autenticación real,
-  sincronización entre teléfonos, notificaciones remotas, IA generativa
-  ni envío automático de correos. El GPS/directorio dependen del permiso
-  local y los servicios externos de conectividad. No usar con datos
-  reales ni como único sistema crítico antes de implantar servidor,
-  seguridad y pruebas de campo. Se respeta el reinicio de datos de cada
-  beta: las claves anteriores permanecen aisladas.
-- La propuesta de texto no es IA de diagnóstico; sólo formatea y muestra
-  palabras clave. Todas las decisiones técnicas deben ser del técnico.
-
-NOVEDADES 0.6.8 (prevalecen sobre las notas históricas siguientes)
-- EQ Elevate: superficies de acero claro, botones redondos inspirados en
-  botoneras, indicadores de prioridad, panel azul con progreso circular
-  de mantenimiento y tiempos de jornada. Se mantienen las franjas
-  verde, blanco y rojo de la bandera italiana y el logo de bienvenida.
-- Técnico: Escanear QR es el primer acceso operativo, antes de Ruta,
-  Llamadas, Mantenimientos y Reparaciones. Una pulsación solicita la
-  cámara del dispositivo, si está disponible y autorizada. También
-  continúan disponibles entrada de matrícula/enlace y lectura de foto.
-- Al identificar un equipo se abre su ficha, con Crear informe al
-  principio y el equipo preseleccionado. Un borrador de otro equipo
-  no se sobrescribe (se ofrece continuar el informe pendiente).
-  No inicia intervención ni tiempo efectivo simplemente por escanear.
-- Home: desplegable con Inicio, Mi perfil y Cerrar sesión. Las opciones
-  de navegación duplicadas se han retirado de otras pantallas.
-  Se mantiene Volver en subpantallas; el login y el resumen final de
-  jornada conservan sus excepciones. El cierre de sesión no anula una
-  jornada abierta; la confirmación final de jornada se mantiene.
-- Admin/Assistant: mismas prioridades: mapa, Generar llamada y situación
-  de llamadas/equipos. Mismos permisos, rutas, estadísticas, formularios
-  y demás funciones. Nueva estética EQ Elevate sin cambiar la lógica.
-- Pruebas automatizadas: ocho baterías, incluida una nueva para escaneo
-  prioritario, cámara simulada y permisos, apertura de informe con
-  equipo preseleccionado, protección de borradores y menú Home.
-  No se ha comprobado físicamente el aspecto en iPhone ni el acceso
-  real a cámara/GPS; depende del dispositivo y sus permisos.
-- Como antes: PWA local, sin sincronización de registros entre dispositivos
-  ni autenticación segura de empresa. No introducir datos reales hasta
-  implantar servidor, privacidad y copias de seguridad.
-
-NOVEDADES 0.6.7 (prevalecen sobre las notas históricas siguientes)
-- Técnico: Acciones (solo Ruta, Llamadas, Mantenimientos, Reparaciones),
-  Mi ruta, Mi gestión (Crear/Continuar informe, informes de mejora,
-  calendario, gastos, repuestos, notificaciones, perfil y cierre/anulación),
-  Estadísticas. El buscador general está arriba.
-- Admin/Assistant: Operaciones (mapa interactivo y Generar llamada,
-  situación de llamadas y equipos), Planificación, Gestión, Estadísticas.
-  Los repuestos se consultan desde su subpantalla.
-- Se conserva el logo de bienvenida. El encabezado usa tres franjas (verde, blanco y rojo)
-  de la bandera italiana, y la versión consta al pie de cada pantalla.
-- Nuevo informe de servicio: Mi zona / Toda la empresa, Número de ticket,
-  dictado con pulsación para iniciar y otra para detener (si el navegador
-  ofrece reconocimiento; alternativa micrófono del teclado). Firma
-  manuscrita y nombre obligatorios. Copia en edificio no sustituye la firma.
-- Informe de mejora: equipo, título y descripción obligatoria, hasta 4
-  fotografías (12 MB por original, compresión JPEG hasta 450 KB por foto),
-  fecha y autor. Permanece en la ficha y expediente del equipo, no necesita
-  firma ni se computa como intervención efectiva. El autor y los gestores
-  pueden editar o eliminar; los demás técnicos pueden consultarlo.
-- Filtro de prioridades de llamadas combinado con zona y búsqueda.
-- Estadísticas: mantenimiento del semestre, incidencias, equipos parados,
-  críticos, llamadas por estado y evolución de últimos 14 días. Técnico:
-  datos de los equipos de su ruta. Gestores: toda la compañía o un técnico.
-- Datos demo: 300 ascensores, exactamente 100 por cada técnico, con clientes,
-  informes, incidencias, llamadas, repuestos, eventos y gastos ficticios.
-  Las 36 estaciones públicas de metro indicadas en el registro son puntos
-  reales de referencia geográfica, no direcciones de instalaciones
-  reales. Equipos ficticios agrupados por ubicación. Marcadores T1/T2/T3
-  indican número de técnico asignado; pulsar el marcador para ver los equipos.
-  Referencias públicas: fichas de estaciones en Wikipedia (p. ej.
-  https://en.wikipedia.org/wiki/Battistini_(Rome_Metro)
-  https://en.wikipedia.org/wiki/Jonio_(Rome_Metro)
-  https://en.wikipedia.org/wiki/Laurentina_(Rome_Metro)
-  https://en.wikipedia.org/wiki/Anagnina_(Rome_Metro) ).
-- El mapa usa Leaflet y teselas de OpenStreetMap; requiere conexión para
-  cargar cartografía no almacenada. Como antes, esta beta es una PWA local:
-  no sincroniza bases de datos entre móviles/PC ni usa autenticación
-  remota. GPS, micrófono y cámara dependen de permisos/compatibilidad.
-  No utilizar con datos reales de compañía hasta implementar servidor
-  autenticado, privacidad, copias de seguridad y sincronización.
-- Pruebas automatizadas: datos y roles, flujos de informe/firma/dictado,
-  filtros, fotos, gráficos, GPS, incidencias y rutas, registro de jornada,
-  calendario, QR, PDF y traducciones. Mapa y permisos se probaron con
-  simulaciones; pendiente validación visual y física en Safari/iPhone.
-
-NOVEDADES 0.6.6 (sustituyen las reglas anteriores cuando difieren)
-
-1. EQUIPOS CRÍTICOS Y NOTIFICACIONES PERMANENTES
-   Umbral: 3 o más llamadas únicas no canceladas en las últimas 168 horas.
-   Se conservan las reglas de deduplicación de la 0.6.5.
-   Un aviso crítico se mantiene abierto incluso si las llamadas dejan de
-   estar dentro de esa semana. No se elimina manualmente ni se resuelve
-   solo por marcarlo revisado. En la pantalla del técnico aparece en
-   Notificaciones, no como aviso grande en el panel principal.
-   Se muestran los avisos de toda la empresa en Notificaciones, con
-   distinción de los asignados a su ruta. El contador de tareas del técnico
-   incluye solo sus avisos críticos asignados, además de mensajes no leídos.
-   La ficha del equipo y el mapa conservan el indicador crítico.
-   Al seleccionar un equipo crítico para un informe se muestra un aviso
-   emergente. Si la recurrencia actual bajó de 3, indica que persiste un
-   aviso pendiente, sin afirmar que hubo 3 llamadas en la última semana.
-   Para resolverlo se debe guardar un informe con motivo Reparación y
-   'Confirmar reparación del equipo crítico', con confirmación expresa.
-   No pueden quedar incidencias abiertas, equipo parado o rescates abiertos.
-   Resolver el aviso no cierra automáticamente llamadas independientes.
-   Se conserva historial del caso y del informe de resolución. Si se
-   anula o elimina el informe de resolución, se reabre el aviso cuando
-   corresponda. Si se produce una llamada nueva y se cumple el umbral,
-   se abre otro episodio; no se reabre inmediatamente solo por las mismas
-   llamadas ya tratadas. Admin/Oficina conservan el aviso en su panel.
-
-2. PDF DE SERVICIO Y CONSENTIMIENTO DE CORREO
-   Crear informe > Firma del cliente > Entrega del informe por correo.
-   El interruptor está desactivado por defecto. Si se autoriza el envío,
-   se exige una firma con nombre y dos correos válidos: cliente y oficina.
-   El correo del cliente parte de su ficha; el de Elevator Quality se
-   establece en Configuración de Oficina. No se configura ningún correo
-   real automáticamente. Es posible editar los destinatarios antes de guardar.
-   Tras guardar se presenta Informe preparado (No enviado) con 3 opciones:
-   - Descargar PDF de servicio: PDF A4 con referencia, equipo, cliente,
-     técnico, motivos, descripción, comprobaciones, estados, firma
-     vectorial manuscrita y consentimiento. Las fotos permanecen en la
-     app y no se adjuntan automáticamente al PDF.
-   - Compartir PDF: hoja nativa de compartir si el navegador acepta
-     archivos; si no, descargar.
-   - Abrir borrador de correo: cliente en Para y oficina en CC.
-     Adjuntar manualmente el PDF y enviar desde la aplicación de correo.
-   No se puede automatizar el envío ni confirmar una entrega sin servidor
-   de correo autenticado. No se presenta ningún correo como enviado.
-   El PDF de servicio también se puede descargar desde un informe guardado.
-   La firma es manuscrita local, no una firma electrónica certificada.
-
-3. CÁMARA QR
-   Escanear QR > Abrir cámara. Se solicita permiso solo al pulsar.
-   Se prefiere la cámara posterior. Se libera al salir de la pantalla,
-   ocultar la app o detenerla. También puede leerse desde una foto.
-   Se emplea BarcodeDetector si el navegador lo admite; además se
-   incluye un lector local de etiquetas QR generadas por EQ Mobile
-   (modo byte, nivel M) sin servicios de pago. Identifica el enlace de
-   la app y el ID del equipo registrado, sin abrir enlaces desconocidos.
-   El lector local valida el contenido frente a los módulos del código,
-   pero no incorpora corrección completa de errores; una etiqueta
-   borrosa, dañada o con mucha perspectiva podría no reconocerse.
-   Alternativas: cámara nativa del teléfono, matrícula o enlace QR.
-   La cámara real y la compatibilidad con el iPhone aún necesitan prueba.
-
-4. NOTIFICACIONES PUSH (PREPARADAS, INACTIVAS)
-   Service worker con manejadores push y pulsación de notificación,
-   protegidos por una constante desactivada. No se solicita permiso,
-   no se crean suscripciones, ni se contacta con un proveedor push.
-   Para activarlas hará falta configurar un servidor autenticado,
-   gestionar suscripciones y consentimiento, y probar iOS/Android.
-
-5. RUTAS
-   Máximo 5 equipos/paradas por itinerario sugerido o manual.
-   Los avisos que no caben están visibles en la lista, fuera del
-   itinerario actual. El origen GPS no se considera una parada.
-   Al abrir Google Maps se mantienen enlaces por tramos de hasta
-   4 paradas para compatibilidad con navegadores móviles.
-
-6. CALENDARIO
-   Acceso desde ambos paneles y desde Agenda inteligente. Vista mensual
-   con contadores por día, detalle, creación y edición. Motivos:
-   Vacaciones, Cita médica, Baja médica, Visita bienal con inspector,
-   Revisión furgoneta, Visita médica anual, Otros permisos.
-   Fecha/hora de inicio y fin, incluidos eventos de varios días.
-   El técnico crea eventos para sí mismo y edita/elimina los suyos
-   que haya creado; consulta los asignados por Oficina sin modificarlos.
-   Programadores pueden crear, modificar y borrar eventos, y asignarlos
-   a uno o más técnicos. No introducir diagnósticos ni datos médicos
-   detallados; los eventos todavía están en el registro local.
-
-7. EQ ASSISTANT (PROTOTIPO LOCAL)
-   Botón en las pantallas principales. Texto o dictado si el navegador
-   ofrece reconocimiento de voz; puede leer la respuesta si hay síntesis
-   de voz. El reconocimiento del navegador puede requerir Internet y
-   procesar sonido externamente: se pide confirmación.
-   Interpreta comandos sencillos en español/italiano: llamadas pendientes,
-   avisos críticos, mantenimientos, ruta, calendario, informe con plantilla.
-   Oficina también puede preparar llamadas y notificaciones. Abre un
-   formulario para revisión; NO guarda, envía ni modifica automáticamente.
-   Ejemplos:
-     "Qué llamadas tengo pendientes"
-     "Añadir evento revisión furgoneta mañana a las nueve"
-     "Crear informe desde plantilla ajuste de puertas"
-     "Generar llamada DEMO-02-01 motivo Puerta irregular asignar Tecnico2"
-     "Crear notificación Tecnico1 mensaje Revisar ruta"
-   El motor es un intérprete de comandos local, no un modelo de IA real.
-   No usa una clave API, ni chat externo, ni responde de forma abierta.
-   La integración con IA generativa requiere un servidor que proteja
-   credenciales y permisos y está pendiente.
-
-8. OFICINA: CENTRAL DE LLAMADAS
-   Indicadores superiores: pendientes (abiertas no en curso), en curso,
-   realizadas hoy y equipos parados. Botón grande Generar llamada.
-   Admin/Oficina disponen de filtros Municipio y Barrio / zona, cuyos
-   valores se actualizan con las fichas de ascensor. Se puede entrar a
-   cada indicador para ver la lista filtrada. Los seis equipos DEMO
-   incluyen barrios/zonas operativas de Roma (Campo Marzio, Parione,
-   Ponte, Castro Pretorio, San Giovanni). Añadir otros municipios de
-   Lazio en las fichas y aparecerán en los filtros. No realiza una
-   geocodificación de barrios automática.
-
-9. REGISTRO AUTOMÁTICO DE LLEGADA
-   DESACTIVADO por defecto por técnico. Habilitar en Mi perfil > Registro
-   de llegada GPS o desde el informe. Cuando el técnico lo autorice y
-   seleccione un equipo con jornada abierta, se solicita un punto GPS
-   automáticamente, una sola vez por informe/equipo. No hay un seguimiento
-   continuo ni localización en segundo plano. Si se deniega el permiso,
-   se puede volver a intentar sin bloquear el informe.
-   Oficina > Técnicos activos > técnico: última llegada observada,
-   fecha, equipo, precisión, distancia aproximada al equipo y enlace Maps.
-   Se incluye en Recorridos GPS locales y se conserva 7 días; al descartar
-   borrador o anular jornada se elimina el punto asociado. Las posiciones
-   se pueden borrar con los puntos GPS de la jornada. No es una prueba de
-   presencia física ni se sincroniza entre dispositivos. No se pide GPS
-   a los perfiles de Oficina al crear informes administrativos.
-
-10. VALIDACIÓN 0.6.6
-   Pasaron seis suites internas: regresión base, GPS, mapa, operaciones de
-   0.6.5, incidencias/rutas de 0.6.5.1 y funciones nuevas. Se comprobó un
-   QR generado por la biblioteca real (matriz, raster y giro), rechazo
-   de imagen vacía, permisos y liberación de cámara simulados, umbral
-   exacto 3 y persistencia, resolución/anulación y nueva recurrencia,
-   calendario/roles, asistente sin escritura automática, PDF A4 y firma
-   vectorial (renderizado y extracción de texto), consentimiento GPS,
-   rechazo de respuestas GPS obsoletas, filtros, rutas y traducción.
-   Falta prueba en navegador real, cámara GPS física, compartir PDF y
-   borrador de correo reales en cada plataforma. No es una versión
-   productiva: los perfiles, contraseñas y datos siguen siendo locales
-   y de prueba. No introducir datos personales reales antes de diseñar
-   autenticación, permisos y almacenamiento centralizados.
-
-NOVEDADES 0.6.5.1
-1. REFERENCIAS PERMANENTES DE INFORME.
-   Formato: R-2026-003-000A (ejemplo). A: atrapamiento; R: reparación;
-   M: mantenimiento semestral; L: llamada; V: visita de control. En informes
-   con varios motivos se toma el primero de ese orden de precedencia.
-   Año del cierre, código interno estable del técnico (3 caracteres) y
-   contador base 36 de 4 caracteres (hasta 1.679.615 informes por técnico
-   y año en un registro local). El código no cambia al editar un informe;
-   los contadores no se reutilizan al anular o borrar informes guardados.
-   Las referencias se pueden buscar desde el panel principal.
-   La unicidad solo está garantizada dentro del registro local de esta
-   instalación. Una futura base compartida deberá garantizarla globalmente.
-
-2. EXPEDIENTES DE INCIDENCIA.
-   Marcar Pendiente o Equipo parado abre un expediente INC asociado a
-   ese informe, salvo que se elija continuar una incidencia existente.
-   Para cada incidencia abierta del equipo se puede elegir No vincular,
-   Continuar incidencia o Cerrar incidencia. El cierre exige motivo
-   Reparación y una confirmación expresa al guardar el informe.
-   Un informe sin vínculo no cierra expedientes previos. Un equipo puede
-   tener varias incidencias simultáneas; resolver una no resuelve las otras.
-   Si otra incidencia mantiene el equipo parado, el equipo sigue rojo.
-   Los informes quedan enlazados en el expediente y sus fichas; se conserva
-   el historial de incidencias resueltas. Al cerrar todas las incidencias
-   relacionadas con una llamada se actualiza también dicha llamada.
-   La anulación de jornada elimina sus propios enlaces e informes y
-   restaura las llamadas modificadas durante ella cuando corresponda.
-   Puede comprobarse en el equipo DEMO de Piazza della Repubblica:
-   tiene dos incidencias distintas (puertas e iluminación).
-
-3. LLAMADAS Y RUTA SUGERIDA.
-   Normal por defecto (verde), Prioritaria (ámbar), Urgente (rojo).
-   Una llamada de rescate fuerza Urgente. Se conserva el estado de
-   aceptación/asignación independiente de la prioridad.
-   Llamadas > Ruta sugerida, en ambos roles. Técnicos: sus llamadas
-   asignadas por defecto; también Toda la empresa y Sin asignar.
-   Oficina: selecciona un técnico y sus llamadas; puede ver otras vistas.
-   Agrupa llamadas abiertas de un mismo equipo en una parada; lista,
-   marcadores y ruta se actualizan con filtros de prioridad, orden y radio
-   (5, 10, 25, 50 km o sin límite). El orden inicial coloca urgentes primero.
-   Puede usar la posición GPS del dispositivo; Oficina puede elegir la
-   última posición registrada localmente o una ficticia DEMO.
-   La cercanía y distancias se calculan en línea recta, no por carreteras
-   ni tráfico. Se pueden ajustar/apartar paradas en el itinerario y abrir
-   los tramos en Google Maps para navegación real.
-   Las llamadas sin coordenadas permanecen visibles en la lista, pero
-   no en el itinerario. No hay costes API adicionales en esta beta.
-   Tecnico2 tiene tres nuevas llamadas DEMO en lugares públicos de Roma:
-   Popolo (rescate simulado), Zanardelli (prioritaria) y Spagna (normal).
-   No son avisos ni equipos reales.
-
-4. BUSCADOR GLOBAL EN EL MAPA.
-   Mapa de ruta > Equipos en el mapa. Buscar por matrícula, sobrenombre,
-   ubicación, cliente, dirección, marca o modelo. Si el equipo está fuera
-   de la zona o filtro, seleccionarlo cambia la vista a toda la empresa
-   y centra ese equipo; las coordenadas ausentes se señalan en la lista.
-   En Ruta sugerida solo se muestran los equipos de llamadas filtradas.
-
-5. RECORRIDO GPS LOCAL.
-   Técnico > Mi recorrido: durante jornada abierta, pulsar Registrar
-   punto GPS, elegir motivo y autorizar ubicación. No se registra
-   automáticamente ni en segundo plano. Máximo 60 puntos por jornada,
-   conservación local de 7 días (depuración al abrir la app y durante
-   el uso); se puede borrar los puntos de la jornada. Anular la jornada
-   elimina sus puntos. No calcula distancia recorrida ni se presenta
-   como seguimiento en directo. La línea conecta puntos registrados.
-   Admin/Oficina > Recorridos GPS: seleccionar técnico, fecha y Registro
-   local o Ruta DEMO. La simulación se identifica claramente.
-   Las posiciones son visibles solo en ese mismo registro/navegador.
-   No se transmite ubicación automáticamente a Oficina ni se sincroniza
-   entre teléfonos. El navegador requiere permiso de GPS y HTTPS.
-
-6. ACTIVIDAD Y CONTADORES.
-   Técnico activo = jornada abierta, independientemente de que haya
-   cerrado sesión. Terminar/anular jornada lo deja inactivo; durante
-   revisión se indica el estado correspondiente. Administración puede
-   distinguir el estado de la sesión local del de la jornada.
-   En el panel del técnico, contador rojo de llamadas = llamadas abiertas
-   asignadas a ese técnico, no sin asignar. Reparaciones e indicadores
-   de mantenimiento y equipos parados se limitan a sus equipos.
-   Las alertas críticas de recurrencia siguen siendo corporativas,
-   independientes de estos contadores de tareas asignadas.
-
-7. COMPROBACIONES.
-   Pasaron cinco suites internas: GPS de ficha, regresión general,
-   mapa con Leaflet simulado, novedades 0.6.5 y nuevos flujos 0.6.5.1
-   (códigos, dos incidencias abiertas, cierre explícito, reversión al
-   anular, prioridad, rutas y filtros, buscador, permisos GPS, puntos,
-   técnico activo tras cerrar sesión, separación local/DEMO y traducción).
-   Aún falta prueba real con Safari/iPhone, permiso GPS físico y descarga
-   de los mapas. No se debe utilizar como sistema productivo ni para
-   decisiones de emergencia; es una beta de prueba sin servidor común.
-
-NOVEDADES 0.6.5
-1. ALERTAS DE RECURRENCIA
-   0-1 llamada: normal (sin etiqueta adicional).
-   (Regla histórica anterior a 0.6.6: 2-3 Atención; 4 o más Crítico.)
-   En 0.6.6: 2 Atención; 3 o más Crítico.
-   Se consideran llamadas recibidas en las últimas 168 horas, no los
-   informes. Se incluyen llamadas abiertas, activas, asignadas y cerradas.
-   Se excluyen llamadas canceladas, fuera de plazo, futuras y duplicados
-   de un mismo número de orden de servicio no vacío para el mismo equipo.
-   No se supone que dos avisos sin número de orden sean duplicados.
-   Las alertas se muestran en el panel principal de ambas categorías y en
-   Notificaciones, buscador, ficha, historial de recurrencia, agenda y mapa.
-   Un aviso crítico tiene episodio único mientras se mantenga el umbral.
-   El programador puede marcarlo como revisado sin eliminar su estado.
-   Desde 0.6.6, el episodio solo se cierra mediante la reparación
-   confirmada: se conserva su historial. El mapa añade un aro rojo al marcador, sin alterar el
-   triaje operativo; equipo parado o rescate tiene prioridad inmediata.
-   Los avisos son locales dentro de la app, no notificaciones push.
-
-2. AGENDA INTELIGENTE
-   Recomendaciones de intervenciones, priorizadas por urgencia operativa,
-   recurrencia, planificación, mantenimientos vencidos y cercanía si se
-   autoriza GPS. No calcula rutas de carretera ni toma decisiones de
-   seguridad. Oficina puede planificar una visita por equipo, fecha y
-   técnico; un técnico puede ver sus visitas aunque el equipo sea de
-   otra zona. Cerrar un informe en el mismo equipo, fecha y técnico puede
-   completar una visita pendiente automáticamente. Anular esa jornada
-   o eliminar el informe devuelve la visita vinculada a pendiente.
-   Existe opción manual de marcar visita realizada, que no sustituye la
-   creación del informe o las comprobaciones semestrales.
-
-3. QR
-   Ficha de equipo > Código QR: etiqueta real, imprimible y descargable
-   en SVG. Codifica URL de la PWA con el ID del equipo. No contiene PIN
-   ni datos personales. Tras iniciar sesión, abre la ficha si el equipo
-   existe en ese registro local. También hay Escanear QR > matrícula
-   o enlace. Si el navegador ofrece BarcodeDetector, permite leer un
-   QR desde una foto/cámara; si no, escanear con la cámara nativa del
-   móvil y abrir el enlace. En iOS el navegador abierto por la cámara
-   puede no compartir el almacenamiento del icono PWA. No se garantiza
-   el escaneo integrado en todos los dispositivos.
-
-4. EXPEDIENTE TÉCNICO
-   Cronología de llamadas recibidas, aceptadas y finalizadas, informes,
-   repuestos, compra, instalación y episodios críticos. Registro de
-   creación, edición o eliminación con fecha y responsable, limitado a
-   1500 eventos; se muestran cambios de estados, cantidades y asignaciones.
-   El historial de modificaciones es local, no es una auditoría inalterable.
-   Anular jornada elimina también los eventos propios de esa jornada y
-   devuelve las visitas completadas por los informes anulados a pendientes.
-   Se conserva historial técnico y los registros independientes ajenos.
-
-5. INFORMES MÁS RÁPIDOS
-   Últimos tres informes consultables antes de guardar. Plantillas de
-   intervención editables (las genéricas no afirman que se ejecutaron
-   comprobaciones). Los programadores pueden compartir sus propias
-   plantillas con perfiles del registro local. Dictado si el navegador
-   ofrece reconocimiento de voz, previa confirmación; si no, utilizar
-   micrófono del teclado. El servicio de voz del navegador puede requerir
-   Internet y procesamiento externo. No se graba audio en EQ Mobile.
-   Campo de componentes sustituidos/instalados, fotos etiquetadas Antes
-   o Después y firma manuscrita opcional con nombre, en el informe.
-   La firma es una conformidad local, no una firma electrónica certificada.
-   La opción Cliente conforme/Copia en edificio mantiene su exclusión
-   mutua y oculta la firma. Los tiempos y fotos anteriores se conservan.
-
-6. DOCUMENTACIÓN TÉCNICA
-   Programadores: adjuntar hasta seis documentos por equipo, de máximo
-   5 MiB por archivo PDF, JPEG o PNG. Se almacenan localmente en IndexedDB
-   dentro del presupuesto compartido de 80 MiB para medios, no se envían
-   a servidor. Los técnicos pueden abrir/descargar los documentos.
-   No se comprueba la validez técnica de un manual o esquema.
-
-7. PANEL DE OFICINA Y ESTADÍSTICAS
-   Indicadores pulsables de actividad, equipos parados, llamadas abiertas,
-   trabajos del día y avisos. Lista de actividad local por técnico.
-   Estadísticas descriptivas por técnico, fecha, cliente y equipo.
-   Las horas de jornada se muestran de hojas confirmadas; al elegir cliente
-   o equipo, se muestran los tiempos de informes cerrados de ese filtro,
-   sin adjudicarles los desplazamientos o pausas. Consultas de frecuencia
-   de llamadas y estado de mantenimiento. No se califica automáticamente
-   al personal. La Consulta técnica permite localizar el estado y los
-   últimos trabajos en los registros locales, sin IA generativa externa.
-
-8. RECURSOS LOCALES
-   - Stock de furgonetas: nombre, referencia, técnico, cantidad. Técnico
-     gestiona su propio stock; Oficina gestiona el de todos.
-   - Vehículos: matrícula, modelo, técnico asignado, kilometraje,
-     próxima revisión, último mantenimiento y gastos recientes.
-   - Presupuestos: cliente/equipo, concepto, descripción, importe y
-     estado editable. Registro local; no genera factura ni envía presupuesto.
-   - Material solicitado: fecha de compra y posterior instalación
-     confirmada, vinculada al informe; el stock se controla manualmente.
-   - Vista de cliente (solo programadores): previsualización del resumen
-     de equipos y trabajos, no es un portal en Internet ni realiza envíos.
-
-9. MODO SIN CONEXIÓN
-   PWA y librerías locales se precargan con el service worker cuando el
-   despliegue ha cargado por completo. Se puede consultar el registro
-   y cubrir informes localmente sin cobertura. Indicador de desconexión.
-   Las imágenes de mapa y Google Maps no están disponibles sin conexión,
-   ni se precargan mapas públicos. El dictado también puede requerirla.
-   Todavía no hay sincronización entre dispositivos, cola central de
-   cambios, usuarios autenticados en servidor ni portal compartido.
-   Los indicios de averías recurrentes son reglas, no un modelo predictivo.
-   Usar solo datos ficticios hasta implementar la infraestructura segura.
-
-DATOS DE DEMOSTRACIÓN
-3 clientes y 6 equipos ficticios con coordenadas públicas de Roma,
-1 mantenimiento, 2 reparaciones y 2 informes de aviso ficticios.
-9 llamadas totales: equipo DEMO-02-01 (Piazza Navona) tiene 5 avisos
-y equipo DEMO-03-02 (Piazza di San Giovanni in Laterano) tiene 4.
-El equipo DEMO-03-01 está parado. Además: una visita planificada,
-un material en stock, un vehículo y un presupuesto ficticios.
-Las fechas se calculan respecto al reloj del dispositivo al iniciar
-por primera vez la beta; los registros son exclusivamente de prueba.
-No se crean jornadas reales ficticias ni gastos simulados.
-
-PRUEBA RECOMENDADA
-Admin: Equipos críticos > elegir Ascensor 1 · Olivo > marcar revisado.
-Comprobar que conserva el indicador crítico; abrir historial de recurrencia.
-Técnico2: Agenda inteligente > Mi zona > Ascensor 1 · Olivo > Expediente.
-Desde su ficha: Código QR > guardar o imprimir > escanear (o introducir
-DEMO-02-01 en Escanear QR). Crear informe, usar plantilla, adjuntar foto,
-clasificar Antes/Después y, opcionalmente, firmar. Cerrar el informe.
-Volver a Agenda y comprobar la visita planificada completada.
-Mapa de ruta > Toda la empresa > Equipos críticos.
-Admin: Estadísticas, Recursos y Gestión comercial.
-
-VALIDACIÓN 0.6.5
-Comprobación de estructura HTML, sintaxis JS y service worker, manifiesto,
-regresiones de jornadas, fotos (compresión JPEG), GPS y mapa simulado.
-Pruebas de lógica y flujos nuevos: límite 3/4, repetidos, cancelados,
-caducidad y episodios críticos; ambos roles y filtros; QR generado y
-descodificado independientemente con ZXing; enlace y apertura tras login;
-agenda y visita fuera de zona, cierre/recuperación al anular; plantillas,
-metadatos de firma, documentos con IndexedDB simulado, control de recursos,
-instalación de repuesto, auditoría, estadísticas y traducciones.
-La cámara real, captura manuscrita táctil, dictado, descarga/impresión,
-cartografía en vivo, comportamiento offline del navegador y Safari/PWA
-en iPhone requieren prueba en dispositivo. No se ha desplegado en GitHub.
-
-LICENCIAS
-Leaflet: LEAFLET-LICENSE.txt.
-QRCode for JavaScript, Kazuhiko Arase: QR-LICENSE.txt (MIT, versión
-adaptada para Node de qrcode-terminal con licencia de distribución).
-Se mantienen las condiciones de la cartografía OSM y enlaces Maps.
-
-
-FUNCIONES CONSERVADAS DE BETAS PREVIAS
-
-NOVEDADES 0.6.4 — MAPA DE RUTA
-1. Pantalla principal > Mapa de ruta (técnicos y programadores).
-   Mapa interactivo Leaflet 1.6.0 con cartografía OpenStreetMap, zoom,
-   desplazamiento y marcadores de estado operativo (verde, ámbar, rojo).
-   En grupos de equipos con idéntica coordenada, el marcador indica el
-   número de equipos y el estado de mayor prioridad; el desplegable
-   permite seleccionar el equipo individual. La ficha y el enlace Maps
-   conservan la ubicación guardada en el equipo.
-2. Filtros: toda la empresa / mi zona o zona seleccionada por programador,
-   y todos los equipos / mantenimientos pendientes / reparaciones
-   pendientes / llamadas abiertas / equipos parados.
-   Las ubicaciones sin coordenadas se muestran en una lista aparte.
-3. Mi ubicación: captura puntual del GPS con permiso del usuario.
-   No hay seguimiento en segundo plano ni guardado de esta posición
-   temporal en los registros de técnicos.
-4. Itinerario de ruta: sugerencia entre equipos pendientes y localizados
-   del filtro actual, por prioridad operativa y distancia en línea recta
-   (desde GPS, equipo seleccionado o primer candidato si no hay origen).
-   Permite añadir, ordenar y retirar paradas manualmente. El itinerario
-   es provisional, no calcula tiempos ni distancias de conducción.
-   Google Maps calcula la ruta real al abrir el enlace. Si hay más de 4
-   destinos, se divide en tramos para respetar el límite de puntos
-   intermedios de los navegadores móviles. Algunos clientes de Google
-   Maps no admiten puntos intermedios.
-5. Exportar ubicaciones KML: descarga los puntos visibles del filtro, con
-   nombre, matrícula y dirección. Es un archivo que se puede importar
-   manualmente en Google My Maps u otro visor KML. No crea una lista
-   automáticamente en una cuenta de Google.
-6. Se añade dirección individual opcional en la ficha del equipo para
-   que se puedan asignar direcciones diferentes a equipos del mismo
-   cliente. Sigue disponible la captura/edición GPS para ambos perfiles.
-7. Registros DEMO: 3 clientes ficticios, 6 equipos ficticios, un informe
-   de mantenimiento, dos informes de reparación (uno con equipo parado)
-   y dos llamadas ficticias, una asignada y otra sin asignar.
-   Se han utilizado seis puntos públicos de Roma, NO representan
-   instalaciones reales, no deben usarse para intervenciones:
-   Técnico1: Piazza del Popolo
-   Técnico2: Piazza Navona, Via Giuseppe Zanardelli, Piazza di Spagna
-   Técnico3: Piazza della Repubblica, Piazza di San Giovanni in Laterano
-
-   Fuentes de las coordenadas públicas: Turismo Roma.
-   https://turismoroma.it/en/places/piazza-del-popolo
-   https://turismoroma.it/en/node/180308
-   https://www.turismoroma.it/en/node/52177
-   https://www.turismoroma.it/en/places/pstop-piazza-di-spagna
-   https://www.turismoroma.it/it/luoghi/piazza-della-repubblica
-   https://www.turismoroma.it/en/places/piazza-san-giovanni-laterano
-
-MAPAS Y COSTES
-No hay API de pago ni clave de Google Maps. El mapa base necesita
-conexión a Internet y se solicita a los servidores públicos de OSM
-solo durante el uso interactivo; no se descargan mapas para uso offline.
-Su disponibilidad es de mejor esfuerzo. Para un despliegue de uso
-empresarial intensivo habrá que evaluar un proveedor adecuado.
-Leaflet va incluido con su licencia BSD de dos cláusulas.
-https://operations.osmfoundation.org/policies/tiles/
-https://developers.google.com/maps/documentation/urls/get-started
-Si falla la cartografía, las listas y enlaces siguen funcionando;
-los enlaces externos también requieren disponibilidad de su servicio.
-
-NOVEDAD 0.6.3.1 — GPS POR EQUIPO
-   En la ficha de cualquier ascensor, tanto técnicos como programadores
-   pueden pulsar Añadir/Cambiar ubicación, capturar el GPS del dispositivo
-   y revisar las coordenadas antes de Guardar ubicación. Si el GPS no está
-   disponible, se admiten coordenadas manuales en grados decimales.
-   El botón pequeño Maps abre Google Maps con la posición guardada.
-   También está disponible en la sección Ficha técnica. Se registra la
-   fecha, usuario y precisión estimada si la captura procede del GPS.
-   Se solicita ubicación solo al pulsar Capturar ubicación GPS. No se
-   realiza seguimiento en segundo plano. La precisión depende del
-   dispositivo; dentro de edificios o fosos puede ser insuficiente.
-   Se conservan las demás funciones de 0.6.3.
-   Pruebas internas: permisos de ambos perfiles, validación de
-   coordenadas, captura simulada, error de permiso, enlace Maps,
-   conservación de datos y prueba de regresión de 0.6.3. Falta prueba
-   real de GPS y Maps en el iPhone.
-
-NOVEDADES 0.6.3
-1. AVISO DE HOJAS.
-   Solo en la pantalla principal de Admin / Oficina, si alguna hoja confirmada
-   necesita revisión. Pulsar para abrir la lista y revisar la hoja.
-
-2. ANULAR JORNADA.
-   Debajo de Finalizar jornada. Requiere confirmación. Elimina la jornada
-   activa, su borrador, informes cerrados, fotos, repuestos de esos informes
-   y gastos asociados a la jornada. Si una llamada fue aceptada, cancelada o
-   cerrada en esa jornada, recupera su estado anterior cuando no haya sido
-   editada después por otra sesión. No elimina las llamadas creadas por
-   Oficina, los datos ajenos ni la foto de perfil. Vuelve al login.
-   Esta operación es irreversible en la beta local.
-
-3. FOTOGRAFÍAS.
-   Hasta 4 imágenes por informe. Original de hasta 12 MiB por foto,
-   convertido a JPEG de hasta 1600 px en su dimensión mayor y 450 KiB;
-   miniatura independiente de hasta 240 px y 40 KiB. Las miniaturas se
-   abren a mayor tamaño en una pantalla completa. El dispositivo debe
-   poder decodificar el formato original: JPEG/PNG/WebP son recomendados;
-   HEIC depende de la compatibilidad del navegador. La imagen se guarda
-   comprimida, no se conserva el original. La foto de perfil usa hasta
-   512 px y 120 KiB (miniatura: 128 px). El presupuesto total de fotos y
-   miniaturas almacenadas es de 80 MiB por instalación. Se utiliza
-   IndexedDB para no saturar el almacenamiento de los datos de texto.
-   Las fotos se consultan dentro de la app; la hoja PDF de jornada no
-   contiene las imágenes. No se envían a ningún servidor.
-   Los adjuntos huérfanos se depuran al eliminar su registro y en revisiones
-   posteriores; se conservan los adjuntos todavía referenciados.
-
-4. REPUESTOS.
-   Cada solicitud enlaza con su informe de origen. Compra confirmada
-   guarda automáticamente la fecha. Una compra ya registrada no se cambia
-   por otro clic. Si el programador edita el texto del material solicitado,
-   se considera una nueva solicitud y vuelve a pendiente de compra.
-
-5. FILTROS DE ÁREA.
-   Llamadas, Reparaciones, Equipos parados: Toda la empresa / Mi zona.
-   La zona son los equipos actualmente asignados al técnico, no el GPS ni
-   quién creó el informe. Llamadas abre inicialmente Toda la empresa para
-   que se vean también llamadas asignadas fuera de ruta; Reparaciones y
-   Equipos parados abren inicialmente Mi zona para técnicos.
-   Admin/Oficina pueden filtrar por la zona de cualquiera de los técnicos.
-   Los filtros conservan el buscador.
-
-6. FOTO DE PERFIL.
-   Subir/cambiar/quitar desde Mi perfil del técnico (también en su ficha
-   de personal para Admin/Oficina). Se muestra miniatura y vista ampliada.
-
-7. MANTENIMIENTO SEMESTRAL.
-   Un indicador separado del triaje operativo aparece en las listas y
-   fichas de ascensor. Verde: realizado en el semestre actual.
-   Ámbar: pendiente antes del vencimiento. Rojo: se cerró el semestre previo
-   sin una revisión y el actual sigue pendiente. Los ciclos son enero-junio
-   y julio-diciembre, según fecha local. Al hacer el mantenimiento actual
-   el indicador vuelve a verde; la ficha indica si el periodo anterior
-   quedó sin completar. Los equipos recién registrados comienzan a
-   controlarse desde el semestre de alta.
-   Se conservan 3 clientes y 6 equipos de ejemplo, con fechas ficticias
-   y un informe semestral ficticio para probar los tres colores. No se
-   simulan jornadas ni gastos de técnicos como si fueran reales.
-
-8. GASTOS.
-   Técnicos: Gastos > Añadir gasto > Furgoneta, importe de combustible
-   (euros) y kilometraje del odómetro (km enteros). Registro con fecha
-   automática, vinculada a la jornada abierta. Cada técnico ve los suyos.
-   Programadores: Gestión de gastos, listado de toda la empresa con
-   fecha, técnico, importe y kilometraje; buscador, total y edición/borrado
-   de registros. Al editar se conserva la fecha original.
-
-DATOS, SEGURIDAD Y ALCANCE
-La Beta 0.6.6 empieza con un registro local independiente y limpio, con
-los datos DEMO indicados. No importa ni borra físicamente datos ni
-fotos de versiones anteriores. No se recomienda usar datos reales
-hasta implementar almacenamiento y autenticación compartidos. El logo, colores, nombres
-y contraseñas de la versión anterior se mantienen. No hay servidor compartido:
-no se sincronizan los equipos, llamadas ni fotos entre teléfonos u ordenadores.
-Las contraseñas son de demostración sin cifrar. No utilizar información
-personal real ni imágenes de intervenciones reales en esta fase.
-
-VALIDACIÓN
-En 0.6.4 pasaron los tests de lógica previos y de GPS, además de
-pruebas de filtros, marcadores agrupados y ciclo de vida de mapa con
-Leaflet simulado, edición y prioridad de itinerario, enlaces por tramos,
-KML y traducción italiana. No se ha comprobado el mapa en navegador
-real ni la descarga de cartografía en vivo: falta validación en iPhone.
-En versiones previas se comprobó sintaxis de JS, estructura HTML y manifiesto, pruebas internas
-de flujos (roles, avisos, anulaciones con registros y llamadas, filtros,
-gastos, estado de mantenimiento, compras, fotos y perfil), compresión
-JPEG con biblioteca de canvas, persistencia simulada con IndexedDB y
-traducción básica al italiano. Falta prueba de Safari/iPhone real y del
-selector de imágenes del dispositivo. También falta prueba en múltiples
-dispositivos, que se abordará en fases siguientes.
+LIMITACIONES DE BETA
+- Esta compilación reinicia los datos de demostración en claves 0611, aisladas de
+  las versiones anteriores. No importa ni borra las claves anteriores.
+- PWA local sin servidor; cambiar de usuario EN EL MISMO dispositivo permite
+  probar las funciones compartidas. No sincroniza distintos móviles ni PCs.
+  Los PIN y controles de roles son de demostración, no seguridad de producción.
+  No se recomienda guardar datos reales, información médica detallada ni
+  información confidencial hasta incorporar servidor y permisos reales.
+- No envía automáticamente mensajes, presupuestos, facturas fiscales ni
+  notificaciones push. Registrar envío/aceptación es una acción manual.
+- La cartografía utiliza los mapas externos existentes, con conexión a Internet;
+  no hay garantía de disponibilidad de servicios externos.
+- Pruebas ejecutadas: sintaxis JS, escenarios automatizados de login y roles,
+  filtros, transferencia, llamadas/paradas, reparación compartida, cierre,
+  gastos e inventario por matrícula, aprobación/planificación, cálculo por técnico,
+  PDF válido con logotipo y almacenamiento de documentos. No se pudo arrancar
+  Chromium en el entorno de ejecución; falta revisión física de Safari/iPhone,
+  cámara, interacción visual y actualización real de PWA.
