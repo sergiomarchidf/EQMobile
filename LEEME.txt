@@ -1,4 +1,4 @@
-EQMobile — Beta 0.4
+EQMobile — Beta 0.5.1 corregida
 
 INSTALACIÓN / ACTUALIZACIÓN
 1. Haz primero una copia de seguridad desde la app si ya tienes datos.
@@ -28,4 +28,40 @@ NOTAS IMPORTANTES
 - Las coordenadas solo se consultan con permiso del usuario. Los consejos de proximidad son orientativos.
 - Los tiempos de desplazamiento son el tiempo de jornada restante tras descontar informes efectivos y una hora fija de comida.
 - La app guarda datos localmente. Exporta copias JSON periódicamente.
-- La Beta 0.4 requiere pruebas de uso real. Revisa especialmente actualización de datos, asignación de llamadas, informes y cronómetros antes de depender de ella en trabajo.
+- La Beta 0.5 requiere pruebas de uso real. Revisa especialmente actualización de datos, asignación de llamadas, informes y cronómetros antes de depender de ella en trabajo.
+
+NOVEDADES BETA 0.5
+- Al finalizar jornada se guarda una hoja diaria dentro de EQMobile con tiempos totales e individuales y relación de informes.
+- Desde la hoja diaria y «Mi perfil» se puede abrir una versión imprimible y usar Imprimir > Guardar como PDF en iPhone.
+- Cabecera con el nombre de pila del técnico y acceso a «Mi perfil».
+- «Mi perfil» reúne datos personales locales, notificaciones y hojas de jornada anteriores.
+- Programadores pueden crear notificaciones y asignarlas a un técnico; el contador rojo muestra notificaciones no leídas.
+- Los informes guardan el técnico que los realizó y la fecha; la ficha del equipo muestra el historial de trabajos de todos los técnicos presentes en esta instalación.
+- Ficha del equipo separada en información general y ficha técnica desplegable, con campos adicionales de motor, cables, diámetro, foso y techo reducidos.
+- Los programadores pueden asignar equipos a técnicos. Al iniciar jornada, EQMobile crea una tarea semestral si el equipo asignado no tiene revisión completada en los últimos seis meses.
+- El informe incluye «Equipo parado» y motivo obligatorio.
+- Buscador y sección de equipos parados disponibles para técnicos.
+- Triaje verde/naranja/rojo con prioridad automática y posibilidad de ajuste manual por programador.
+
+LIMITACIONES DE ESTA BETA
+- Por limitaciones de Safari/iOS, la aplicación no puede crear y guardar silenciosamente un archivo PDF en su carpeta privada. EQMobile conserva la hoja diaria dentro de sus datos locales y abre una vista lista para imprimir; en el menú de impresión de iPhone se puede guardar como PDF o compartir.
+- Esta versión sigue siendo local en cada navegador/dispositivo. Los técnicos no comparten datos entre teléfonos automáticamente. Para perfiles realmente separados y sincronización multiusuario se necesitará un servidor/base de datos con autenticación.
+- El estado de triaje es una ayuda organizativa y no sustituye los procedimientos técnicos, de seguridad ni las decisiones del responsable.
+
+
+CORRECCIONES BETA 0.5.1
+- Corregido el fallo de apertura de «Crear informe»: se eliminaron envoltorios recursivos que impedían renderizar el formulario y guardar el informe.
+- El formulario conserva ahora los campos del borrador (incluidos repuestos y equipo parado) al navegar o reabrirlo.
+- Añadida navegación global persistente «Inicio» y «Volver».
+- Admin puede borrar fichas de clientes, equipos e informes, además de editar los registros desde sus pantallas.
+- El buscador del perfil Técnico limita los resultados a equipos asignados; se añaden accesos a clientes y equipos del perfil.
+- El control semestral se calcula por periodos naturales: enero-junio y julio-diciembre, en lugar de una ventana móvil de 183 días.
+- Se actualizó la versión de caché del Service Worker para evitar que iPhone siga cargando recursos antiguos.
+
+PRUEBAS REALIZADAS
+- Validación de sintaxis JavaScript con Node.js: correcta.
+- Validación de integridad del ZIP: correcta.
+- La prueba funcional completa en Safari/iPhone queda pendiente; realizarla con datos ficticios antes de uso real.
+
+NOTA DE ALCANCE
+- En esta versión, los clientes visibles para un técnico se derivan de los equipos que tiene asignados. La sincronización entre móviles sigue sin estar disponible: cada instalación conserva sus propios datos locales.
