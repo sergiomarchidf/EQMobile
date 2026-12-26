@@ -1,8 +1,30 @@
-EQ MOBILE — BETA 0.6.9
-EQ Elevate · Flujo de trabajo guiado / relevo técnico
-Evolución de Beta 0.6.8 Mobile.
-Ajuste de interfaz: Finalizar jornada y Anular jornada en Acciones.
-Misma versión y mismas claves de almacenamiento: se conservan los datos de 0.6.9.
+EQ MOBILE — BETA 0.6.10
+EQ Elevate · Filtros de mantenimiento, navegación por iconos y geografía
+Evolución de Beta 0.6.9 Jornada.
+
+AJUSTE ITALIANO (misma beta 0.6.10)
+- Login y aplicación en italiano por defecto. Ufficio/Assistant y
+  Tecnico1–3 no tienen selector de idioma. Sólo el administrador
+  principal (Admin) puede elegir IT o ES; su elección es independiente.
+- Perfiles DEMO: Admin (Amministratore, 0000), Ufficio (0001), Tecnico1
+  (1000), Tecnico2 (2000), Tecnico3 (3000). Oficina sigue siendo alias
+  de acceso compatible del usuario Ufficio, si no hay conflicto.
+- Traducción al italiano de los datos ficticios predeterminados:
+  fichas, llamadas, informes, averías, materiales, avisos, calendario,
+  presupuesto, firmas DEMO y notas de relevo. Los nombres personales,
+  textos ingresados manualmente y los informes existentes del técnico
+  se conservan literalmente; no hay servicio de traducción externo.
+  Los valores internos de categorías y los IDs no cambian.
+- Mantiene las claves eqmobile.data.0610, eqmobile.media.0610 y sesión
+  0610 de la beta ya instalada; no reinicia ni borra registros.
+- Migración local única de los textos DEMO conocidos. Comprobada con
+  una copia de almacenamiento de 0.6.10 y registros escritos por el
+  usuario; además, 3 perfiles y selector restringido verificados.
+- Se ha comprobado el texto de las principales vistas y la lógica
+  de idioma. No se ha probado físicamente en iPhone.
+- Si se actualiza DESDE 0.6.10, se conserva su base local. Las notas
+  de instalación y datos nuevos de la versión original se refieren
+  a actualizaciones desde betas anteriores.
 
 INSTALACIÓN EN GITHUB PAGES
 1. Descomprime el ZIP.
@@ -13,19 +35,80 @@ INSTALACIÓN EN GITHUB PAGES
    LEAFLET-LICENSE.txt, qrcode.js y QR-LICENSE.txt.
 3. Confirma los cambios (commit) y espera a que GitHub Pages complete
    el despliegue. Cierra y abre la PWA; en Safari recarga si sigue
-   apareciendo la versión anterior. Comprueba Beta 0.6.9 en el pie.
+   apareciendo la versión anterior. Comprueba Beta 0.6.10 en el pie.
 4. Esta beta utiliza nuevas claves de almacenamiento local y medios,
    con 300 equipos y datos DEMO. Los datos de versiones anteriores no
    se migran ni se borran físicamente.
 
 PERFILES DE PRUEBA
 Admin     0000 | Admin
-Oficina   0001 | Assistant
+Ufficio   0001 | Assistente (alias Oficina)
 Tecnico1  1000 | Tecnician
 Tecnico2  2000 | Tecnician
 Tecnico3  3000 | Tecnician
 Admin y Assistant comparten permisos de gestión; los otros tres son de
 campo. Los nombres de usuario no distinguen mayúsculas de minúsculas.
+
+NOVEDADES 0.6.10 (prevalecen sobre las notas históricas siguientes)
+- Mantenimientos: tres filtros con contador — Todos, Pendientes y
+  Realizados. Pendientes incluye los que aún están en plazo y los
+  vencidos; Realizados corresponde al semestre vigente. El buscador
+  de palabras clave se combina con el filtro. Técnico ve su ruta;
+  Admin/Assistant la empresa completa.
+- Las cuatro pestañas de cada categoría incorporan iconos y texto,
+  conservando el diseño EQ Elevate y la selección resaltada.
+- Situación de llamadas: provincia, municipio y barrio/zona. Catálogo
+  local de 378 municipios del Lazio: RM 121, FR 91, LT 33, RI 73, VT 60.
+  Para Roma se incorporan los 334 barrios urbanos, 22 rioni históricos
+  y 101 zonas funcionales de la delimitación de octubre de 2026
+  (457 registros con código, agrupados por nombre en el filtro).
+  Los barrios y zonas de los demás municipios, y los nombres locales
+  alternativos de Roma, aparecen automáticamente al registrarlos en
+  las fichas de equipos. No se asignan barrios por inferencia GPS.
+- Autocompletado de direcciones: al escribir a partir de dos caracteres,
+  sugiere hasta doce coincidencias del directorio de equipos, sin
+  consultar Google. Se pueden usar calle, número, municipio o barrio.
+  Agrupa equipos de la misma dirección y municipio, incluso si la
+  capitalización cambia; mantiene separadas direcciones iguales de
+  municipios distintos. Selección táctil o por flechas/Enter.
+  Al seleccionar, filtra los contadores de llamadas, equipos parados,
+  el mapa y la lista de detalle. Quitar filtro restaura la selección
+  territorial. Si no existen equipos registrados en esa zona, 0.
+- Técnicos activos en Operaciones (pantalla inicial de Admin y
+  Assistant), con indicador de jornadas abiertas, tres vistas rápidas
+  y acceso a la lista completa. No aparece para los técnicos.
+- Mantiene Finalizar jornada y Anular jornada en Acciones (pantalla
+  principal de técnico), QR, informes guiados y demás módulos.
+- Nueva clave de prueba: eqmobile.data.0610, medios 0610 y sesión 0610.
+  Como en las otras betas nuevas, carga de nuevo los 300 equipos DEMO;
+  los registros de versiones anteriores permanecen aislados.
+
+FUENTES GEOGRÁFICAS (solo nomenclatura, no mapas ni direcciones externas)
+- Municipios: datos de 01/01/2026, ISTAT vía Tuttitalia:
+  https://www.tuttitalia.it/lazio/27-province/numero-comuni/
+  https://www.tuttitalia.it/lazio/provincia-di-roma/36-comuni/
+  https://www.tuttitalia.it/lazio/provincia-di-frosinone/70-comuni/
+  https://www.tuttitalia.it/lazio/provincia-di-latina/31-comuni/
+  https://www.tuttitalia.it/lazio/provincia-di-rieti/83-comuni/
+  https://www.tuttitalia.it/lazio/provincia-di-viterbo/19-comuni/
+- Roma: Deliberazione A.C. n. 150/2026, Roma Capitale, catálogo
+  I Quartieri di Roma. La nuova mappa della città (pp. 23–31).
+  https://www.comune.roma.it/web-resources/cms/documents/Opuscolo_Quartieri_Roma.pdf
+  https://www.comune.roma.it/web/it/i-quartieri-di-roma.page
+- Las calles se obtienen exclusivamente de las fichas de equipos y,
+  si falta una dirección propia, de su ficha cliente. No pretende ser
+  un callejero universal. Las zonas de los otros 377 municipios dependen
+  de las denominaciones guardadas en el directorio, que puede ampliarse.
+
+PRUEBAS 0.6.10
+- Diez baterías automatizadas (nueve regresiones y nueva prueba
+  de filtros, catálogos, dirección duplicada y diferente municipio,
+  autocompletado, selección de teclado, mapa/lista, iconos, roles,
+  traducciones y acceso a finalizar/anular jornada).
+- Sintaxis JavaScript y caché PWA comprobadas. No se ha verificado
+  la interfaz táctil en dispositivos iPhone/Android reales.
+- No hay sincronización entre dispositivos ni backend; la actividad
+  de técnicos corresponde a la base local de esta beta.
 
 NOVEDADES 0.6.9 (prevalecen sobre las notas históricas siguientes)
 - QR inteligente: al identificar un equipo propone una llamada asignada,

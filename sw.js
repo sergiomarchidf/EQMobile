@@ -1,4 +1,4 @@
-const CACHE='eqmobile-0.6.9-r2';
+const CACHE='eqmobile-0.6.10-r2';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-full.png','./logo-symbol.png','./leaflet.js','./leaflet.css','./qrcode.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&/^(eq|gestor)/i.test(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
@@ -7,12 +7,12 @@ self.addEventListener('fetch',e=>{
  if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{if(r.ok){let copy=r.clone();caches.open(CACHE).then(c=>c.put('./index.html',copy));}return r}).catch(()=>caches.match('./index.html')));return}
  e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));
 });
-/* Prepared, not activated. No subscription or permission request in 0.6.9.
+/* Prepared, not activated. No subscription or permission request in 0.6.10.
    A future authenticated server and explicit opt-in are required. */
 const EQ_PUSH_ENABLED=false;
 self.addEventListener('push',event=>{
  if(!EQ_PUSH_ENABLED)return;
- event.waitUntil(self.registration.showNotification('EQ Mobile',{body:'Nueva notificación de EQ Mobile',icon:'./icon-192.png',tag:'eq-mobile',data:{url:'./'}}));
+ event.waitUntil(self.registration.showNotification('EQ Mobile',{body:'Nuova notifica di EQ Mobile',icon:'./icon-192.png',tag:'eq-mobile',data:{url:'./'}}));
 });
 self.addEventListener('notificationclick',event=>{
  if(!EQ_PUSH_ENABLED)return;
