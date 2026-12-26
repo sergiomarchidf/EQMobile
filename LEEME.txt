@@ -1,17 +1,21 @@
-EQ MOBILE — BETA 0.6.4
-Revisión de Beta 0.6.3.1. Mapa de ruta interactivo.
+EQ MOBILE — BETA 0.6.5.1
+Incidencias independientes, trazabilidad de informes, prioridades y rutas de llamadas.
+Evolución directa de Beta 0.6.5. No requiere APIs adicionales de pago.
 
 INSTALACIÓN EN GITHUB PAGES
 1. Descomprime el ZIP.
-2. En la raíz del repositorio gestor-ascensores-, sube los once archivos sueltos (sin carpeta):
+2. En la raíz del repositorio gestor-ascensores-, sube los TRECE archivos
+   sueltos (sin carpeta):
    index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png,
-   logo-full.png, logo-symbol.png, LEEME.txt, leaflet.js, leaflet.css
-   y LEAFLET-LICENSE.txt. Los tres archivos Leaflet son NUEVOS.
-3. Confirma los cambios (commit) y espera a que GitHub Pages complete el despliegue.
-4. Abre la app desde el icono del teléfono. Si todavía aparece Beta 0.6.3.1 u otra versión anterior,
-   cierra la app, vuelve a abrirla y comprueba la versión. En Safari, recarga
-   la página tras el despliegue. El service worker utiliza una caché nueva.
-   No hace falta quitar el icono de inicio en condiciones normales.
+   logo-full.png, logo-symbol.png, LEEME.txt, leaflet.js, leaflet.css,
+   LEAFLET-LICENSE.txt, qrcode.js y QR-LICENSE.txt.
+   Se conservan los mismos 13 archivos de la beta 0.6.5.
+3. Confirma los cambios (commit) y espera a que GitHub Pages complete
+   el despliegue. Cierra y vuelve a abrir la PWA; en Safari recarga si
+   todavía aparece la versión anterior. Comprueba Beta 0.6.5.1.
+4. Si el registro empieza con los datos DEMO, la actualización ha
+   iniciado correctamente. No borra físicamente las versiones anteriores:
+   usa una clave de almacenamiento y una base de medios distintas.
 
 PERFILES DE PRUEBA
 Admin     0000 | Programador
@@ -20,6 +24,249 @@ Tecnico1  1000 | Técnico
 Tecnico2  2000 | Técnico
 Tecnico3  3000 | Técnico
 El nombre de usuario no distingue mayúsculas de minúsculas.
+
+NOVEDADES 0.6.5.1
+1. REFERENCIAS PERMANENTES DE INFORME.
+   Formato: R-2026-003-000A (ejemplo). A: atrapamiento; R: reparación;
+   M: mantenimiento semestral; L: llamada; V: visita de control. En informes
+   con varios motivos se toma el primero de ese orden de precedencia.
+   Año del cierre, código interno estable del técnico (3 caracteres) y
+   contador base 36 de 4 caracteres (hasta 1.679.615 informes por técnico
+   y año en un registro local). El código no cambia al editar un informe;
+   los contadores no se reutilizan al anular o borrar informes guardados.
+   Las referencias se pueden buscar desde el panel principal.
+   La unicidad solo está garantizada dentro del registro local de esta
+   instalación. Una futura base compartida deberá garantizarla globalmente.
+
+2. EXPEDIENTES DE INCIDENCIA.
+   Marcar Pendiente o Equipo parado abre un expediente INC asociado a
+   ese informe, salvo que se elija continuar una incidencia existente.
+   Para cada incidencia abierta del equipo se puede elegir No vincular,
+   Continuar incidencia o Cerrar incidencia. El cierre exige motivo
+   Reparación y una confirmación expresa al guardar el informe.
+   Un informe sin vínculo no cierra expedientes previos. Un equipo puede
+   tener varias incidencias simultáneas; resolver una no resuelve las otras.
+   Si otra incidencia mantiene el equipo parado, el equipo sigue rojo.
+   Los informes quedan enlazados en el expediente y sus fichas; se conserva
+   el historial de incidencias resueltas. Al cerrar todas las incidencias
+   relacionadas con una llamada se actualiza también dicha llamada.
+   La anulación de jornada elimina sus propios enlaces e informes y
+   restaura las llamadas modificadas durante ella cuando corresponda.
+   Puede comprobarse en el equipo DEMO de Piazza della Repubblica:
+   tiene dos incidencias distintas (puertas e iluminación).
+
+3. LLAMADAS Y RUTA SUGERIDA.
+   Normal por defecto (verde), Prioritaria (ámbar), Urgente (rojo).
+   Una llamada de rescate fuerza Urgente. Se conserva el estado de
+   aceptación/asignación independiente de la prioridad.
+   Llamadas > Ruta sugerida, en ambos roles. Técnicos: sus llamadas
+   asignadas por defecto; también Toda la empresa y Sin asignar.
+   Oficina: selecciona un técnico y sus llamadas; puede ver otras vistas.
+   Agrupa llamadas abiertas de un mismo equipo en una parada; lista,
+   marcadores y ruta se actualizan con filtros de prioridad, orden y radio
+   (5, 10, 25, 50 km o sin límite). El orden inicial coloca urgentes primero.
+   Puede usar la posición GPS del dispositivo; Oficina puede elegir la
+   última posición registrada localmente o una ficticia DEMO.
+   La cercanía y distancias se calculan en línea recta, no por carreteras
+   ni tráfico. Se pueden ajustar/apartar paradas en el itinerario y abrir
+   los tramos en Google Maps para navegación real.
+   Las llamadas sin coordenadas permanecen visibles en la lista, pero
+   no en el itinerario. No hay costes API adicionales en esta beta.
+   Tecnico2 tiene tres nuevas llamadas DEMO en lugares públicos de Roma:
+   Popolo (rescate simulado), Zanardelli (prioritaria) y Spagna (normal).
+   No son avisos ni equipos reales.
+
+4. BUSCADOR GLOBAL EN EL MAPA.
+   Mapa de ruta > Equipos en el mapa. Buscar por matrícula, sobrenombre,
+   ubicación, cliente, dirección, marca o modelo. Si el equipo está fuera
+   de la zona o filtro, seleccionarlo cambia la vista a toda la empresa
+   y centra ese equipo; las coordenadas ausentes se señalan en la lista.
+   En Ruta sugerida solo se muestran los equipos de llamadas filtradas.
+
+5. RECORRIDO GPS LOCAL.
+   Técnico > Mi recorrido: durante jornada abierta, pulsar Registrar
+   punto GPS, elegir motivo y autorizar ubicación. No se registra
+   automáticamente ni en segundo plano. Máximo 60 puntos por jornada,
+   conservación local de 7 días (depuración al abrir la app y durante
+   el uso); se puede borrar los puntos de la jornada. Anular la jornada
+   elimina sus puntos. No calcula distancia recorrida ni se presenta
+   como seguimiento en directo. La línea conecta puntos registrados.
+   Admin/Oficina > Recorridos GPS: seleccionar técnico, fecha y Registro
+   local o Ruta DEMO. La simulación se identifica claramente.
+   Las posiciones son visibles solo en ese mismo registro/navegador.
+   No se transmite ubicación automáticamente a Oficina ni se sincroniza
+   entre teléfonos. El navegador requiere permiso de GPS y HTTPS.
+
+6. ACTIVIDAD Y CONTADORES.
+   Técnico activo = jornada abierta, independientemente de que haya
+   cerrado sesión. Terminar/anular jornada lo deja inactivo; durante
+   revisión se indica el estado correspondiente. Administración puede
+   distinguir el estado de la sesión local del de la jornada.
+   En el panel del técnico, contador rojo de llamadas = llamadas abiertas
+   asignadas a ese técnico, no sin asignar. Reparaciones e indicadores
+   de mantenimiento y equipos parados se limitan a sus equipos.
+   Las alertas críticas de recurrencia siguen siendo corporativas,
+   independientes de estos contadores de tareas asignadas.
+
+7. COMPROBACIONES.
+   Pasaron cinco suites internas: GPS de ficha, regresión general,
+   mapa con Leaflet simulado, novedades 0.6.5 y nuevos flujos 0.6.5.1
+   (códigos, dos incidencias abiertas, cierre explícito, reversión al
+   anular, prioridad, rutas y filtros, buscador, permisos GPS, puntos,
+   técnico activo tras cerrar sesión, separación local/DEMO y traducción).
+   Aún falta prueba real con Safari/iPhone, permiso GPS físico y descarga
+   de los mapas. No se debe utilizar como sistema productivo ni para
+   decisiones de emergencia; es una beta de prueba sin servidor común.
+
+NOVEDADES 0.6.5
+1. ALERTAS DE RECURRENCIA
+   0-1 llamada: normal (sin etiqueta adicional).
+   2-3: Atención. 4 o más: Crítico.
+   Se consideran llamadas recibidas en las últimas 168 horas, no los
+   informes. Se incluyen llamadas abiertas, activas, asignadas y cerradas.
+   Se excluyen llamadas canceladas, fuera de plazo, futuras y duplicados
+   de un mismo número de orden de servicio no vacío para el mismo equipo.
+   No se supone que dos avisos sin número de orden sean duplicados.
+   Las alertas se muestran en el panel principal de ambas categorías y en
+   Notificaciones, buscador, ficha, historial de recurrencia, agenda y mapa.
+   Un aviso crítico tiene episodio único mientras se mantenga el umbral.
+   El programador puede marcarlo como revisado sin eliminar su estado.
+   El episodio se cierra al bajar de cuatro avisos: se conserva su
+   historial. El mapa añade un aro rojo al marcador, sin alterar el
+   triaje operativo; equipo parado o rescate tiene prioridad inmediata.
+   Los avisos son locales dentro de la app, no notificaciones push.
+
+2. AGENDA INTELIGENTE
+   Recomendaciones de intervenciones, priorizadas por urgencia operativa,
+   recurrencia, planificación, mantenimientos vencidos y cercanía si se
+   autoriza GPS. No calcula rutas de carretera ni toma decisiones de
+   seguridad. Oficina puede planificar una visita por equipo, fecha y
+   técnico; un técnico puede ver sus visitas aunque el equipo sea de
+   otra zona. Cerrar un informe en el mismo equipo, fecha y técnico puede
+   completar una visita pendiente automáticamente. Anular esa jornada
+   o eliminar el informe devuelve la visita vinculada a pendiente.
+   Existe opción manual de marcar visita realizada, que no sustituye la
+   creación del informe o las comprobaciones semestrales.
+
+3. QR
+   Ficha de equipo > Código QR: etiqueta real, imprimible y descargable
+   en SVG. Codifica URL de la PWA con el ID del equipo. No contiene PIN
+   ni datos personales. Tras iniciar sesión, abre la ficha si el equipo
+   existe en ese registro local. También hay Escanear QR > matrícula
+   o enlace. Si el navegador ofrece BarcodeDetector, permite leer un
+   QR desde una foto/cámara; si no, escanear con la cámara nativa del
+   móvil y abrir el enlace. En iOS el navegador abierto por la cámara
+   puede no compartir el almacenamiento del icono PWA. No se garantiza
+   el escaneo integrado en todos los dispositivos.
+
+4. EXPEDIENTE TÉCNICO
+   Cronología de llamadas recibidas, aceptadas y finalizadas, informes,
+   repuestos, compra, instalación y episodios críticos. Registro de
+   creación, edición o eliminación con fecha y responsable, limitado a
+   1500 eventos; se muestran cambios de estados, cantidades y asignaciones.
+   El historial de modificaciones es local, no es una auditoría inalterable.
+   Anular jornada elimina también los eventos propios de esa jornada y
+   devuelve las visitas completadas por los informes anulados a pendientes.
+   Se conserva historial técnico y los registros independientes ajenos.
+
+5. INFORMES MÁS RÁPIDOS
+   Últimos tres informes consultables antes de guardar. Plantillas de
+   intervención editables (las genéricas no afirman que se ejecutaron
+   comprobaciones). Los programadores pueden compartir sus propias
+   plantillas con perfiles del registro local. Dictado si el navegador
+   ofrece reconocimiento de voz, previa confirmación; si no, utilizar
+   micrófono del teclado. El servicio de voz del navegador puede requerir
+   Internet y procesamiento externo. No se graba audio en EQ Mobile.
+   Campo de componentes sustituidos/instalados, fotos etiquetadas Antes
+   o Después y firma manuscrita opcional con nombre, en el informe.
+   La firma es una conformidad local, no una firma electrónica certificada.
+   La opción Cliente conforme/Copia en edificio mantiene su exclusión
+   mutua y oculta la firma. Los tiempos y fotos anteriores se conservan.
+
+6. DOCUMENTACIÓN TÉCNICA
+   Programadores: adjuntar hasta seis documentos por equipo, de máximo
+   5 MiB por archivo PDF, JPEG o PNG. Se almacenan localmente en IndexedDB
+   dentro del presupuesto compartido de 80 MiB para medios, no se envían
+   a servidor. Los técnicos pueden abrir/descargar los documentos.
+   No se comprueba la validez técnica de un manual o esquema.
+
+7. PANEL DE OFICINA Y ESTADÍSTICAS
+   Indicadores pulsables de actividad, equipos parados, llamadas abiertas,
+   trabajos del día y avisos. Lista de actividad local por técnico.
+   Estadísticas descriptivas por técnico, fecha, cliente y equipo.
+   Las horas de jornada se muestran de hojas confirmadas; al elegir cliente
+   o equipo, se muestran los tiempos de informes cerrados de ese filtro,
+   sin adjudicarles los desplazamientos o pausas. Consultas de frecuencia
+   de llamadas y estado de mantenimiento. No se califica automáticamente
+   al personal. La Consulta técnica permite localizar el estado y los
+   últimos trabajos en los registros locales, sin IA generativa externa.
+
+8. RECURSOS LOCALES
+   - Stock de furgonetas: nombre, referencia, técnico, cantidad. Técnico
+     gestiona su propio stock; Oficina gestiona el de todos.
+   - Vehículos: matrícula, modelo, técnico asignado, kilometraje,
+     próxima revisión, último mantenimiento y gastos recientes.
+   - Presupuestos: cliente/equipo, concepto, descripción, importe y
+     estado editable. Registro local; no genera factura ni envía presupuesto.
+   - Material solicitado: fecha de compra y posterior instalación
+     confirmada, vinculada al informe; el stock se controla manualmente.
+   - Vista de cliente (solo programadores): previsualización del resumen
+     de equipos y trabajos, no es un portal en Internet ni realiza envíos.
+
+9. MODO SIN CONEXIÓN
+   PWA y librerías locales se precargan con el service worker cuando el
+   despliegue ha cargado por completo. Se puede consultar el registro
+   y cubrir informes localmente sin cobertura. Indicador de desconexión.
+   Las imágenes de mapa y Google Maps no están disponibles sin conexión,
+   ni se precargan mapas públicos. El dictado también puede requerirla.
+   Todavía no hay sincronización entre dispositivos, cola central de
+   cambios, usuarios autenticados en servidor ni portal compartido.
+   Los indicios de averías recurrentes son reglas, no un modelo predictivo.
+   Usar solo datos ficticios hasta implementar la infraestructura segura.
+
+DATOS DE DEMOSTRACIÓN
+3 clientes y 6 equipos ficticios con coordenadas públicas de Roma,
+1 mantenimiento, 2 reparaciones y 2 informes de aviso ficticios.
+9 llamadas totales: equipo DEMO-02-01 (Piazza Navona) tiene 5 avisos
+y equipo DEMO-03-02 (Piazza di San Giovanni in Laterano) tiene 4.
+El equipo DEMO-03-01 está parado. Además: una visita planificada,
+un material en stock, un vehículo y un presupuesto ficticios.
+Las fechas se calculan respecto al reloj del dispositivo al iniciar
+por primera vez la beta; los registros son exclusivamente de prueba.
+No se crean jornadas reales ficticias ni gastos simulados.
+
+PRUEBA RECOMENDADA
+Admin: Equipos críticos > elegir Ascensor 1 · Olivo > marcar revisado.
+Comprobar que conserva el indicador crítico; abrir historial de recurrencia.
+Técnico2: Agenda inteligente > Mi zona > Ascensor 1 · Olivo > Expediente.
+Desde su ficha: Código QR > guardar o imprimir > escanear (o introducir
+DEMO-02-01 en Escanear QR). Crear informe, usar plantilla, adjuntar foto,
+clasificar Antes/Después y, opcionalmente, firmar. Cerrar el informe.
+Volver a Agenda y comprobar la visita planificada completada.
+Mapa de ruta > Toda la empresa > Equipos críticos.
+Admin: Estadísticas, Recursos y Gestión comercial.
+
+VALIDACIÓN 0.6.5
+Comprobación de estructura HTML, sintaxis JS y service worker, manifiesto,
+regresiones de jornadas, fotos (compresión JPEG), GPS y mapa simulado.
+Pruebas de lógica y flujos nuevos: límite 3/4, repetidos, cancelados,
+caducidad y episodios críticos; ambos roles y filtros; QR generado y
+descodificado independientemente con ZXing; enlace y apertura tras login;
+agenda y visita fuera de zona, cierre/recuperación al anular; plantillas,
+metadatos de firma, documentos con IndexedDB simulado, control de recursos,
+instalación de repuesto, auditoría, estadísticas y traducciones.
+La cámara real, captura manuscrita táctil, dictado, descarga/impresión,
+cartografía en vivo, comportamiento offline del navegador y Safari/PWA
+en iPhone requieren prueba en dispositivo. No se ha desplegado en GitHub.
+
+LICENCIAS
+Leaflet: LEAFLET-LICENSE.txt.
+QRCode for JavaScript, Kazuhiko Arase: QR-LICENSE.txt (MIT, versión
+adaptada para Node de qrcode-terminal con licencia de distribución).
+Se mantienen las condiciones de la cartografía OSM y enlaces Maps.
+
+
+FUNCIONES CONSERVADAS DE BETAS PREVIAS
 
 NOVEDADES 0.6.4 — MAPA DE RUTA
 1. Pantalla principal > Mapa de ruta (técnicos y programadores).
@@ -169,7 +416,7 @@ NOVEDADES 0.6.3
    de registros. Al editar se conserva la fecha original.
 
 DATOS, SEGURIDAD Y ALCANCE
-La Beta 0.6.4 empieza con un registro local independiente y limpio, con
+La Beta 0.6.5.1 empieza con un registro local independiente y limpio, con
 los datos DEMO indicados. No importa ni borra físicamente datos ni
 fotos de versiones anteriores. No se recomienda usar datos reales
 hasta implementar almacenamiento y autenticación compartidos. El logo, colores, nombres
