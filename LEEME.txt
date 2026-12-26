@@ -1,13 +1,14 @@
-EQ MOBILE — BETA 0.6.3.1
-Revisión directa de Beta 0.6.3.
+EQ MOBILE — BETA 0.6.4
+Revisión de Beta 0.6.3.1. Mapa de ruta interactivo.
 
 INSTALACIÓN EN GITHUB PAGES
 1. Descomprime el ZIP.
-2. En la raíz del repositorio gestor-ascensores-, sustituye los ocho archivos:
+2. En la raíz del repositorio gestor-ascensores-, sube los once archivos sueltos (sin carpeta):
    index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png,
-   logo-full.png, logo-symbol.png y LEEME.txt.
+   logo-full.png, logo-symbol.png, LEEME.txt, leaflet.js, leaflet.css
+   y LEAFLET-LICENSE.txt. Los tres archivos Leaflet son NUEVOS.
 3. Confirma los cambios (commit) y espera a que GitHub Pages complete el despliegue.
-4. Abre la app desde el icono del teléfono. Si todavía aparece Beta 0.6.3 o 0.6.2,
+4. Abre la app desde el icono del teléfono. Si todavía aparece Beta 0.6.3.1 u otra versión anterior,
    cierra la app, vuelve a abrirla y comprueba la versión. En Safari, recarga
    la página tras el despliegue. El service worker utiliza una caché nueva.
    No hace falta quitar el icono de inicio en condiciones normales.
@@ -19,6 +20,66 @@ Tecnico1  1000 | Técnico
 Tecnico2  2000 | Técnico
 Tecnico3  3000 | Técnico
 El nombre de usuario no distingue mayúsculas de minúsculas.
+
+NOVEDADES 0.6.4 — MAPA DE RUTA
+1. Pantalla principal > Mapa de ruta (técnicos y programadores).
+   Mapa interactivo Leaflet 1.6.0 con cartografía OpenStreetMap, zoom,
+   desplazamiento y marcadores de estado operativo (verde, ámbar, rojo).
+   En grupos de equipos con idéntica coordenada, el marcador indica el
+   número de equipos y el estado de mayor prioridad; el desplegable
+   permite seleccionar el equipo individual. La ficha y el enlace Maps
+   conservan la ubicación guardada en el equipo.
+2. Filtros: toda la empresa / mi zona o zona seleccionada por programador,
+   y todos los equipos / mantenimientos pendientes / reparaciones
+   pendientes / llamadas abiertas / equipos parados.
+   Las ubicaciones sin coordenadas se muestran en una lista aparte.
+3. Mi ubicación: captura puntual del GPS con permiso del usuario.
+   No hay seguimiento en segundo plano ni guardado de esta posición
+   temporal en los registros de técnicos.
+4. Itinerario de ruta: sugerencia entre equipos pendientes y localizados
+   del filtro actual, por prioridad operativa y distancia en línea recta
+   (desde GPS, equipo seleccionado o primer candidato si no hay origen).
+   Permite añadir, ordenar y retirar paradas manualmente. El itinerario
+   es provisional, no calcula tiempos ni distancias de conducción.
+   Google Maps calcula la ruta real al abrir el enlace. Si hay más de 4
+   destinos, se divide en tramos para respetar el límite de puntos
+   intermedios de los navegadores móviles. Algunos clientes de Google
+   Maps no admiten puntos intermedios.
+5. Exportar ubicaciones KML: descarga los puntos visibles del filtro, con
+   nombre, matrícula y dirección. Es un archivo que se puede importar
+   manualmente en Google My Maps u otro visor KML. No crea una lista
+   automáticamente en una cuenta de Google.
+6. Se añade dirección individual opcional en la ficha del equipo para
+   que se puedan asignar direcciones diferentes a equipos del mismo
+   cliente. Sigue disponible la captura/edición GPS para ambos perfiles.
+7. Registros DEMO: 3 clientes ficticios, 6 equipos ficticios, un informe
+   de mantenimiento, dos informes de reparación (uno con equipo parado)
+   y dos llamadas ficticias, una asignada y otra sin asignar.
+   Se han utilizado seis puntos públicos de Roma, NO representan
+   instalaciones reales, no deben usarse para intervenciones:
+   Técnico1: Piazza del Popolo
+   Técnico2: Piazza Navona, Via Giuseppe Zanardelli, Piazza di Spagna
+   Técnico3: Piazza della Repubblica, Piazza di San Giovanni in Laterano
+
+   Fuentes de las coordenadas públicas: Turismo Roma.
+   https://turismoroma.it/en/places/piazza-del-popolo
+   https://turismoroma.it/en/node/180308
+   https://www.turismoroma.it/en/node/52177
+   https://www.turismoroma.it/en/places/pstop-piazza-di-spagna
+   https://www.turismoroma.it/it/luoghi/piazza-della-repubblica
+   https://www.turismoroma.it/en/places/piazza-san-giovanni-laterano
+
+MAPAS Y COSTES
+No hay API de pago ni clave de Google Maps. El mapa base necesita
+conexión a Internet y se solicita a los servidores públicos de OSM
+solo durante el uso interactivo; no se descargan mapas para uso offline.
+Su disponibilidad es de mejor esfuerzo. Para un despliegue de uso
+empresarial intensivo habrá que evaluar un proveedor adecuado.
+Leaflet va incluido con su licencia BSD de dos cláusulas.
+https://operations.osmfoundation.org/policies/tiles/
+https://developers.google.com/maps/documentation/urls/get-started
+Si falla la cartografía, las listas y enlaces siguen funcionando;
+los enlaces externos también requieren disponibilidad de su servicio.
 
 NOVEDAD 0.6.3.1 — GPS POR EQUIPO
    En la ficha de cualquier ascensor, tanto técnicos como programadores
@@ -108,15 +169,22 @@ NOVEDADES 0.6.3
    de registros. Al editar se conserva la fecha original.
 
 DATOS, SEGURIDAD Y ALCANCE
-Esta revisión 0.6.3.1 conserva el registro y las fotos de la Beta 0.6.3.
-No importa ni borra físicamente datos de 0.6.2 u otras versiones anteriores. El logo, colores, nombres
+La Beta 0.6.4 empieza con un registro local independiente y limpio, con
+los datos DEMO indicados. No importa ni borra físicamente datos ni
+fotos de versiones anteriores. No se recomienda usar datos reales
+hasta implementar almacenamiento y autenticación compartidos. El logo, colores, nombres
 y contraseñas de la versión anterior se mantienen. No hay servidor compartido:
 no se sincronizan los equipos, llamadas ni fotos entre teléfonos u ordenadores.
 Las contraseñas son de demostración sin cifrar. No utilizar información
 personal real ni imágenes de intervenciones reales en esta fase.
 
 VALIDACIÓN
-Se comprobó sintaxis de JS, estructura HTML y manifiesto, pruebas internas
+En 0.6.4 pasaron los tests de lógica previos y de GPS, además de
+pruebas de filtros, marcadores agrupados y ciclo de vida de mapa con
+Leaflet simulado, edición y prioridad de itinerario, enlaces por tramos,
+KML y traducción italiana. No se ha comprobado el mapa en navegador
+real ni la descarga de cartografía en vivo: falta validación en iPhone.
+En versiones previas se comprobó sintaxis de JS, estructura HTML y manifiesto, pruebas internas
 de flujos (roles, avisos, anulaciones con registros y llamadas, filtros,
 gastos, estado de mantenimiento, compras, fotos y perfil), compresión
 JPEG con biblioteca de canvas, persistencia simulada con IndexedDB y
