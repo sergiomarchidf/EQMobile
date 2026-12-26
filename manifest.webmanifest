@@ -1,6 +1,6 @@
 {
-  "name": "EQMobile",
-  "short_name": "EQMobile",
+  "name": "EQ Mobile",
+  "short_name": "EQ Mobile",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f2f6f8",

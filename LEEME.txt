@@ -65,3 +65,18 @@ PRUEBAS REALIZADAS
 
 NOTA DE ALCANCE
 - En esta versión, los clientes visibles para un técnico se derivan de los equipos que tiene asignados. La sincronización entre móviles sigue sin estar disponible: cada instalación conserva sus propios datos locales.
+
+
+EQ MOBILE BETA 0.6
+=================
+- Login por nombre de usuario y contraseña.
+- Perfiles iniciales: Admin (0000), Oficina (0001), Tecnico1 (1000), Tecnico2 (2000), Tecnico3 (3000).
+- Admin y Oficina acceden al panel de programación; los técnicos inician jornada y registran tiempos.
+- Panel de programación con actividad de técnicos, contador de equipos parados y accesos a personal, clientes, ascensores, repuestos, llamadas, notificaciones y gestión comercial (pendiente de desarrollo).
+- Creación de ascensores exige cliente y al menos un técnico asignado.
+- Esta beta utiliza una clave de almacenamiento nueva y comienza sin datos heredados de versiones anteriores.
+
+SEGURIDAD Y LIMITACIONES
+- Las contraseñas se guardan en el almacenamiento local del navegador y no están cifradas. No usar datos reales ni considerar esta beta un sistema seguro de producción.
+- No existe sincronización entre teléfonos: cada instalación conserva sus propios datos.
+- Para un uso empresarial real se necesitará autenticación segura y una base de datos/servidor compartido.
