@@ -23,3 +23,10 @@ LIMITACIONES DE ESTA BETA:
 - Sin recordatorios push.
 - Sin adjuntar fotografías todavía.
 - Los datos del navegador pueden perderse si se borran sus datos; conserva copias externas.
+
+
+NOVEDADES BETA 0.2
+- El formulario de alta y edición de edificios ahora se abre a pantalla completa.
+- Campos: nombre obligatorio, dirección completa y notas generales.
+- Guardar conserva el identificador del edificio al editar y mantiene los registros existentes.
+- Los mensajes de validación siguen apareciendo como avisos.
