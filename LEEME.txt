@@ -1,31 +1,73 @@
-EQ MOBILE — BETA 0.6.6
-Central de Oficina, calendario, avisos críticos persistentes, PDF firmado,
-cámara QR, registro de llegada GPS y EQ Assistant.
-Evolución directa de Beta 0.6.5.1. No requiere nuevas APIs de pago para
-los flujos locales de esta versión.
+EQ MOBILE — BETA 0.6.7
+Actualización de Beta 0.6.6: navegación por categorías, operaciones con
+mapa, informes de mejora, firma obligatoria, datos demo y estadísticas.
 
 INSTALACIÓN EN GITHUB PAGES
 1. Descomprime el ZIP.
-2. En la raíz del repositorio gestor-ascensores-, sube los TRECE archivos
-   sueltos (sin carpeta):
+2. En la raíz del repositorio gestor-ascensores-, sustituye los TRECE
+   archivos sueltos (sin carpeta):
    index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png,
    logo-full.png, logo-symbol.png, LEEME.txt, leaflet.js, leaflet.css,
    LEAFLET-LICENSE.txt, qrcode.js y QR-LICENSE.txt.
-   Se conservan los mismos 13 archivos de la beta 0.6.5.1.
 3. Confirma los cambios (commit) y espera a que GitHub Pages complete
-   el despliegue. Cierra y vuelve a abrir la PWA; en Safari recarga si
-   todavía aparece la versión anterior. Comprueba Beta 0.6.6.
-4. Si el registro empieza con los datos DEMO, la actualización ha
-   iniciado correctamente. No borra físicamente las versiones anteriores:
-   usa una clave de almacenamiento y una base de medios distintas.
+   el despliegue. Cierra y abre la PWA; en Safari recarga si sigue
+   apareciendo la versión anterior. Comprueba Beta 0.6.7 en el pie.
+4. Esta beta utiliza nuevas claves de almacenamiento local y medios.
+   Los datos de versiones anteriores no se migran ni se borran físicamente.
 
 PERFILES DE PRUEBA
-Admin     0000 | Programador
-Oficina   0001 | Programador
-Tecnico1  1000 | Técnico
-Tecnico2  2000 | Técnico
-Tecnico3  3000 | Técnico
-El nombre de usuario no distingue mayúsculas de minúsculas.
+Admin     0000 | Admin
+Oficina   0001 | Assistant
+Tecnico1  1000 | Tecnician
+Tecnico2  2000 | Tecnician
+Tecnico3  3000 | Tecnician
+Admin y Assistant comparten permisos de gestión; los otros tres son de
+campo. Los nombres de usuario no distinguen mayúsculas de minúsculas.
+
+NOVEDADES 0.6.7 (prevalecen sobre las notas históricas siguientes)
+- Técnico: Acciones (solo Ruta, Llamadas, Mantenimientos, Reparaciones),
+  Mi ruta, Mi gestión (Crear/Continuar informe, informes de mejora,
+  calendario, gastos, repuestos, notificaciones, perfil y cierre/anulación),
+  Estadísticas. El buscador general está arriba.
+- Admin/Assistant: Operaciones (mapa interactivo y Generar llamada,
+  situación de llamadas y equipos), Planificación, Gestión, Estadísticas.
+  Los repuestos se consultan desde su subpantalla.
+- Se conserva el logo de bienvenida. El encabezado usa tres franjas (verde, blanco y rojo)
+  de la bandera italiana, y la versión consta al pie de cada pantalla.
+- Nuevo informe de servicio: Mi zona / Toda la empresa, Número de ticket,
+  dictado con pulsación para iniciar y otra para detener (si el navegador
+  ofrece reconocimiento; alternativa micrófono del teclado). Firma
+  manuscrita y nombre obligatorios. Copia en edificio no sustituye la firma.
+- Informe de mejora: equipo, título y descripción obligatoria, hasta 4
+  fotografías (12 MB por original, compresión JPEG hasta 450 KB por foto),
+  fecha y autor. Permanece en la ficha y expediente del equipo, no necesita
+  firma ni se computa como intervención efectiva. El autor y los gestores
+  pueden editar o eliminar; los demás técnicos pueden consultarlo.
+- Filtro de prioridades de llamadas combinado con zona y búsqueda.
+- Estadísticas: mantenimiento del semestre, incidencias, equipos parados,
+  críticos, llamadas por estado y evolución de últimos 14 días. Técnico:
+  datos de los equipos de su ruta. Gestores: toda la compañía o un técnico.
+- Datos demo: 300 ascensores, exactamente 100 por cada técnico, con clientes,
+  informes, incidencias, llamadas, repuestos, eventos y gastos ficticios.
+  Las 36 estaciones públicas de metro indicadas en el registro son puntos
+  reales de referencia geográfica, no direcciones de instalaciones
+  reales. Equipos ficticios agrupados por ubicación. Marcadores T1/T2/T3
+  indican número de técnico asignado; pulsar el marcador para ver los equipos.
+  Referencias públicas: fichas de estaciones en Wikipedia (p. ej.
+  https://en.wikipedia.org/wiki/Battistini_(Rome_Metro)
+  https://en.wikipedia.org/wiki/Jonio_(Rome_Metro)
+  https://en.wikipedia.org/wiki/Laurentina_(Rome_Metro)
+  https://en.wikipedia.org/wiki/Anagnina_(Rome_Metro) ).
+- El mapa usa Leaflet y teselas de OpenStreetMap; requiere conexión para
+  cargar cartografía no almacenada. Como antes, esta beta es una PWA local:
+  no sincroniza bases de datos entre móviles/PC ni usa autenticación
+  remota. GPS, micrófono y cámara dependen de permisos/compatibilidad.
+  No utilizar con datos reales de compañía hasta implementar servidor
+  autenticado, privacidad, copias de seguridad y sincronización.
+- Pruebas automatizadas: datos y roles, flujos de informe/firma/dictado,
+  filtros, fotos, gráficos, GPS, incidencias y rutas, registro de jornada,
+  calendario, QR, PDF y traducciones. Mapa y permisos se probaron con
+  simulaciones; pendiente validación visual y física en Safari/iPhone.
 
 NOVEDADES 0.6.6 (sustituyen las reglas anteriores cuando difieren)
 
