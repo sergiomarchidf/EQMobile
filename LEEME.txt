@@ -1,6 +1,6 @@
-EQ MOBILE — BETA 0.6.7
-Actualización de Beta 0.6.6: navegación por categorías, operaciones con
-mapa, informes de mejora, firma obligatoria, datos demo y estadísticas.
+EQ MOBILE — BETA 0.6.8
+EQ Elevate: identidad visual inspirada en los ascensores, escáner prioritario
+del técnico y menú Home común. Evolución de Beta 0.6.7.
 
 INSTALACIÓN EN GITHUB PAGES
 1. Descomprime el ZIP.
@@ -11,9 +11,10 @@ INSTALACIÓN EN GITHUB PAGES
    LEAFLET-LICENSE.txt, qrcode.js y QR-LICENSE.txt.
 3. Confirma los cambios (commit) y espera a que GitHub Pages complete
    el despliegue. Cierra y abre la PWA; en Safari recarga si sigue
-   apareciendo la versión anterior. Comprueba Beta 0.6.7 en el pie.
-4. Esta beta utiliza nuevas claves de almacenamiento local y medios.
-   Los datos de versiones anteriores no se migran ni se borran físicamente.
+   apareciendo la versión anterior. Comprueba Beta 0.6.8 en el pie.
+4. Esta beta utiliza nuevas claves de almacenamiento local y medios,
+   con 300 equipos y datos DEMO. Los datos de versiones anteriores no
+   se migran ni se borran físicamente.
 
 PERFILES DE PRUEBA
 Admin     0000 | Admin
@@ -23,6 +24,36 @@ Tecnico2  2000 | Tecnician
 Tecnico3  3000 | Tecnician
 Admin y Assistant comparten permisos de gestión; los otros tres son de
 campo. Los nombres de usuario no distinguen mayúsculas de minúsculas.
+
+NOVEDADES 0.6.8 (prevalecen sobre las notas históricas siguientes)
+- EQ Elevate: superficies de acero claro, botones redondos inspirados en
+  botoneras, indicadores de prioridad, panel azul con progreso circular
+  de mantenimiento y tiempos de jornada. Se mantienen las franjas
+  verde, blanco y rojo de la bandera italiana y el logo de bienvenida.
+- Técnico: Escanear QR es el primer acceso operativo, antes de Ruta,
+  Llamadas, Mantenimientos y Reparaciones. Una pulsación solicita la
+  cámara del dispositivo, si está disponible y autorizada. También
+  continúan disponibles entrada de matrícula/enlace y lectura de foto.
+- Al identificar un equipo se abre su ficha, con Crear informe al
+  principio y el equipo preseleccionado. Un borrador de otro equipo
+  no se sobrescribe (se ofrece continuar el informe pendiente).
+  No inicia intervención ni tiempo efectivo simplemente por escanear.
+- Home: desplegable con Inicio, Mi perfil y Cerrar sesión. Las opciones
+  de navegación duplicadas se han retirado de otras pantallas.
+  Se mantiene Volver en subpantallas; el login y el resumen final de
+  jornada conservan sus excepciones. El cierre de sesión no anula una
+  jornada abierta; la confirmación final de jornada se mantiene.
+- Admin/Assistant: mismas prioridades: mapa, Generar llamada y situación
+  de llamadas/equipos. Mismos permisos, rutas, estadísticas, formularios
+  y demás funciones. Nueva estética EQ Elevate sin cambiar la lógica.
+- Pruebas automatizadas: ocho baterías, incluida una nueva para escaneo
+  prioritario, cámara simulada y permisos, apertura de informe con
+  equipo preseleccionado, protección de borradores y menú Home.
+  No se ha comprobado físicamente el aspecto en iPhone ni el acceso
+  real a cámara/GPS; depende del dispositivo y sus permisos.
+- Como antes: PWA local, sin sincronización de registros entre dispositivos
+  ni autenticación segura de empresa. No introducir datos reales hasta
+  implantar servidor, privacidad y copias de seguridad.
 
 NOVEDADES 0.6.7 (prevalecen sobre las notas históricas siguientes)
 - Técnico: Acciones (solo Ruta, Llamadas, Mantenimientos, Reparaciones),
