@@ -1,4 +1,4 @@
-GESTOR DE ASCENSORES — BETA 0.1
+GESTOR DE ASCENSORES — BETA 0.2 (CORREGIDA)
 
 Contenido:
 - index.html: aplicación
@@ -30,3 +30,7 @@ NOVEDADES BETA 0.2
 - Campos: nombre obligatorio, dirección completa y notas generales.
 - Guardar conserva el identificador del edificio al editar y mantiene los registros existentes.
 - Los mensajes de validación siguen apareciendo como avisos.
+
+CORRECCIÓN BETA 0.2
+- Corregido el cierre de la función de inicio que impedía ejecutar el JavaScript.
+- Actualizado el identificador de caché para que iPhone descargue esta versión corregida.
