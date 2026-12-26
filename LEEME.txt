@@ -1,5 +1,125 @@
-EQ Mobile Beta 0.6.2
-Instalar todos los archivos en la raíz de GitHub Pages.
-Base 0.6.1. Datos de prueba independientes (no se migran datos anteriores). Tres clientes y seis equipos ficticios.
-Solo informes guardados computan tiempo efectivo automático. Borradores descartados pasan al tiempo restante de jornada. Pausa hasta una hora según tiempo disponible. Aviso de hojas confirmadas inferiores a 8 h, pausa distinta de 1 h o diferencia de efectivo respecto a informes de al menos 1 min.
-Usuarios y claves de 0.6.1 sin cambios. Almacenamiento local, sin sincronización.
+EQ MOBILE — BETA 0.6.3.1
+Revisión directa de Beta 0.6.3.
+
+INSTALACIÓN EN GITHUB PAGES
+1. Descomprime el ZIP.
+2. En la raíz del repositorio gestor-ascensores-, sustituye los ocho archivos:
+   index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png,
+   logo-full.png, logo-symbol.png y LEEME.txt.
+3. Confirma los cambios (commit) y espera a que GitHub Pages complete el despliegue.
+4. Abre la app desde el icono del teléfono. Si todavía aparece Beta 0.6.3 o 0.6.2,
+   cierra la app, vuelve a abrirla y comprueba la versión. En Safari, recarga
+   la página tras el despliegue. El service worker utiliza una caché nueva.
+   No hace falta quitar el icono de inicio en condiciones normales.
+
+PERFILES DE PRUEBA
+Admin     0000 | Programador
+Oficina   0001 | Programador
+Tecnico1  1000 | Técnico
+Tecnico2  2000 | Técnico
+Tecnico3  3000 | Técnico
+El nombre de usuario no distingue mayúsculas de minúsculas.
+
+NOVEDAD 0.6.3.1 — GPS POR EQUIPO
+   En la ficha de cualquier ascensor, tanto técnicos como programadores
+   pueden pulsar Añadir/Cambiar ubicación, capturar el GPS del dispositivo
+   y revisar las coordenadas antes de Guardar ubicación. Si el GPS no está
+   disponible, se admiten coordenadas manuales en grados decimales.
+   El botón pequeño Maps abre Google Maps con la posición guardada.
+   También está disponible en la sección Ficha técnica. Se registra la
+   fecha, usuario y precisión estimada si la captura procede del GPS.
+   Se solicita ubicación solo al pulsar Capturar ubicación GPS. No se
+   realiza seguimiento en segundo plano. La precisión depende del
+   dispositivo; dentro de edificios o fosos puede ser insuficiente.
+   Se conservan las demás funciones de 0.6.3.
+   Pruebas internas: permisos de ambos perfiles, validación de
+   coordenadas, captura simulada, error de permiso, enlace Maps,
+   conservación de datos y prueba de regresión de 0.6.3. Falta prueba
+   real de GPS y Maps en el iPhone.
+
+NOVEDADES 0.6.3
+1. AVISO DE HOJAS.
+   Solo en la pantalla principal de Admin / Oficina, si alguna hoja confirmada
+   necesita revisión. Pulsar para abrir la lista y revisar la hoja.
+
+2. ANULAR JORNADA.
+   Debajo de Finalizar jornada. Requiere confirmación. Elimina la jornada
+   activa, su borrador, informes cerrados, fotos, repuestos de esos informes
+   y gastos asociados a la jornada. Si una llamada fue aceptada, cancelada o
+   cerrada en esa jornada, recupera su estado anterior cuando no haya sido
+   editada después por otra sesión. No elimina las llamadas creadas por
+   Oficina, los datos ajenos ni la foto de perfil. Vuelve al login.
+   Esta operación es irreversible en la beta local.
+
+3. FOTOGRAFÍAS.
+   Hasta 4 imágenes por informe. Original de hasta 12 MiB por foto,
+   convertido a JPEG de hasta 1600 px en su dimensión mayor y 450 KiB;
+   miniatura independiente de hasta 240 px y 40 KiB. Las miniaturas se
+   abren a mayor tamaño en una pantalla completa. El dispositivo debe
+   poder decodificar el formato original: JPEG/PNG/WebP son recomendados;
+   HEIC depende de la compatibilidad del navegador. La imagen se guarda
+   comprimida, no se conserva el original. La foto de perfil usa hasta
+   512 px y 120 KiB (miniatura: 128 px). El presupuesto total de fotos y
+   miniaturas almacenadas es de 80 MiB por instalación. Se utiliza
+   IndexedDB para no saturar el almacenamiento de los datos de texto.
+   Las fotos se consultan dentro de la app; la hoja PDF de jornada no
+   contiene las imágenes. No se envían a ningún servidor.
+   Los adjuntos huérfanos se depuran al eliminar su registro y en revisiones
+   posteriores; se conservan los adjuntos todavía referenciados.
+
+4. REPUESTOS.
+   Cada solicitud enlaza con su informe de origen. Compra confirmada
+   guarda automáticamente la fecha. Una compra ya registrada no se cambia
+   por otro clic. Si el programador edita el texto del material solicitado,
+   se considera una nueva solicitud y vuelve a pendiente de compra.
+
+5. FILTROS DE ÁREA.
+   Llamadas, Reparaciones, Equipos parados: Toda la empresa / Mi zona.
+   La zona son los equipos actualmente asignados al técnico, no el GPS ni
+   quién creó el informe. Llamadas abre inicialmente Toda la empresa para
+   que se vean también llamadas asignadas fuera de ruta; Reparaciones y
+   Equipos parados abren inicialmente Mi zona para técnicos.
+   Admin/Oficina pueden filtrar por la zona de cualquiera de los técnicos.
+   Los filtros conservan el buscador.
+
+6. FOTO DE PERFIL.
+   Subir/cambiar/quitar desde Mi perfil del técnico (también en su ficha
+   de personal para Admin/Oficina). Se muestra miniatura y vista ampliada.
+
+7. MANTENIMIENTO SEMESTRAL.
+   Un indicador separado del triaje operativo aparece en las listas y
+   fichas de ascensor. Verde: realizado en el semestre actual.
+   Ámbar: pendiente antes del vencimiento. Rojo: se cerró el semestre previo
+   sin una revisión y el actual sigue pendiente. Los ciclos son enero-junio
+   y julio-diciembre, según fecha local. Al hacer el mantenimiento actual
+   el indicador vuelve a verde; la ficha indica si el periodo anterior
+   quedó sin completar. Los equipos recién registrados comienzan a
+   controlarse desde el semestre de alta.
+   Se conservan 3 clientes y 6 equipos de ejemplo, con fechas ficticias
+   y un informe semestral ficticio para probar los tres colores. No se
+   simulan jornadas ni gastos de técnicos como si fueran reales.
+
+8. GASTOS.
+   Técnicos: Gastos > Añadir gasto > Furgoneta, importe de combustible
+   (euros) y kilometraje del odómetro (km enteros). Registro con fecha
+   automática, vinculada a la jornada abierta. Cada técnico ve los suyos.
+   Programadores: Gestión de gastos, listado de toda la empresa con
+   fecha, técnico, importe y kilometraje; buscador, total y edición/borrado
+   de registros. Al editar se conserva la fecha original.
+
+DATOS, SEGURIDAD Y ALCANCE
+Esta revisión 0.6.3.1 conserva el registro y las fotos de la Beta 0.6.3.
+No importa ni borra físicamente datos de 0.6.2 u otras versiones anteriores. El logo, colores, nombres
+y contraseñas de la versión anterior se mantienen. No hay servidor compartido:
+no se sincronizan los equipos, llamadas ni fotos entre teléfonos u ordenadores.
+Las contraseñas son de demostración sin cifrar. No utilizar información
+personal real ni imágenes de intervenciones reales en esta fase.
+
+VALIDACIÓN
+Se comprobó sintaxis de JS, estructura HTML y manifiesto, pruebas internas
+de flujos (roles, avisos, anulaciones con registros y llamadas, filtros,
+gastos, estado de mantenimiento, compras, fotos y perfil), compresión
+JPEG con biblioteca de canvas, persistencia simulada con IndexedDB y
+traducción básica al italiano. Falta prueba de Safari/iPhone real y del
+selector de imágenes del dispositivo. También falta prueba en múltiples
+dispositivos, que se abordará en fases siguientes.
