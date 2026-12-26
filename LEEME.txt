@@ -1,6 +1,8 @@
 EQ MOBILE — BETA 0.6.9
 EQ Elevate · Flujo de trabajo guiado / relevo técnico
 Evolución de Beta 0.6.8 Mobile.
+Ajuste de interfaz: Finalizar jornada y Anular jornada en Acciones.
+Misma versión y mismas claves de almacenamiento: se conservan los datos de 0.6.9.
 
 INSTALACIÓN EN GITHUB PAGES
 1. Descomprime el ZIP.
@@ -84,7 +86,7 @@ B. CONTINUAR O BUSCAR
 - Si otra persona intervino antes, ficha -> Relevo técnico -> informe de
   origen. No hay que recorrer todas las visitas anteriores.
 C. CIERRE DE JORNADA
-- Mi gestión -> Finalizar jornada -> revisar hoja -> corregir si procede
+- Acciones (pantalla principal) -> Finalizar jornada -> revisar hoja -> corregir si procede
   -> confirmar. Anular requiere confirmación y mantiene lógica previa.
 
 Decisiones: no añadir botones permanentes a los cuatro accesos operativos.
