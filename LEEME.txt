@@ -1,10 +1,10 @@
-EQ MOBILE — BETA 0.6.11
+EQ MOBILE — BETA 0.6.12
 Edición italiana — nueva base de pruebas local
 
 INSTALACIÓN
 1. Descomprimir y sustituir TODOS los archivos de la raíz del repositorio GitHub Pages.
 2. Esperar que GitHub Pages termine de publicar; cerrar y volver a abrir la PWA.
-3. Verificar el pie de página: EQ Mobile · Beta 0.6.11.
+3. Verificar el pie de página: EQ Mobile · Beta 0.6.12.
 4. Si el iPhone aún muestra la versión anterior, abrir la URL en Safari y recargar.
    No es necesario borrar la app instalada ni limpiar datos de otras versiones.
 
@@ -15,6 +15,52 @@ Tecnico1          1000  Técnico
 Tecnico2          2000  Técnico
 Tecnico3          3000  Técnico
 Commercialista1   9999  Commerciale
+
+NOVEDADES 0.6.12
+- Ufficio y Admin > Operazioni > Centro di controllo. Mapa principal con capas de
+  llamadas sin asignar, asignadas, en curso, concluidas hoy, equipos parados,
+  visitas bienales actuales/futuras y todos los ascensores. El mapa de inicio
+  comparte la lógica de filtros. Filtros de técnico, prioridad, matrícula,
+  dirección, cliente y clasificación geográfica. Las cifras de capas son
+  registros; los marcadores agrupados por ubicación pueden representar varios
+  ascensores. La lista muestra también equipos que carecen de coordenadas.
+- Módulo adaptable a móvil vertical/horizontal y pantalla de PC/TV. El botón
+  Schermo intero amplía el mapa y solicita pantalla completa si el navegador
+  lo permite. En iPhone, girar físicamente el teléfono con bloqueo de orientación
+  desactivado; la app no fuerza la orientación. Los registros se actualizan
+  al modificarlos localmente y ante cambios en otras pestañas del mismo origen
+  y navegador; no hay sincronización entre dispositivos.
+- Genera una llamada con autocompletado de ascensores del registro y asignación
+  inicial del técnico del equipo, que puede modificarse. Al escribir otro
+  equipo hay que seleccionar una sugerencia antes de guardar. Las visitas
+  bienales del calendario requieren asociar un equipo.
+- Fichas tipo expediente: matrícula, sobrenombre, cliente, técnico asignado,
+  semestral, estado y criticidad; QR visible, ampliable, imprimible y descargable
+  en SVG; exportación PDF con datos técnicos, QR e historial de intervenciones.
+  El QR abre la ficha correspondiente tras iniciar sesión en un dispositivo
+  que tenga ese equipo en el registro local. No es una URL pública de datos.
+- Técnicos: Mi ruta tiene Clienti e Impianti arriba; ambos disponen de búsqueda
+  y filtro de zona/empresa. No se repite el acceso al recorrido desde esa
+  pestaña. Reparaciones: pendientes (incluye en curso) y completadas (informe
+  cerrado); solo Commercialista1 realiza la validación comercial y consuntivo.
+  Admin y Assistant mantienen gestión operativa de órdenes y asignaciones.
+- Ausencias programadas se muestran si comienzan dentro de siete días;
+  las ausencias en curso prevalecen. Primeros cinco técnicos en este orden:
+  jornada no iniciada, ausente, ausencia programada y activo. Lista completa
+  accesible. El nombre Elevator Quality srl. figura en todos los encabezados.
+- 300 ascensores ficticios, llamadas de diferentes estados y visitas bienales
+  de prueba vinculadas a equipos. No corresponden a instalaciones reales.
+
+PRUEBA RÁPIDA 0.6.12
+1. Ufficio (0001) > Operazioni > Centro di controllo. Gira el móvil, alterna
+   casillas, selecciona técnico, escribe una matrícula y elige un equipo.
+2. Genera llamada desde el centro: escribe matrícula, dirección o cliente;
+   pulsa el resultado, revisa técnico y prioridad y guarda. Regresa al centro
+   para ver el nuevo registro. Calendario > nuevo evento de visita bienal >
+   elige equipo y técnico y guarda; activa la capa Visite biennali.
+3. Abre ficha de ascensor: comprueba las etiquetas y pulsa QR; exporta PDF.
+4. Tecnico1 (1000) > Mi ruta y Riparazioni; comprueba pestañas y transferencias.
+5. Commercialista1 (9999) > Lavori da verificare para validar el informe.
 
 NOVEDADES 0.6.11 (prevalecen sobre cualquier nota histórica)
 - Italiano predeterminado; Admin conserva el selector de idioma. Nuevas etiquetas
@@ -80,7 +126,7 @@ F. Admin/Assistant: Gestión de personal y actividad; consultar ausencia program
    Tecnico3. Assistant conserva las llamadas y los equipos; no ve Mappa percorso.
 
 LIMITACIONES DE BETA
-- Esta compilación reinicia los datos de demostración en claves 0611, aisladas de
+- Esta compilación reinicia los datos de demostración en claves 0612, aisladas de
   las versiones anteriores. No importa ni borra las claves anteriores.
 - PWA local sin servidor; cambiar de usuario EN EL MISMO dispositivo permite
   probar las funciones compartidas. No sincroniza distintos móviles ni PCs.
@@ -94,6 +140,6 @@ LIMITACIONES DE BETA
 - Pruebas ejecutadas: sintaxis JS, escenarios automatizados de login y roles,
   filtros, transferencia, llamadas/paradas, reparación compartida, cierre,
   gastos e inventario por matrícula, aprobación/planificación, cálculo por técnico,
-  PDF válido con logotipo y almacenamiento de documentos. No se pudo arrancar
+  PDF válido con logotipo y almacenamiento de documentos. En 0.6.12 se añadieron\n  pruebas automatizadas de capas y marcadores (Leaflet simulado), búsqueda, QR y PDF\n  de ficha, calendario vinculado, ausencias y permisos. Se renderizó el PDF.\n  No se pudo arrancar
   Chromium en el entorno de ejecución; falta revisión física de Safari/iPhone,
   cámara, interacción visual y actualización real de PWA.
