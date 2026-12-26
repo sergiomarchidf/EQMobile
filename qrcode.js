@@ -1256,5 +1256,5 @@ module.exports = QRCode;
 
 },
 };const cache={};function require(id){if(cache[id])return cache[id].exports;if(!modules[id])throw Error("QR module "+id);let m={exports:{}};cache[id]=m;modules[id](m,m.exports,require);return m.exports;}
-global.EQQR=require("./index");global.EQQRLevel=require("./QRErrorCorrectLevel");
+global.EQQR=require("./index");global.EQQRLevel=require("./QRErrorCorrectLevel");global.EQQRUtil=require("./QRUtil");global.EQQRRSBlock=require("./QRRSBlock");
 })(globalThis);

@@ -1,6 +1,8 @@
-EQ MOBILE — BETA 0.6.5.1
-Incidencias independientes, trazabilidad de informes, prioridades y rutas de llamadas.
-Evolución directa de Beta 0.6.5. No requiere APIs adicionales de pago.
+EQ MOBILE — BETA 0.6.6
+Central de Oficina, calendario, avisos críticos persistentes, PDF firmado,
+cámara QR, registro de llegada GPS y EQ Assistant.
+Evolución directa de Beta 0.6.5.1. No requiere nuevas APIs de pago para
+los flujos locales de esta versión.
 
 INSTALACIÓN EN GITHUB PAGES
 1. Descomprime el ZIP.
@@ -9,10 +11,10 @@ INSTALACIÓN EN GITHUB PAGES
    index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png,
    logo-full.png, logo-symbol.png, LEEME.txt, leaflet.js, leaflet.css,
    LEAFLET-LICENSE.txt, qrcode.js y QR-LICENSE.txt.
-   Se conservan los mismos 13 archivos de la beta 0.6.5.
+   Se conservan los mismos 13 archivos de la beta 0.6.5.1.
 3. Confirma los cambios (commit) y espera a que GitHub Pages complete
    el despliegue. Cierra y vuelve a abrir la PWA; en Safari recarga si
-   todavía aparece la versión anterior. Comprueba Beta 0.6.5.1.
+   todavía aparece la versión anterior. Comprueba Beta 0.6.6.
 4. Si el registro empieza con los datos DEMO, la actualización ha
    iniciado correctamente. No borra físicamente las versiones anteriores:
    usa una clave de almacenamiento y una base de medios distintas.
@@ -24,6 +26,154 @@ Tecnico1  1000 | Técnico
 Tecnico2  2000 | Técnico
 Tecnico3  3000 | Técnico
 El nombre de usuario no distingue mayúsculas de minúsculas.
+
+NOVEDADES 0.6.6 (sustituyen las reglas anteriores cuando difieren)
+
+1. EQUIPOS CRÍTICOS Y NOTIFICACIONES PERMANENTES
+   Umbral: 3 o más llamadas únicas no canceladas en las últimas 168 horas.
+   Se conservan las reglas de deduplicación de la 0.6.5.
+   Un aviso crítico se mantiene abierto incluso si las llamadas dejan de
+   estar dentro de esa semana. No se elimina manualmente ni se resuelve
+   solo por marcarlo revisado. En la pantalla del técnico aparece en
+   Notificaciones, no como aviso grande en el panel principal.
+   Se muestran los avisos de toda la empresa en Notificaciones, con
+   distinción de los asignados a su ruta. El contador de tareas del técnico
+   incluye solo sus avisos críticos asignados, además de mensajes no leídos.
+   La ficha del equipo y el mapa conservan el indicador crítico.
+   Al seleccionar un equipo crítico para un informe se muestra un aviso
+   emergente. Si la recurrencia actual bajó de 3, indica que persiste un
+   aviso pendiente, sin afirmar que hubo 3 llamadas en la última semana.
+   Para resolverlo se debe guardar un informe con motivo Reparación y
+   'Confirmar reparación del equipo crítico', con confirmación expresa.
+   No pueden quedar incidencias abiertas, equipo parado o rescates abiertos.
+   Resolver el aviso no cierra automáticamente llamadas independientes.
+   Se conserva historial del caso y del informe de resolución. Si se
+   anula o elimina el informe de resolución, se reabre el aviso cuando
+   corresponda. Si se produce una llamada nueva y se cumple el umbral,
+   se abre otro episodio; no se reabre inmediatamente solo por las mismas
+   llamadas ya tratadas. Admin/Oficina conservan el aviso en su panel.
+
+2. PDF DE SERVICIO Y CONSENTIMIENTO DE CORREO
+   Crear informe > Firma del cliente > Entrega del informe por correo.
+   El interruptor está desactivado por defecto. Si se autoriza el envío,
+   se exige una firma con nombre y dos correos válidos: cliente y oficina.
+   El correo del cliente parte de su ficha; el de Elevator Quality se
+   establece en Configuración de Oficina. No se configura ningún correo
+   real automáticamente. Es posible editar los destinatarios antes de guardar.
+   Tras guardar se presenta Informe preparado (No enviado) con 3 opciones:
+   - Descargar PDF de servicio: PDF A4 con referencia, equipo, cliente,
+     técnico, motivos, descripción, comprobaciones, estados, firma
+     vectorial manuscrita y consentimiento. Las fotos permanecen en la
+     app y no se adjuntan automáticamente al PDF.
+   - Compartir PDF: hoja nativa de compartir si el navegador acepta
+     archivos; si no, descargar.
+   - Abrir borrador de correo: cliente en Para y oficina en CC.
+     Adjuntar manualmente el PDF y enviar desde la aplicación de correo.
+   No se puede automatizar el envío ni confirmar una entrega sin servidor
+   de correo autenticado. No se presenta ningún correo como enviado.
+   El PDF de servicio también se puede descargar desde un informe guardado.
+   La firma es manuscrita local, no una firma electrónica certificada.
+
+3. CÁMARA QR
+   Escanear QR > Abrir cámara. Se solicita permiso solo al pulsar.
+   Se prefiere la cámara posterior. Se libera al salir de la pantalla,
+   ocultar la app o detenerla. También puede leerse desde una foto.
+   Se emplea BarcodeDetector si el navegador lo admite; además se
+   incluye un lector local de etiquetas QR generadas por EQ Mobile
+   (modo byte, nivel M) sin servicios de pago. Identifica el enlace de
+   la app y el ID del equipo registrado, sin abrir enlaces desconocidos.
+   El lector local valida el contenido frente a los módulos del código,
+   pero no incorpora corrección completa de errores; una etiqueta
+   borrosa, dañada o con mucha perspectiva podría no reconocerse.
+   Alternativas: cámara nativa del teléfono, matrícula o enlace QR.
+   La cámara real y la compatibilidad con el iPhone aún necesitan prueba.
+
+4. NOTIFICACIONES PUSH (PREPARADAS, INACTIVAS)
+   Service worker con manejadores push y pulsación de notificación,
+   protegidos por una constante desactivada. No se solicita permiso,
+   no se crean suscripciones, ni se contacta con un proveedor push.
+   Para activarlas hará falta configurar un servidor autenticado,
+   gestionar suscripciones y consentimiento, y probar iOS/Android.
+
+5. RUTAS
+   Máximo 5 equipos/paradas por itinerario sugerido o manual.
+   Los avisos que no caben están visibles en la lista, fuera del
+   itinerario actual. El origen GPS no se considera una parada.
+   Al abrir Google Maps se mantienen enlaces por tramos de hasta
+   4 paradas para compatibilidad con navegadores móviles.
+
+6. CALENDARIO
+   Acceso desde ambos paneles y desde Agenda inteligente. Vista mensual
+   con contadores por día, detalle, creación y edición. Motivos:
+   Vacaciones, Cita médica, Baja médica, Visita bienal con inspector,
+   Revisión furgoneta, Visita médica anual, Otros permisos.
+   Fecha/hora de inicio y fin, incluidos eventos de varios días.
+   El técnico crea eventos para sí mismo y edita/elimina los suyos
+   que haya creado; consulta los asignados por Oficina sin modificarlos.
+   Programadores pueden crear, modificar y borrar eventos, y asignarlos
+   a uno o más técnicos. No introducir diagnósticos ni datos médicos
+   detallados; los eventos todavía están en el registro local.
+
+7. EQ ASSISTANT (PROTOTIPO LOCAL)
+   Botón en las pantallas principales. Texto o dictado si el navegador
+   ofrece reconocimiento de voz; puede leer la respuesta si hay síntesis
+   de voz. El reconocimiento del navegador puede requerir Internet y
+   procesar sonido externamente: se pide confirmación.
+   Interpreta comandos sencillos en español/italiano: llamadas pendientes,
+   avisos críticos, mantenimientos, ruta, calendario, informe con plantilla.
+   Oficina también puede preparar llamadas y notificaciones. Abre un
+   formulario para revisión; NO guarda, envía ni modifica automáticamente.
+   Ejemplos:
+     "Qué llamadas tengo pendientes"
+     "Añadir evento revisión furgoneta mañana a las nueve"
+     "Crear informe desde plantilla ajuste de puertas"
+     "Generar llamada DEMO-02-01 motivo Puerta irregular asignar Tecnico2"
+     "Crear notificación Tecnico1 mensaje Revisar ruta"
+   El motor es un intérprete de comandos local, no un modelo de IA real.
+   No usa una clave API, ni chat externo, ni responde de forma abierta.
+   La integración con IA generativa requiere un servidor que proteja
+   credenciales y permisos y está pendiente.
+
+8. OFICINA: CENTRAL DE LLAMADAS
+   Indicadores superiores: pendientes (abiertas no en curso), en curso,
+   realizadas hoy y equipos parados. Botón grande Generar llamada.
+   Admin/Oficina disponen de filtros Municipio y Barrio / zona, cuyos
+   valores se actualizan con las fichas de ascensor. Se puede entrar a
+   cada indicador para ver la lista filtrada. Los seis equipos DEMO
+   incluyen barrios/zonas operativas de Roma (Campo Marzio, Parione,
+   Ponte, Castro Pretorio, San Giovanni). Añadir otros municipios de
+   Lazio en las fichas y aparecerán en los filtros. No realiza una
+   geocodificación de barrios automática.
+
+9. REGISTRO AUTOMÁTICO DE LLEGADA
+   DESACTIVADO por defecto por técnico. Habilitar en Mi perfil > Registro
+   de llegada GPS o desde el informe. Cuando el técnico lo autorice y
+   seleccione un equipo con jornada abierta, se solicita un punto GPS
+   automáticamente, una sola vez por informe/equipo. No hay un seguimiento
+   continuo ni localización en segundo plano. Si se deniega el permiso,
+   se puede volver a intentar sin bloquear el informe.
+   Oficina > Técnicos activos > técnico: última llegada observada,
+   fecha, equipo, precisión, distancia aproximada al equipo y enlace Maps.
+   Se incluye en Recorridos GPS locales y se conserva 7 días; al descartar
+   borrador o anular jornada se elimina el punto asociado. Las posiciones
+   se pueden borrar con los puntos GPS de la jornada. No es una prueba de
+   presencia física ni se sincroniza entre dispositivos. No se pide GPS
+   a los perfiles de Oficina al crear informes administrativos.
+
+10. VALIDACIÓN 0.6.6
+   Pasaron seis suites internas: regresión base, GPS, mapa, operaciones de
+   0.6.5, incidencias/rutas de 0.6.5.1 y funciones nuevas. Se comprobó un
+   QR generado por la biblioteca real (matriz, raster y giro), rechazo
+   de imagen vacía, permisos y liberación de cámara simulados, umbral
+   exacto 3 y persistencia, resolución/anulación y nueva recurrencia,
+   calendario/roles, asistente sin escritura automática, PDF A4 y firma
+   vectorial (renderizado y extracción de texto), consentimiento GPS,
+   rechazo de respuestas GPS obsoletas, filtros, rutas y traducción.
+   Falta prueba en navegador real, cámara GPS física, compartir PDF y
+   borrador de correo reales en cada plataforma. No es una versión
+   productiva: los perfiles, contraseñas y datos siguen siendo locales
+   y de prueba. No introducir datos personales reales antes de diseñar
+   autenticación, permisos y almacenamiento centralizados.
 
 NOVEDADES 0.6.5.1
 1. REFERENCIAS PERMANENTES DE INFORME.
@@ -121,7 +271,8 @@ NOVEDADES 0.6.5.1
 NOVEDADES 0.6.5
 1. ALERTAS DE RECURRENCIA
    0-1 llamada: normal (sin etiqueta adicional).
-   2-3: Atención. 4 o más: Crítico.
+   (Regla histórica anterior a 0.6.6: 2-3 Atención; 4 o más Crítico.)
+   En 0.6.6: 2 Atención; 3 o más Crítico.
    Se consideran llamadas recibidas en las últimas 168 horas, no los
    informes. Se incluyen llamadas abiertas, activas, asignadas y cerradas.
    Se excluyen llamadas canceladas, fuera de plazo, futuras y duplicados
@@ -131,8 +282,8 @@ NOVEDADES 0.6.5
    Notificaciones, buscador, ficha, historial de recurrencia, agenda y mapa.
    Un aviso crítico tiene episodio único mientras se mantenga el umbral.
    El programador puede marcarlo como revisado sin eliminar su estado.
-   El episodio se cierra al bajar de cuatro avisos: se conserva su
-   historial. El mapa añade un aro rojo al marcador, sin alterar el
+   Desde 0.6.6, el episodio solo se cierra mediante la reparación
+   confirmada: se conserva su historial. El mapa añade un aro rojo al marcador, sin alterar el
    triaje operativo; equipo parado o rescate tiene prioridad inmediata.
    Los avisos son locales dentro de la app, no notificaciones push.
 
@@ -416,7 +567,7 @@ NOVEDADES 0.6.3
    de registros. Al editar se conserva la fecha original.
 
 DATOS, SEGURIDAD Y ALCANCE
-La Beta 0.6.5.1 empieza con un registro local independiente y limpio, con
+La Beta 0.6.6 empieza con un registro local independiente y limpio, con
 los datos DEMO indicados. No importa ni borra físicamente datos ni
 fotos de versiones anteriores. No se recomienda usar datos reales
 hasta implementar almacenamiento y autenticación compartidos. El logo, colores, nombres
