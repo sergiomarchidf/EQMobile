@@ -1,210 +1,106 @@
-BETA 0.6.13.2 — Correzione salvataggio locale
-Compatibile con i dati JSON della 0.6.13 e 0.6.13.1. In caso di quota insufficiente usa compressione reversibile nello stesso archivio. Non elimina chiavi precedenti. Non tornare a versioni precedenti dopo la compressione: non leggono il nuovo formato. Test Node VM: quota simulata, riapertura, sei sessioni simulate, Unicode, rollback. Causa iOS non ancora riprodotta; prova fisica necessaria.
+ELEVATOR QUALITY srl. — EQ Mobile / EQ Mobile Studio
+BETA 0.7.0 | PRIMERA GENERACIÓN STUDIO
 
-EQ MOBILE — BETA 0.6.13.1 (AUDITADA)
-Edición italiana — revisión de mantenimiento de la 0.6.13
+INSTALACIÓN EN GITHUB PAGES
+1. Descarga y descomprime el ZIP.
+2. Sube TODOS los archivos de esta carpeta a la raíz del repositorio habitual,
+   sustituyendo los anteriores del mismo nombre. No subas el ZIP comprimido.
+3. Espera al despliegue de GitHub Pages. Abre Safari/Chrome y comprueba el
+   pie de página: EQ Mobile · Beta 0.7.0.
+   EQ Mobile:        https://sergiomarchidf.github.io/gestor-ascensores-/
+   EQ Mobile Studio: https://sergiomarchidf.github.io/gestor-ascensores-/studio.html
+4. En iPhone, abre cada URL en Safari y usa Compartir > Añadir a pantalla de inicio.
+   En Android y PC, abre la URL en un navegador compatible e instala la PWA
+   desde su menú, si la instalación está disponible. No son aplicaciones
+   nativas ni instaladores de las tiendas.
+5. Studio solo permite el perfil Admin principal. PIN demostrativo inicial:
+   Admin 0000 | Ufficio (Oficina) 0001 | Tecnico1 1000 | Tecnico2 2000 |
+   Tecnico3 3000 | Commercialista1 9999.
+   Estos PIN son ejemplos locales y NO son credenciales seguras de producción.
+   Si se cambiaron en un registro previo, se conservan.
 
-INSTALACIÓN
-1. Descomprimir y sustituir TODOS los archivos de la raíz del repositorio GitHub Pages.
-2. Esperar que GitHub Pages termine de publicar; cerrar y volver a abrir la PWA.
-3. Verificar el pie de página: EQ Mobile · Beta 0.6.13.1.
-4. Si el iPhone aún muestra la versión anterior, abrir la URL en Safari y recargar.
-   No es necesario borrar la app instalada ni limpiar datos de otras versiones.
+NUEVO: EQ FEEDBACK
+- Desde Il mio profilo / EQ Feedback, usuarios envían asunto, categoría, texto y
+  opcionalmente UN screenshot (origen máx. 12 MB, compresión JPEG hasta 450 KB
+  y miniatura hasta 40 KB). No se adjuntan datos privados automáticamente.
+- Admin recibe una notificación en el registro local y ve los nuevos mensajes
+  en la bandeja Feedback de Studio. Estado: Nuovo, In revisione, Pianificato,
+  Risolto, Archiviato. Puede responder y el usuario recibe una notificación local.
+- No hay envío al móvil de otra persona, correo ni push sin servidor.
 
-REVISIÓN 0.6.13.1
-- Conserva las claves de datos y de archivos 0613 para no perder registros de
-  la beta inmediatamente anterior. El caché PWA se actualiza. Las bases de
-  otras versiones siguen aisladas.
-- Validación de vínculos entre llamadas, informes, equipo, cliente, técnico,
-  jornada, reparaciones, contratos y presupuestos; bloqueo de cambios que
-  dejarían relaciones incoherentes, incluidos los presupuestos en borrador.
-- Detección de cambios de otra pestaña antes de guardar. Ante el conflicto
-  se rechaza la edición obsoleta y se recarga la base; reabrir el formulario.
-  No es sincronización entre dispositivos ni una transacción de servidor.
-- Corrección de retorno de llamada originalmente sin asignar y restauración
-  de parada si se anula la jornada que registró la puesta en servicio.
-- Acceso de Ufficio a planificación comercial sin ofrecer botones prohibidos;
-  acceso de Commercialista al QR; contadores y listas de avisos coherentes.
-- Cabecera sin recorte de Commercialista1; badges, etiquetas y tablas
-  adaptados a 320/390 px, mapa y filtros en horizontal y escritorio.
-- Índice de informes por ascensor y búsqueda de clientes con menos pasadas.
-- Auditoría: 527 estados de pantalla, 2.285 pruebas de navegación por seis
-  perfiles, 196 acciones distintas observadas; sin errores inesperados en
-  esa pasada. Simulación de DOM y dispositivos, pruebas de mutación y conflictos;
-  178 comprobaciones de maquetación estática en motor de navegador y cinco
-  PDF renderizados. Falta prueba física en iPhone/Android y sincronización
-  real multiusuario. Véase informe de auditoría entregado por separado.
+STUDIO
+- Panoramica: recuentos, acceso a cada herramienta.
+- Registri: directorios principales y editor JSON avanzado con revisión de
+  tipos, referencias y dependencias. Se preserva el ID. Los campos críticos
+  de relaciones/estado se modifican por los formularios operativos, no por el
+  editor JSON. Audit y ciertos registros derivados son de solo lectura.
+- Layout: categoría, sección, teléfono o PC/tablet. Ordena los módulos
+  disponibles dentro de su área con arrastre (PC) o flechas (móvil). No es un
+  editor libre de posiciones pixel a pixel; no crea código ni elimina flujos
+  esenciales. Sandbox permite ver la configuración publicada o en borrador.
+- Moduli / campi: campos adicionales de ficha de ascensor e informe de
+  servicio. Tipos: texto corto/largo, número, fecha, desplegable, check, sí/no.
+  Obligatorio opcional y condición de mantenimiento/pendiente en informes.
+  Los informes cerrados retienen el esquema y el modelo PDF de su versión.
+  Las comprobaciones estándar y la firma obligatoria permanecen protegidas.
+- Categorie: crear, nombrar y asignar categorías basadas en permisos estándar
+  de técnico, Assistant o comercial; no se otorgan permisos arbitrarios.
+  El Admin principal está protegido y los cambios de rol con tareas activas
+  requieren reasignar primero las dependencias.
+- Moduli custom: registro no-code con campos personalizados, registros por
+  usuario, acceso por categorías, fecha y autor. Los datos se conservan al
+  retirar un módulo de la configuración.
+- Statistiche: contadores configurables por categoría, como tarjetas o barras.
+- Automazioni: notificación LOCAL al crear llamada, informe o feedback;
+  reglas activadas en configuración publicada. No son trabajos en segundo plano.
+- Testi e PDF: edición de etiquetas existentes en italiano/español, título
+  y nota del PDF de servicio. Los formularios estándar y firma no se alteran.
+- Knowledge: base de conocimiento editable por Admin, buscable por marca,
+  código y texto. No sustituye a la documentación del fabricante.
+- Sandbox: un perfil cada vez, solo lectura, no inicia una jornada, no guarda,
+  no activa cámara ni GPS. Lab: copia en RAM para probar cambios e integridad;
+  se pierde al salir o descartar. No es una segunda base operativa.
+- Diagnostica: integridad referencial y almacenamiento, exportación JSON.
+- Pubblica / Backup: borrador y publicación, historial de versiones y
+  restauración como borrador; exportar/importar configuración JSON. Exportar
+  app + configuración en ZIP contiene los archivos estáticos y EQStudio_config.json
+  (no datos operativos). Para aplicar esa configuración en otro navegador,
+  importa el JSON en Studio > Pubblica y publícalo expresamente.
+  Exportación de registros JSON incluye referencias de archivos, NO los blobs
+  de fotos/documentos de IndexedDB. No es una copia completa ni un sistema
+  de recuperación de desastres. Proteger los JSON de datos (contienen PIN).
 
-PERFILES DE DEMOSTRACIÓN
-Admin             0000  Administración
-Ufficio           0001  Assistant (alias Oficina)
-Tecnico1          1000  Técnico
-Tecnico2          2000  Técnico
-Tecnico3          3000  Técnico
-Commercialista1   9999  Commerciale
+EQ MOBILE
+- Se mantiene el flujo de 0.6.13.2, QR, calendario/planning, rutas sugeridas,
+  GPS local opt-in, mapa de control TV, fichas, mantenimiento, llamadas,
+  reparación compartida, repuestos, comercial, gastos, hojas y PDF.
+- En Mi perfil: EQ Elevate, Classic o Minimal y tema claro/oscuro/automático.
+- En gestión: Knowledge, módulos personalizados (si se han publicado);
+  simulador sencillo de costes para Admin/comercial, sin crear presupuestos.
+- Ficha de equipo: passaporto digitale, historial, documentos, QR y PDF.
+- Se reutiliza el almacenamiento de 0.6.13.2: no se elimina información
+  previa. Primera instalación mantiene los datos ficticios de demostración.
 
-NOVEDADES 0.6.13 (prevalecen sobre cualquier nota anterior)
-- Home reúne Notifiche e Impianti fermi. Un único punto rojo pequeño, sin
-  números, señala las alertas pendientes; cada opción del menú tiene su propio
-  contador de pendientes. Los técnicos cuentan las tareas de su zona; los
-  perfiles de gestión tienen acceso a las alertas de su ámbito.
-- Centro di controllo: botones de capas interactivos, sin casillas ni sección
-  Livelli della mappa ni lista redundante de resultados. El buscador único
-  superior autocompleta por matrícula, dirección, sobrenombre o cliente.
-  Seleccionar un equipo lo aísla en el mapa y ofrece Genera chiamata con el
-  equipo ya seleccionado; también permite consultar su ficha. Seleccionar
-  un cliente muestra únicamente sus equipos. Borrar la selección recupera
-  las capas anteriores. Filtros adicionales en el panel plegable.
-- Ufficio: se elimina el acceso a la agenda inteligente; se conserva Calendario.
-- Los mapas de equipos reutilizan la estética y los controles principales del
-  Centro di controllo; el historial GPS conserva sus filtros propios.
-- Previsualización local de PDF antes de exportar o compartir: fichas,
-  informes de servicio, hojas de jornada, presupuestos, informes de mejora
-  y documentos PDF adjuntos. Navegación por páginas y zoom, exportación del
-  mismo archivo previsualizado; alternativa nativa si el visor no es compatible.
-  PDF.js y sus fuentes se incluyen en el ZIP: no requiere instalación de una app
-  adicional. El informe de mejora en PDF contiene texto y número de fotos;
-  las fotos adjuntas se consultan en el informe de la app.
-- Instalar los 19 archivos del ZIP, incluidos los dos módulos .mjs y las fuentes
-  .ttf. No eliminar los archivos nuevos de licencia.
+LIMITACIONES IMPORTANTES
+El ámbito de esta primera beta 0.7 es local, no un servicio multiusuario real.
+Las dos PWAs comparten localStorage/IndexedDB si el navegador conserva la
+misma partición y origen; en iOS dos iconos instalados pueden tener almacenes
+separados. En tal caso prueba Studio y Mobile dentro del mismo Safari y
+transfiere configuración mediante JSON cuando sea necesario. No existe
+sincronización de registros entre teléfonos, usuarios o PCs.
+Los permisos son comprobaciones del cliente y no seguridad de servidor.
+No utilizar datos reales de personas, clientes, firmas, coordenadas privadas
+ni jornada salarial en esta beta pública. Para producción se requiere backend
+autenticado, permisos en servidor, sincronización, copias completas y revisión
+de privacidad. Los mapas de fondo necesitan internet; su caché no es completa.
+El software sigue siendo una beta: verificar el comportamiento en cada equipo.
 
-PRUEBA RÁPIDA 0.6.13
-1. Entra en Ufficio (0001), pulsa Home y revisa Notifiche e Impianti fermi.
-2. En Operazioni > Centro di controllo, activa una capa, busca una matrícula,
-   dirección o cliente y elige una sugerencia. Comprueba el mapa aislado.
-3. Desde el equipo seleccionado pulsa Genera chiamata; comprueba el equipo
-   preseleccionado. Regresa al mapa y borra la búsqueda para recuperar capas.
-4. Abre la ficha de un equipo y exporta PDF: debe abrirse el visor dentro
-   de EQ Mobile. Revisa las páginas, amplía y descarga solo al decidirlo.
-5. Prueba los mapas de otros roles, el modo ampliado y el móvil horizontal.
-
-HISTORIAL 0.6.12
-- Ufficio y Admin > Operazioni > Centro di controllo. Mapa principal con capas de
-  llamadas sin asignar, asignadas, en curso, concluidas hoy, equipos parados,
-  visitas bienales actuales/futuras y todos los ascensores. El mapa de inicio
-  comparte la lógica de filtros. Filtros de técnico, prioridad, matrícula,
-  dirección, cliente y clasificación geográfica. Las cifras de capas son
-  registros; los marcadores agrupados por ubicación pueden representar varios
-  ascensores. La lista muestra también equipos que carecen de coordenadas.
-- Módulo adaptable a móvil vertical/horizontal y pantalla de PC/TV. El botón
-  Schermo intero amplía el mapa y solicita pantalla completa si el navegador
-  lo permite. En iPhone, girar físicamente el teléfono con bloqueo de orientación
-  desactivado; la app no fuerza la orientación. Los registros se actualizan
-  al modificarlos localmente y ante cambios en otras pestañas del mismo origen
-  y navegador; no hay sincronización entre dispositivos.
-- Genera una llamada con autocompletado de ascensores del registro y asignación
-  inicial del técnico del equipo, que puede modificarse. Al escribir otro
-  equipo hay que seleccionar una sugerencia antes de guardar. Las visitas
-  bienales del calendario requieren asociar un equipo.
-- Fichas tipo expediente: matrícula, sobrenombre, cliente, técnico asignado,
-  semestral, estado y criticidad; QR visible, ampliable, imprimible y descargable
-  en SVG; exportación PDF con datos técnicos, QR e historial de intervenciones.
-  El QR abre la ficha correspondiente tras iniciar sesión en un dispositivo
-  que tenga ese equipo en el registro local. No es una URL pública de datos.
-- Técnicos: Mi ruta tiene Clienti e Impianti arriba; ambos disponen de búsqueda
-  y filtro de zona/empresa. No se repite el acceso al recorrido desde esa
-  pestaña. Reparaciones: pendientes (incluye en curso) y completadas (informe
-  cerrado); solo Commercialista1 realiza la validación comercial y consuntivo.
-  Admin y Assistant mantienen gestión operativa de órdenes y asignaciones.
-- Ausencias programadas se muestran si comienzan dentro de siete días;
-  las ausencias en curso prevalecen. Primeros cinco técnicos en este orden:
-  jornada no iniciada, ausente, ausencia programada y activo. Lista completa
-  accesible. El nombre Elevator Quality srl. figura en todos los encabezados.
-- 300 ascensores ficticios, llamadas de diferentes estados y visitas bienales
-  de prueba vinculadas a equipos. No corresponden a instalaciones reales.
-
-PRUEBA RÁPIDA 0.6.12 (histórica; usar los botones en vez de las antiguas casillas)
-1. Ufficio (0001) > Operazioni > Centro di controllo. Gira el móvil, alterna
-   botones de capas, selecciona técnico, escribe una matrícula y elige un equipo.
-2. Genera llamada desde el centro: escribe matrícula, dirección o cliente;
-   pulsa el resultado, revisa técnico y prioridad y guarda. Regresa al centro
-   para ver el nuevo registro. Calendario > nuevo evento de visita bienal >
-   elige equipo y técnico y guarda; activa la capa Visite biennali.
-3. Abre ficha de ascensor: comprueba las etiquetas y pulsa QR; exporta PDF.
-4. Tecnico1 (1000) > Mi ruta y Riparazioni; comprueba pestañas y transferencias.
-5. Commercialista1 (9999) > Lavori da verificare para validar el informe.
-
-NOVEDADES 0.6.11 (prevalecen sobre cualquier nota histórica)
-- Italiano predeterminado; Admin conserva el selector de idioma. Nuevas etiquetas
-  comerciales/operativas redactadas en italiano; algunas no tienen equivalente
-  español al seleccionar ES. No se traducen textos redactados por el usuario.
-- Admin se llama Admin. La gestión del técnico elimina los accesos duplicados a
-  informes de mejora y la franja «jornada en curso» en pestañas secundarias.
-- Mi perfil: marcar furgón y asignar matrícula. El inventario y los gastos
-  conservan la matrícula original aunque cambie el conductor. Administración:
-  Gestione furgoni, gastos por matrícula/técnico/fecha, inventario, kilometraje.
-- Listas de zona: los técnicos comienzan en Mi zona. Transferencias reversibles
-  de llamadas, mantenimiento del semestre y órdenes de reparación planificadas.
-  Se conserva la trazabilidad; las intervenciones activas con borrador no se
-  transfieren mientras exista trabajo en curso.
-- En generar llamada, «Ascensore fermo» actualiza el estado. Si no se ha escogido
-  técnico, se asigna al de la ruta del equipo parado. Notificación de nueva llamada
-  con enlace a su ficha. La señal de parada no se elimina por cancelar la llamada:
-  requiere confirmar puesta en servicio en informe o desde la ficha de llamada.
-- Ausencias previstas y vigentes del calendario; etiquetas diferenciadas y motivo,
-  inicio, fin y duración en actividad/personal. No se registran diagnósticos.
-- Assistant: no ofrece acceso a mapa de ruta general, conserva mapa operativo
-  y ruta sugerida de llamadas.
-- Admin/Assistant crean órdenes de reparación, seleccionan uno o varios técnicos.
-  El primero en iniciar el informe actúa de responsable. Los colaboradores
-  registran intervalos de trabajo individuales; el informe único conserva sus horas
-  y la suma total. Los tiempos se imputan a cada jornada al cerrar el informe.
-  No se permite guardar mientras haya algún colaborador trabajando. La jornada
-  de un colaborador no puede cerrarse hasta que termine el informe compartido.
-  En caso de reasignación del responsable, se conservan los tiempos ya realizados.
-- Commerciale: tareas por informes pendientes, parados, recambio solicitado o
-  informes de mejora. Abrir una mejora por Commerciale/Admin crea borrador de
-  presupuesto vinculado automáticamente. Se registra la decisión de descarte.
-  Presupuestos con líneas, precios, descuento, condiciones, PDF con logotipo,
-  estados, confirmación, seguimiento y planificación por Assistant. Se vincula la
-  orden existente en lugar de duplicar una incidencia. Consuntivo de coste interno
-  por técnico, materiales, desplazamiento y margen estimado; validación final.
-  Catálogo, proveedores, contratos, agenda de seguimiento, archivo de PDFs/links,
-  mapa de oportunidades, estadísticas y modernizaciones en versión básica local.
-- Se incluyen 300 equipos ficticios, llamadas nuevas, vehículos y recambios,
-  órdenes con múltiples participantes, presupuestos en estados diferentes y
-  ausencia programada. Los registros DEMO no representan instalaciones reales.
-
-PRUEBAS RECOMENDADAS
-A. Admin: entrar en Operaciones; generar llamada, seleccionar equipo y técnico,
-   activar «Ascensore fermo», guardar. Equipo en listado de parados.
-   Cerrar sesión y entrar como ese técnico: Notificaciones > Visualizza chiamata.
-B. Tec1: Mi gestione > Rapporti di miglioramento > Nuovo rapporto; seleccionar
-   equipo, introducir título/descripción, guardar. Cerrar sesión. Entrar como
-   Commercialista1; abrir el informe. Comprobar el borrador automático.
-   Añadir línea de material/mano de obra y exportar PDF; registrar envío/aceptación.
-   Ufficio: Pianificazione > Lavori da pianificare > seleccionar presupuesto.
-C. Admin: crear reparación con Tecnico1 y Tecnico2. Salir. Tecnico1 > Riparazioni,
-   abrir la orden y comenzar como responsable. Cerrar sesión sin finalizar jornada.
-   Tecnico2 > Riparazioni > Inizia lavoro; después Termina lavoro. Salir.
-   Volver a Tecnico1, completar descripción, decisión de incidentes y firma, guardar.
-   Commercialista1 > Lavori da verificare. Validar y comprobar las horas en el informe.
-D. Técnico: editar Furgone en Mi perfil; añadir gasto y material; cambiar matrícula.
-   Admin/Assistant: Gestione furgoni > seleccionar matrícula anterior y comprobar
-   historial; Gestión de gastos > filtrar por fechas y matrícula.
-E. Transferencia: Técnico1 > Llamadas > Tutta l'azienda > llamada no iniciada de
-   otro técnico > Prendi in carico; devolver desde su ficha. Filtro Mi zona al entrar.
-F. Admin/Assistant: Gestión de personal y actividad; consultar ausencia programada de
-   Tecnico3. Assistant conserva las llamadas y los equipos; no ve Mappa percorso.
-
-LIMITACIONES DE BETA
-- Esta compilación conserva las claves de la 0.6.13 (0613), aisladas de
-  otras versiones. La primera instalación prepara datos de demostración.
-- PWA local sin servidor; cambiar de usuario EN EL MISMO dispositivo permite
-  probar las funciones compartidas. No sincroniza distintos móviles ni PCs.
-  Los PIN y controles de roles son de demostración, no seguridad de producción.
-  No se recomienda guardar datos reales, información médica detallada ni
-  información confidencial hasta incorporar servidor y permisos reales.
-- No envía automáticamente mensajes, presupuestos, facturas fiscales ni
-  notificaciones push. Registrar envío/aceptación es una acción manual.
-- La cartografía utiliza los mapas externos existentes, con conexión a Internet;
-  no hay garantía de disponibilidad de servicios externos.
-- Pruebas ejecutadas: sintaxis JS, escenarios automatizados de login y roles,
-  filtros, transferencia, llamadas/paradas, reparación compartida, cierre,
-  gastos e inventario por matrícula, aprobación/planificación, cálculo por técnico,
-  PDF válido con logotipo y almacenamiento de documentos. En 0.6.13 se comprobaron
-  las capas y marcadores (Leaflet simulado), búsqueda y selección aislada, vuelta
-  a filtros, contadores, permisos, llamadas preseleccionadas y generación de los
-  cinco PDF. Cada página se renderizó con el motor PDF.js incluido. No se pudo arrancar
-  Chromium en el entorno de ejecución; falta revisión física de Safari/iPhone,
-  cámara, interacción visual y actualización real de PWA.
+PRUEBAS REALIZADAS
+Pruebas automatizadas JavaScript en entorno simulado: regresión de
+flujos operativos; cinco rutas de PDF; mapas, filtros, permisos;
+acceso a Studio, borradores y publicación de configuración, campos obligatorios,
+perfiles, edición de módulos, feedback y respuestas, automaciones, aislamiento
+del almacén en sandbox y Lab. Verificado el archivo ZIP.
+No se ha podido ejecutar un navegador real en este entorno de trabajo.
+Pendiente: validación visual / gestual en Safari iPhone, Android y PC,
+instalación de PWAs y prueba offline / service worker en dispositivos reales.

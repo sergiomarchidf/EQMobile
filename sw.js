@@ -1,10 +1,10 @@
-const CACHE='eqmobile-0.6.13.2-r1';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-full.png','./logo-symbol.png','./leaflet.js','./leaflet.css','./qrcode.js','./pdf-viewer.mjs','./pdf-worker.mjs','./LiberationSans-Regular.ttf','./LiberationSans-Bold.ttf'];
+const CACHE='eqmobile-0.7.0-r2';
+const ASSETS=['./','./index.html','./studio.html','./studio.webmanifest','./studio-icon-192.png','./studio-icon-512.png','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-full.png','./logo-symbol.png','./leaflet.js','./leaflet.css','./qrcode.js','./pdf-viewer.mjs','./pdf-worker.mjs','./LiberationSans-Regular.ttf','./LiberationSans-Bold.ttf','./LEAFLET-LICENSE.txt','./QR-LICENSE.txt','./PDFJS-LICENSE.txt','./LIBERATION-LICENSE.txt','./LEEME.txt'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&/^(eq|gestor)/i.test(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;
- if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{if(r.ok){let copy=r.clone();caches.open(CACHE).then(c=>c.put('./index.html',copy));}return r}).catch(()=>caches.match('./index.html')));return}
+ if(e.request.mode==='navigate'){const page=new URL(e.request.url).pathname.endsWith('/studio.html')?'./studio.html':'./index.html';e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(page,copy));}return r}).catch(()=>caches.match(page)));return}
  e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));
 });
 /* Prepared, not activated. No subscription or permission request in 0.6.13.
