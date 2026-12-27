@@ -12,4 +12,7 @@ INSTALLAZIONE / ACTUALIZACIÓN
 
 10. 0.7.2: Studio mantiene el mismo origen y almacenamiento cuando el navegador lo permite. Zonas DEMO rectangulares ilustrativas, no límites administrativos. Pruebas estáticas de sintaxis realizadas; pruebas de navegador y dispositivo pendientes. No instalar sobre datos reales sin backup.
 
-11. Revisión estática r2: Studio 0.1, selector territorial corregido. El ZIP Studio es un complemento del paquete completo Mobile; ambos se publican en la misma raíz. No se ha verificado navegación real: Chromium bloquea el acceso local.
+11. Actualización visual: iconos de escritorio extraídos de la referencia del usuario, cabecera EQ común y barra inferior fija. Versiones funcionales conservadas: Mobile 0.7.2 y Studio 0.1.
+12. Mobile: publica TODOS los archivos de su ZIP en el repositorio habitual. Studio integrado: misma URL añadiendo studio.html.
+13. Studio independiente: publica TODOS los archivos de su ZIP en su propio repositorio Pages, incluida la entrada index.html, el núcleo y mobile.html (necesario para Sandbox). El manifiesto de Studio instala studio.html. Ambos comparten el almacenamiento solo si se abren en el mismo origen, navegador y contenedor; no hay sincronización entre dispositivos ni autentificación de servidor. Si las PWA de iOS aíslan el almacenamiento, utiliza Studio integrado en Mobile. Recarga Mobile después de publicar cambios en Studio. No abras sesiones simultáneas para editar los mismos registros.
+14. Si el icono instalado no cambia, elimina solo el acceso directo (no borres los datos del navegador) y vuelve a instalar desde Safari o el navegador compatible. Haz backup de registros antes de actualizar.
