@@ -1,4 +1,4 @@
-EQ MOBILE · EQ MOBILE STUDIO — BETA 0.7.1
+EQ MOBILE BETA 0.7.2 · EQ STUDIO BETA 0.1
 INSTALLAZIONE / ACTUALIZACIÓN
 1. Extraer el ZIP y subir TODOS los archivos de esta carpeta a la raíz del mismo repositorio GitHub Pages que usa EQ Mobile. Reemplazar los archivos homónimos. No subir el ZIP comprimido.
 2. Esperar que GitHub Pages publique. Abrir la URL habitual, cerrar y volver a abrir la PWA si aún muestra la versión anterior. Studio: misma URL, añadiendo studio.html.
@@ -9,3 +9,7 @@ INSTALLAZIONE / ACTUALIZACIÓN
 7. EQ Bot es local, no IA generativa remota. Busca registros, índice, texto de PDFs y experiencias revisadas, prepara formularios y no realiza cambios sin confirmación. No sustituye a procedimientos oficiales ni formación.
 8. Para un equipo provisional sin GPS válido, se registra la dirección, pero no se inventa una ubicación. Añadir coordenadas verificadas en la ficha para mostrarlo en mapa.
 9. El archivo integrity071.json contiene hashes de recursos estáticos para la diagnosis. No es una firma criptográfica independiente.
+
+10. 0.7.2: Studio mantiene el mismo origen y almacenamiento cuando el navegador lo permite. Zonas DEMO rectangulares ilustrativas, no límites administrativos. Pruebas estáticas de sintaxis realizadas; pruebas de navegador y dispositivo pendientes. No instalar sobre datos reales sin backup.
+
+11. Revisión estática r2: Studio 0.1, selector territorial corregido. El ZIP Studio es un complemento del paquete completo Mobile; ambos se publican en la misma raíz. No se ha verificado navegación real: Chromium bloquea el acceso local.

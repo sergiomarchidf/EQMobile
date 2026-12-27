@@ -1,4 +1,4 @@
-const CACHE='eqmobile-0.7.1-r1';
+const CACHE='eqmobile-0.7.2-r2';
 const ASSETS=['./','./index.html','./studio.html','./studio.webmanifest','./studio-icon-192.png','./studio-icon-512.png','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-full.png','./logo-symbol.png','./leaflet.js','./leaflet.css','./qrcode.js','./pdf-viewer.mjs','./pdf-worker.mjs','./LiberationSans-Regular.ttf','./LiberationSans-Bold.ttf','./LEAFLET-LICENSE.txt','./QR-LICENSE.txt','./PDFJS-LICENSE.txt','./LIBERATION-LICENSE.txt','./LEEME.txt','./eq071.js','./eq071.css','./catalogo_componenti.json','./indice_biblioteca.json','./integrity071.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&/^(eq|gestor)/i.test(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

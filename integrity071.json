@@ -1,8 +1,8 @@
 {
-  "version": "0.7.1",
+  "version": "0.7.2",
   "sha256": {
     "LEAFLET-LICENSE.txt": "dd4864d8fd6c7c1c984669492beed304b263d68b183c390e10159191d3ba6458",
-    "LEEME.txt": "b4650ba32dd4af52df2c94a95abda2c0eba4b4048cb36c3e51443765ea6b015e",
+    "LEEME.txt": "50de584482036385009164ba7f376a4ecf42d64e45ad8c87d8ff1be1a8a12812",
     "LIBERATION-LICENSE.txt": "93fed46019c38bbe566b479d22148e2e8a1e85ada614accb0211c37b2c61c19b",
     "LiberationSans-Bold.ttf": "361c61b82d575c5c35fd9157fda8b0194bcfcd0d88ea8521a4fb5dd53d33dddc",
     "LiberationSans-Regular.ttf": "f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f",
@@ -10,10 +10,10 @@
     "QR-LICENSE.txt": "ad72fc115830dfd19bb029f83db6be6ed194e3ab95a5f98d87f1bfb8eded20fa",
     "catalogo_componenti.json": "554e5c5ef398fbc6f0ec14255f5e94d06f0df446cd084305a92444e4f4204085",
     "eq071.css": "d620332874be10c1ee0c421a2a5b444a4a2bafdf441c046da94145deb6b1c37d",
-    "eq071.js": "adcc6d621aebd12ad02f7c77cf35a24c1389f1de0a81c810afbcfc8d4e396a92",
+    "eq071.js": "7dd297e78004b31af638b1004c4ac2e111c94ff02933fd641d75948fbf96caad",
     "icon-192.png": "c2408ae0897693bd6e46bea26815378cab4681c1946254a6100cc5195f679b46",
     "icon-512.png": "f801cda8492a8aa638b81ba2ab7643a276a72fc036e0c9d38cab1b9faff52a75",
-    "index.html": "4123c73100b619f73b5952c47350c0a46f77256eadc91917e3018558c5eb0313",
+    "index.html": "19d87c7723f7b618742eb1aec6fff6aec57226c8886914b74025c2e7292edac1",
     "indice_biblioteca.json": "a90583d74b79e4e31e5531c4197a49ffba12f6526c329381d61aeb83456be7b8",
     "leaflet.css": "bafbddc1f5364bf4c8932c7472afd94ad0934c68921706129b99ad87a90418de",
     "leaflet.js": "708cede4838c3fc3d668010bace1d695ee360568b8ff1918041f775b022adfa2",
@@ -25,8 +25,9 @@
     "qrcode.js": "dae7d4f2e6d7b9504f75458d920587782583ae6ab76fa8b4474b74d66b599f5d",
     "studio-icon-192.png": "08163391fb6fd4664a2edcbfd43a2ac5aec5d468cfcd123a9e494cbfec54b8ad",
     "studio-icon-512.png": "c5b8ee8784d9875ba834f8bd8255a71ace53ce4588f764ab6ea32b2806de1de6",
-    "studio.html": "223926c569388128d2f5a9b111e560e51585801d4e36e89bad75d2fecf1c5d89",
-    "studio.webmanifest": "fc23aee2aadb04c5b6b2dc9c86e3865c91f529ae22807b54bfb2a4790c127d62",
-    "sw.js": "023257786a823db223fec7e44c55658c37ea6aaff0ebc23c2f52505c01fdbb20"
-  }
+    "studio.html": "ef254d6587109c7391c745bbc66662af8ff1e61f2cb75103d304974e813a4e16",
+    "studio.webmanifest": "c6c4c7019b93117072782e9fec5e1bab7f80c0183d5e5fa94ea8c61858cbdee7",
+    "sw.js": "52c5b1dc2189a0715ed48d8e8eb0b71baff64db924bae5f345e48a8f73556ed6"
+  },
+  "studioVersion": "0.1"
 }
