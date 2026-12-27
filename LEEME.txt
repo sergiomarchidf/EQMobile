@@ -1,106 +1,11 @@
-ELEVATOR QUALITY srl. — EQ Mobile / EQ Mobile Studio
-BETA 0.7.0 | PRIMERA GENERACIÓN STUDIO
-
-INSTALACIÓN EN GITHUB PAGES
-1. Descarga y descomprime el ZIP.
-2. Sube TODOS los archivos de esta carpeta a la raíz del repositorio habitual,
-   sustituyendo los anteriores del mismo nombre. No subas el ZIP comprimido.
-3. Espera al despliegue de GitHub Pages. Abre Safari/Chrome y comprueba el
-   pie de página: EQ Mobile · Beta 0.7.0.
-   EQ Mobile:        https://sergiomarchidf.github.io/gestor-ascensores-/
-   EQ Mobile Studio: https://sergiomarchidf.github.io/gestor-ascensores-/studio.html
-4. En iPhone, abre cada URL en Safari y usa Compartir > Añadir a pantalla de inicio.
-   En Android y PC, abre la URL en un navegador compatible e instala la PWA
-   desde su menú, si la instalación está disponible. No son aplicaciones
-   nativas ni instaladores de las tiendas.
-5. Studio solo permite el perfil Admin principal. PIN demostrativo inicial:
-   Admin 0000 | Ufficio (Oficina) 0001 | Tecnico1 1000 | Tecnico2 2000 |
-   Tecnico3 3000 | Commercialista1 9999.
-   Estos PIN son ejemplos locales y NO son credenciales seguras de producción.
-   Si se cambiaron en un registro previo, se conservan.
-
-NUEVO: EQ FEEDBACK
-- Desde Il mio profilo / EQ Feedback, usuarios envían asunto, categoría, texto y
-  opcionalmente UN screenshot (origen máx. 12 MB, compresión JPEG hasta 450 KB
-  y miniatura hasta 40 KB). No se adjuntan datos privados automáticamente.
-- Admin recibe una notificación en el registro local y ve los nuevos mensajes
-  en la bandeja Feedback de Studio. Estado: Nuovo, In revisione, Pianificato,
-  Risolto, Archiviato. Puede responder y el usuario recibe una notificación local.
-- No hay envío al móvil de otra persona, correo ni push sin servidor.
-
-STUDIO
-- Panoramica: recuentos, acceso a cada herramienta.
-- Registri: directorios principales y editor JSON avanzado con revisión de
-  tipos, referencias y dependencias. Se preserva el ID. Los campos críticos
-  de relaciones/estado se modifican por los formularios operativos, no por el
-  editor JSON. Audit y ciertos registros derivados son de solo lectura.
-- Layout: categoría, sección, teléfono o PC/tablet. Ordena los módulos
-  disponibles dentro de su área con arrastre (PC) o flechas (móvil). No es un
-  editor libre de posiciones pixel a pixel; no crea código ni elimina flujos
-  esenciales. Sandbox permite ver la configuración publicada o en borrador.
-- Moduli / campi: campos adicionales de ficha de ascensor e informe de
-  servicio. Tipos: texto corto/largo, número, fecha, desplegable, check, sí/no.
-  Obligatorio opcional y condición de mantenimiento/pendiente en informes.
-  Los informes cerrados retienen el esquema y el modelo PDF de su versión.
-  Las comprobaciones estándar y la firma obligatoria permanecen protegidas.
-- Categorie: crear, nombrar y asignar categorías basadas en permisos estándar
-  de técnico, Assistant o comercial; no se otorgan permisos arbitrarios.
-  El Admin principal está protegido y los cambios de rol con tareas activas
-  requieren reasignar primero las dependencias.
-- Moduli custom: registro no-code con campos personalizados, registros por
-  usuario, acceso por categorías, fecha y autor. Los datos se conservan al
-  retirar un módulo de la configuración.
-- Statistiche: contadores configurables por categoría, como tarjetas o barras.
-- Automazioni: notificación LOCAL al crear llamada, informe o feedback;
-  reglas activadas en configuración publicada. No son trabajos en segundo plano.
-- Testi e PDF: edición de etiquetas existentes en italiano/español, título
-  y nota del PDF de servicio. Los formularios estándar y firma no se alteran.
-- Knowledge: base de conocimiento editable por Admin, buscable por marca,
-  código y texto. No sustituye a la documentación del fabricante.
-- Sandbox: un perfil cada vez, solo lectura, no inicia una jornada, no guarda,
-  no activa cámara ni GPS. Lab: copia en RAM para probar cambios e integridad;
-  se pierde al salir o descartar. No es una segunda base operativa.
-- Diagnostica: integridad referencial y almacenamiento, exportación JSON.
-- Pubblica / Backup: borrador y publicación, historial de versiones y
-  restauración como borrador; exportar/importar configuración JSON. Exportar
-  app + configuración en ZIP contiene los archivos estáticos y EQStudio_config.json
-  (no datos operativos). Para aplicar esa configuración en otro navegador,
-  importa el JSON en Studio > Pubblica y publícalo expresamente.
-  Exportación de registros JSON incluye referencias de archivos, NO los blobs
-  de fotos/documentos de IndexedDB. No es una copia completa ni un sistema
-  de recuperación de desastres. Proteger los JSON de datos (contienen PIN).
-
-EQ MOBILE
-- Se mantiene el flujo de 0.6.13.2, QR, calendario/planning, rutas sugeridas,
-  GPS local opt-in, mapa de control TV, fichas, mantenimiento, llamadas,
-  reparación compartida, repuestos, comercial, gastos, hojas y PDF.
-- En Mi perfil: EQ Elevate, Classic o Minimal y tema claro/oscuro/automático.
-- En gestión: Knowledge, módulos personalizados (si se han publicado);
-  simulador sencillo de costes para Admin/comercial, sin crear presupuestos.
-- Ficha de equipo: passaporto digitale, historial, documentos, QR y PDF.
-- Se reutiliza el almacenamiento de 0.6.13.2: no se elimina información
-  previa. Primera instalación mantiene los datos ficticios de demostración.
-
-LIMITACIONES IMPORTANTES
-El ámbito de esta primera beta 0.7 es local, no un servicio multiusuario real.
-Las dos PWAs comparten localStorage/IndexedDB si el navegador conserva la
-misma partición y origen; en iOS dos iconos instalados pueden tener almacenes
-separados. En tal caso prueba Studio y Mobile dentro del mismo Safari y
-transfiere configuración mediante JSON cuando sea necesario. No existe
-sincronización de registros entre teléfonos, usuarios o PCs.
-Los permisos son comprobaciones del cliente y no seguridad de servidor.
-No utilizar datos reales de personas, clientes, firmas, coordenadas privadas
-ni jornada salarial en esta beta pública. Para producción se requiere backend
-autenticado, permisos en servidor, sincronización, copias completas y revisión
-de privacidad. Los mapas de fondo necesitan internet; su caché no es completa.
-El software sigue siendo una beta: verificar el comportamiento en cada equipo.
-
-PRUEBAS REALIZADAS
-Pruebas automatizadas JavaScript en entorno simulado: regresión de
-flujos operativos; cinco rutas de PDF; mapas, filtros, permisos;
-acceso a Studio, borradores y publicación de configuración, campos obligatorios,
-perfiles, edición de módulos, feedback y respuestas, automaciones, aislamiento
-del almacén en sandbox y Lab. Verificado el archivo ZIP.
-No se ha podido ejecutar un navegador real en este entorno de trabajo.
-Pendiente: validación visual / gestual en Safari iPhone, Android y PC,
-instalación de PWAs y prueba offline / service worker en dispositivos reales.
+EQ MOBILE · EQ MOBILE STUDIO — BETA 0.7.1
+INSTALLAZIONE / ACTUALIZACIÓN
+1. Extraer el ZIP y subir TODOS los archivos de esta carpeta a la raíz del mismo repositorio GitHub Pages que usa EQ Mobile. Reemplazar los archivos homónimos. No subir el ZIP comprimido.
+2. Esperar que GitHub Pages publique. Abrir la URL habitual, cerrar y volver a abrir la PWA si aún muestra la versión anterior. Studio: misma URL, añadiendo studio.html.
+3. Los registros existentes se conservan (misma clave de datos de 0.7.0); se añaden los nuevos campos al usarlos. Guardar copia de seguridad antes de actualizar. No borrar el almacenamiento de Safari si desea conservar los datos.
+4. App local: los datos y documentos no se sincronizan entre diferentes navegadores o dispositivos. El PIN es un mecanismo de demostración, no autenticación de servidor. No introducir datos reales sensibles en esta beta.
+5. Biblioteca: índice de 361 enlaces y 21 portales; los PDF no están incluidos en el ZIP. Importar copias autorizadas (64 MB por PDF), o descargar desde la fuente cuando los permisos y CORS lo permiten. El lector funciona offline con los PDF guardados; el texto scaneado sin capa de texto requiere OCR externo. Los backups JSON no incluyen los archivos binarios de IndexedDB.
+6. Las áreas por municipio/barrio se basan en el directorio, con un contorno rectangular aproximado; el dibujo poligonal es editable. La ruta es una heurística de proximidad, no un navegador con tiempos de tráfico. Los mapas base necesitan conexión.
+7. EQ Bot es local, no IA generativa remota. Busca registros, índice, texto de PDFs y experiencias revisadas, prepara formularios y no realiza cambios sin confirmación. No sustituye a procedimientos oficiales ni formación.
+8. Para un equipo provisional sin GPS válido, se registra la dirección, pero no se inventa una ubicación. Añadir coordenadas verificadas en la ficha para mostrarlo en mapa.
+9. El archivo integrity071.json contiene hashes de recursos estáticos para la diagnosis. No es una firma criptográfica independiente.

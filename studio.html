@@ -387,13 +387,14 @@ html[data-eq-dark="1"] header{background:#142538;color:var(--ink)}html[data-eq-d
 html[data-eq-theme="Classic"] .elevate-action{border-radius:3px;background:var(--surface);box-shadow:none;padding-block:12px}html[data-eq-theme="Classic"] .elevate-panel{gap:4px}html[data-eq-theme="Classic"] .elevate-meter,html[data-eq-theme="Classic"] .elevate-scanner{border-radius:4px;background:#1a4777}html[data-eq-theme="Classic"] .dash-tabs{border-radius:5px}html[data-eq-theme="Classic"] .dash-tabs button{border-radius:3px}html[data-eq-theme="Minimal"] .elevate-action{border-radius:8px;background:var(--surface);border-color:var(--line);min-height:60px}html[data-eq-theme="Minimal"] .elevate-round{box-shadow:none;background:transparent;border:0}html[data-eq-theme="Minimal"] .elevate-meter{background:#224363;box-shadow:none;border-radius:10px}html[data-eq-theme="Minimal"] .elevate-scanner{background:#21435f;border-radius:10px;box-shadow:none}html[data-eq-theme="Minimal"] .tile{min-height:86px}html[data-eq-theme="Minimal"] .tile .island{border:0}
 
 </style>
+<link rel="stylesheet" href="eq071.css">
 </head>
 <body><header id="header"></header><div id="offlineBanner" class="offline-banner" hidden role="status"></div><main id="app"></main>
 <script src="leaflet.js"></script>
 <script src="qrcode.js"></script>
 <script>
 'use strict';
-const VERSION='0.7.0',KEY='eqmobile.data.0613',LANGKEY='eqmobile.admin.language',SESSION=(typeof location!=='undefined'&&/studio\.html$/i.test(location.pathname)?'eqmobile.studio.session.070':'eqmobile.session.0613'),HOUR=3600000;
+const VERSION='0.7.1',KEY='eqmobile.data.0613',LANGKEY='eqmobile.admin.language',SESSION=(typeof location!=='undefined'&&/studio\.html$/i.test(location.pathname)?'eqmobile.studio.session.070':'eqmobile.session.0613'),HOUR=3600000;
 const translations=Object.fromEntries(`Previsualizar PDF|Anteprima PDF
 Vista previa PDF|Anteprima PDF
 Previsualizar y compartir PDF|Anteprima e condividi PDF
@@ -2056,7 +2057,7 @@ function routeMapScreen(){
 function destroyRouteMap(){
   if(!mapRuntime)return;
   let r=mapRuntime;mapRuntime=null;
-  try{if(!r.owner.resetView){let c=r.map.getCenter();r.owner.center=[c.lat,c.lng];r.owner.zoom=r.map.getZoom()}r.map.remove()}catch(e){console.warn('Mapa',e)}
+  try{if(!r.owner.resetView){let c=r.map.getCenter();r.owner.center=[c.lat,c.lng];r.owner.zoom=r.map.getZoom()}r.map.stop();r.map.remove()}catch(e){console.warn('Mapa',e)}
 }
 function mapFit(){
   if(!mapRuntime)return;let r=mapRuntime,ps=route.mode==='track'?trackPoints().map(g=>[g.lat,g.lng]):mapVisible().map(point).filter(Boolean);
@@ -2075,7 +2076,7 @@ function mountRouteMap(){
   const message=s=>{if(notice){notice.textContent=s?t(s):'';notice.hidden=!s}};
   if(!globalThis.L||!canvas){message('Mapa no disponible. Puedes usar la lista y los enlaces.');return}
   try{
-    let L=globalThis.L,map=L.map(canvas,{zoomControl:true,scrollWheelZoom:false,keyboard:true,attributionControl:true});
+    let L=globalThis.L,map=L.map(canvas,{zoomControl:true,scrollWheelZoom:false,keyboard:true,attributionControl:true,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false});
     mapRuntime={map,owner:p,markers:new Map()};let r=mapRuntime;
     map.attributionControl.setPrefix('<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>');
     let tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',maxZoom:19,updateWhenIdle:true,keepBuffer:1});
@@ -3301,7 +3302,7 @@ function adminDashboard067(){let tab=route.dashboardTab||'operations',v=dashSear
 function mountOfficeMap067(){
  const canvas=document.getElementById('officeDashboardMap'),notice=document.getElementById('officeMapNotice'),p=route,L=globalThis.L;const msg=s=>{if(notice){notice.textContent=s?t(s):'';notice.hidden=!s}};
  if(!L||!canvas){msg('Mapa no disponible. Puedes usar la lista y los enlaces.');return}
- try{let map=L.map(canvas,{zoomControl:true,scrollWheelZoom:false,keyboard:true,attributionControl:true});mapRuntime={map,owner:p,markers:new Map()};let r=mapRuntime;map.attributionControl.setPrefix('<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>');
+ try{let map=L.map(canvas,{zoomControl:true,scrollWheelZoom:false,keyboard:true,attributionControl:true,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false});mapRuntime={map,owner:p,markers:new Map()};let r=mapRuntime;map.attributionControl.setPrefix('<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>');
  let tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',maxZoom:19,updateWhenIdle:true,keepBuffer:1});tiles.on('tileerror',()=>{if(mapRuntime===r)msg('No se pudo cargar parte del mapa. Puedes usar la lista y los enlaces.')});tiles.addTo(map);
  let groups=new Map;for(let l of db.lifts.filter(l=>matchesOfficeArea(l,p))){let q=point(l);if(!q)continue;let key=q.join(',');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(l)}
  let pts=[];for(let ls of groups.values()){ls.sort((a,b)=>mapSeverity(a)-mapSeverity(b));let first=ls[0],state=liftStatus(first),pt=point(first);pts.push(pt);let icon=L.divIcon({className:'eq-map-icon',html:mapPin067(ls,state),iconSize:[54,48],iconAnchor:[27,44],popupAnchor:[0,-40]});let marker=L.marker(pt,{icon,title:ls.map(l=>techTag(l.techId)+' '+liftName(l)).join(' / '),keyboard:true}).addTo(map);marker.bindPopup('<div class="eq-popup">'+ls.map(l=>'<div><b>'+esc(techTag(l.techId)+' · '+liftName(l))+'</b><br>'+esc(liftAddress(l))+'<br><button class="popup-select" '+action('lift',l.id)+'>'+esc(t('Ver equipo'))+'</button></div>').join('')+'</div>',{maxWidth:270,maxHeight:240});marker.on('popupopen',e=>{e.popup.getElement()?.querySelectorAll('[data-act=lift]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();navigate('lift',{id:b.dataset.id})})});ls.forEach(l=>r.markers.set(l.id,marker))}
@@ -4084,7 +4085,7 @@ function renderControlMarkers612(fit=true){if(!controlPage612())return;let p=rou
  if(fit){if(p.controlLift&&r.markers.has(p.controlLift)){map.setView(point(lift(p.controlLift)),16);r.markers.get(p.controlLift).openPopup()}else if(pts.length>1)map.fitBounds(pts,{padding:[22,25],maxZoom:14});else map.setView(pts[0]||[41.9028,12.4964],pts.length?15:11)}
 }
 mountOfficeMap067=function(){let p=route,canvas=document.getElementById('officeDashboardMap'),notice=document.getElementById('officeMapNotice'),L=globalThis.L;syncControlDOM612(controlSnapshot612(p));if(!canvas||!L){if(notice){notice.hidden=false;notice.textContent=t('Mapa no disponible. Puedes usar la lista y los enlaces.')}return}
- try{let map=L.map(canvas,{zoomControl:true,scrollWheelZoom:false,keyboard:true,attributionControl:true});let r=mapRuntime={map,owner:p,markers:new Map,control612:true};map.setView(p.center||[41.9028,12.4964],p.zoom||11);map.attributionControl.setPrefix('<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>');let tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',maxZoom:19,updateWhenIdle:true,keepBuffer:1});tiles.on('tileerror',()=>{if(mapRuntime===r){r.tileError=true;if(notice){notice.hidden=false;notice.textContent=t('No se pudo cargar parte del mapa. Puedes usar la lista y los enlaces.')}}});tiles.addTo(map);renderControlMarkers612(true);requestAnimationFrame(()=>{if(mapRuntime===r)map.invalidateSize()})}catch(e){console.warn('Control map',e);if(notice){notice.hidden=false;notice.textContent=t('Mapa no disponible. Puedes usar la lista y los enlaces.')}}
+ try{let map=L.map(canvas,{zoomControl:true,scrollWheelZoom:false,keyboard:true,attributionControl:true,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false});let r=mapRuntime={map,owner:p,markers:new Map,control612:true};map.setView(p.center||[41.9028,12.4964],p.zoom||11);map.attributionControl.setPrefix('<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>');let tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',maxZoom:19,updateWhenIdle:true,keepBuffer:1});tiles.on('tileerror',()=>{if(mapRuntime===r){r.tileError=true;if(notice){notice.hidden=false;notice.textContent=t('No se pudo cargar parte del mapa. Puedes usar la lista y los enlaces.')}}});tiles.addTo(map);renderControlMarkers612(true);requestAnimationFrame(()=>{if(mapRuntime===r)map.invalidateSize()})}catch(e){console.warn('Control map',e);if(notice){notice.hidden=false;notice.textContent=t('Mapa no disponible. Puedes usar la lista y los enlaces.')}}
 };
 buttons.controlFocus612=id=>{if(!controlPage612())return;let l=lift(id);if(l&&point(l)&&mapRuntime?.owner===route){mapRuntime.map.setView(point(l),16);mapRuntime.markers.get(id)?.openPopup();document.getElementById('officeDashboardMap')?.scrollIntoView?.({block:'nearest',behavior:'smooth'})}};
 buttons.controlToggle612=id=>{if(!controlPage612()||!layers612.some(x=>x[0]===id))return;let s=new Set(controlLayers612(route));if(s.has(id))s.delete(id);else s.add(id);route.controlLayers=[...s];render()};
@@ -4286,7 +4287,7 @@ function mountMap613(office){
  if(p.mode!=='track')displayMeta613(mapRows613(p));else{let n=document.getElementById('mapMeta613');if(n)n.textContent=trackPoints(p).length+' '+t('Puntos del recorrido')}
  if(!L||!canvas){setMapNotice613({notice},'Mapa no disponible. Puedes usar la lista y los enlaces.');return}
  try{
- let map=L.map(canvas,{zoomControl:true,scrollWheelZoom:false,keyboard:true,attributionControl:true});let r=mapRuntime={map,owner:p,markers:new Map,control612:office,notice,tileError:false};
+ let map=L.map(canvas,{zoomControl:true,scrollWheelZoom:false,keyboard:true,attributionControl:true,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false});let r=mapRuntime={map,owner:p,markers:new Map,control612:office,notice,tileError:false};
  map.setView(p.center&&Number.isFinite(p.zoom)?p.center:[41.9028,12.4964],p.zoom||11);
  map.attributionControl.setPrefix('<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>');
  let tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',maxZoom:19,updateWhenIdle:true,keepBuffer:1});
@@ -4608,7 +4609,7 @@ const eqCRC32Table=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8
 function eqCRC32(bytes){let crc=0xffffffff;for(let b of bytes)crc=eqCRC32Table[(crc^b)&255]^(crc>>>8);return (crc^0xffffffff)>>>0}
 function eqZip(files){let enc=new TextEncoder(),locals=[],centrals=[],offset=0,size=0;for(let [name,bytes] of files){let n=enc.encode(name),crc=eqCRC32(bytes),a=new Uint8Array(30+n.length),v=new DataView(a.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint32(14,crc,true);v.setUint32(18,bytes.length,true);v.setUint32(22,bytes.length,true);v.setUint16(26,n.length,true);a.set(n,30);locals.push(a,bytes);let b=new Uint8Array(46+n.length),w=new DataView(b.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,0x800,true);w.setUint32(16,crc,true);w.setUint32(20,bytes.length,true);w.setUint32(24,bytes.length,true);w.setUint16(28,n.length,true);w.setUint32(42,offset,true);b.set(n,46);centrals.push(b);size+=b.length;offset+=a.length+bytes.length}
  let end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,size,true);v.setUint32(16,offset,true);return new Blob([...locals,...centrals,end],{type:'application/zip'})}
-buttons.eqExportZip=async()=>{if(!eqAdmin())return;try{notify('Preparazione pacchetto…');let cfg=structuredClone(eqConfig()),files=await Promise.all(EQ_ZIP_ASSETS.map(async name=>{let r=await fetch('./'+name);if(!r.ok)throw Error(name);return [name,new Uint8Array(await r.arrayBuffer())]}));files.push(['EQStudio_config.json',new TextEncoder().encode(JSON.stringify({format:'eqstudio-config-v1',config:cfg},null,2))]);rawDownload613(eqZip(files),'EQMobile_0.7.0_config_v'+cfg.version+'.zip');notify('Pacchetto preparato')}catch(e){console.warn('Export ZIP',e);fail('Impossibile creare il pacchetto. Verifica la connessione e riprova.')}};
+buttons.eqExportZip=async()=>{if(!eqAdmin())return;try{notify('Preparazione pacchetto…');let cfg=structuredClone(eqConfig()),files=await Promise.all(EQ_ZIP_ASSETS.map(async name=>{let r=await fetch('./'+name);if(!r.ok)throw Error(name);return [name,new Uint8Array(await r.arrayBuffer())]}));files.push(['EQStudio_config.json',new TextEncoder().encode(JSON.stringify({format:'eqstudio-config-v1',config:cfg},null,2))]);rawDownload613(eqZip(files),'EQMobile_0.7.1_config_v'+cfg.version+'.zip');notify('Pacchetto preparato')}catch(e){console.warn('Export ZIP',e);fail('Impossibile creare il pacchetto. Verifica la connessione e riprova.')}};
 
 globalThis.eqTranslationOverride=s=>db.eq070?.config?.dictionary?.[lang]?.[s];
 
@@ -4625,5 +4626,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(qrCamer
 window.addEventListener?.('online',updateOffline);window.addEventListener?.('offline',updateOffline);
 if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA',e));
 </script>
+<script src="eq071.js"></script>
 </body>
 </html>
