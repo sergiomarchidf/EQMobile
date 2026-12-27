@@ -1,3 +1,6 @@
+BETA 0.6.13.2 — Correzione salvataggio locale
+Compatibile con i dati JSON della 0.6.13 e 0.6.13.1. In caso di quota insufficiente usa compressione reversibile nello stesso archivio. Non elimina chiavi precedenti. Non tornare a versioni precedenti dopo la compressione: non leggono il nuovo formato. Test Node VM: quota simulata, riapertura, sei sessioni simulate, Unicode, rollback. Causa iOS non ancora riprodotta; prova fisica necessaria.
+
 EQ MOBILE — BETA 0.6.13.1 (AUDITADA)
 Edición italiana — revisión de mantenimiento de la 0.6.13
 

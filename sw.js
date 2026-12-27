@@ -1,4 +1,4 @@
-const CACHE='eqmobile-0.6.13.1-r1';
+const CACHE='eqmobile-0.6.13.2-r1';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo-full.png','./logo-symbol.png','./leaflet.js','./leaflet.css','./qrcode.js','./pdf-viewer.mjs','./pdf-worker.mjs','./LiberationSans-Regular.ttf','./LiberationSans-Bold.ttf'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&/^(eq|gestor)/i.test(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
