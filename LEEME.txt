@@ -1,12 +1,36 @@
-EQ MOBILE — BETA 0.6.12
-Edición italiana — nueva base de pruebas local
+EQ MOBILE — BETA 0.6.13.1 (AUDITADA)
+Edición italiana — revisión de mantenimiento de la 0.6.13
 
 INSTALACIÓN
 1. Descomprimir y sustituir TODOS los archivos de la raíz del repositorio GitHub Pages.
 2. Esperar que GitHub Pages termine de publicar; cerrar y volver a abrir la PWA.
-3. Verificar el pie de página: EQ Mobile · Beta 0.6.12.
+3. Verificar el pie de página: EQ Mobile · Beta 0.6.13.1.
 4. Si el iPhone aún muestra la versión anterior, abrir la URL en Safari y recargar.
    No es necesario borrar la app instalada ni limpiar datos de otras versiones.
+
+REVISIÓN 0.6.13.1
+- Conserva las claves de datos y de archivos 0613 para no perder registros de
+  la beta inmediatamente anterior. El caché PWA se actualiza. Las bases de
+  otras versiones siguen aisladas.
+- Validación de vínculos entre llamadas, informes, equipo, cliente, técnico,
+  jornada, reparaciones, contratos y presupuestos; bloqueo de cambios que
+  dejarían relaciones incoherentes, incluidos los presupuestos en borrador.
+- Detección de cambios de otra pestaña antes de guardar. Ante el conflicto
+  se rechaza la edición obsoleta y se recarga la base; reabrir el formulario.
+  No es sincronización entre dispositivos ni una transacción de servidor.
+- Corrección de retorno de llamada originalmente sin asignar y restauración
+  de parada si se anula la jornada que registró la puesta en servicio.
+- Acceso de Ufficio a planificación comercial sin ofrecer botones prohibidos;
+  acceso de Commercialista al QR; contadores y listas de avisos coherentes.
+- Cabecera sin recorte de Commercialista1; badges, etiquetas y tablas
+  adaptados a 320/390 px, mapa y filtros en horizontal y escritorio.
+- Índice de informes por ascensor y búsqueda de clientes con menos pasadas.
+- Auditoría: 527 estados de pantalla, 2.285 pruebas de navegación por seis
+  perfiles, 196 acciones distintas observadas; sin errores inesperados en
+  esa pasada. Simulación de DOM y dispositivos, pruebas de mutación y conflictos;
+  178 comprobaciones de maquetación estática en motor de navegador y cinco
+  PDF renderizados. Falta prueba física en iPhone/Android y sincronización
+  real multiusuario. Véase informe de auditoría entregado por separado.
 
 PERFILES DE DEMOSTRACIÓN
 Admin             0000  Administración
@@ -16,7 +40,42 @@ Tecnico2          2000  Técnico
 Tecnico3          3000  Técnico
 Commercialista1   9999  Commerciale
 
-NOVEDADES 0.6.12
+NOVEDADES 0.6.13 (prevalecen sobre cualquier nota anterior)
+- Home reúne Notifiche e Impianti fermi. Un único punto rojo pequeño, sin
+  números, señala las alertas pendientes; cada opción del menú tiene su propio
+  contador de pendientes. Los técnicos cuentan las tareas de su zona; los
+  perfiles de gestión tienen acceso a las alertas de su ámbito.
+- Centro di controllo: botones de capas interactivos, sin casillas ni sección
+  Livelli della mappa ni lista redundante de resultados. El buscador único
+  superior autocompleta por matrícula, dirección, sobrenombre o cliente.
+  Seleccionar un equipo lo aísla en el mapa y ofrece Genera chiamata con el
+  equipo ya seleccionado; también permite consultar su ficha. Seleccionar
+  un cliente muestra únicamente sus equipos. Borrar la selección recupera
+  las capas anteriores. Filtros adicionales en el panel plegable.
+- Ufficio: se elimina el acceso a la agenda inteligente; se conserva Calendario.
+- Los mapas de equipos reutilizan la estética y los controles principales del
+  Centro di controllo; el historial GPS conserva sus filtros propios.
+- Previsualización local de PDF antes de exportar o compartir: fichas,
+  informes de servicio, hojas de jornada, presupuestos, informes de mejora
+  y documentos PDF adjuntos. Navegación por páginas y zoom, exportación del
+  mismo archivo previsualizado; alternativa nativa si el visor no es compatible.
+  PDF.js y sus fuentes se incluyen en el ZIP: no requiere instalación de una app
+  adicional. El informe de mejora en PDF contiene texto y número de fotos;
+  las fotos adjuntas se consultan en el informe de la app.
+- Instalar los 19 archivos del ZIP, incluidos los dos módulos .mjs y las fuentes
+  .ttf. No eliminar los archivos nuevos de licencia.
+
+PRUEBA RÁPIDA 0.6.13
+1. Entra en Ufficio (0001), pulsa Home y revisa Notifiche e Impianti fermi.
+2. En Operazioni > Centro di controllo, activa una capa, busca una matrícula,
+   dirección o cliente y elige una sugerencia. Comprueba el mapa aislado.
+3. Desde el equipo seleccionado pulsa Genera chiamata; comprueba el equipo
+   preseleccionado. Regresa al mapa y borra la búsqueda para recuperar capas.
+4. Abre la ficha de un equipo y exporta PDF: debe abrirse el visor dentro
+   de EQ Mobile. Revisa las páginas, amplía y descarga solo al decidirlo.
+5. Prueba los mapas de otros roles, el modo ampliado y el móvil horizontal.
+
+HISTORIAL 0.6.12
 - Ufficio y Admin > Operazioni > Centro di controllo. Mapa principal con capas de
   llamadas sin asignar, asignadas, en curso, concluidas hoy, equipos parados,
   visitas bienales actuales/futuras y todos los ascensores. El mapa de inicio
@@ -51,9 +110,9 @@ NOVEDADES 0.6.12
 - 300 ascensores ficticios, llamadas de diferentes estados y visitas bienales
   de prueba vinculadas a equipos. No corresponden a instalaciones reales.
 
-PRUEBA RÁPIDA 0.6.12
+PRUEBA RÁPIDA 0.6.12 (histórica; usar los botones en vez de las antiguas casillas)
 1. Ufficio (0001) > Operazioni > Centro di controllo. Gira el móvil, alterna
-   casillas, selecciona técnico, escribe una matrícula y elige un equipo.
+   botones de capas, selecciona técnico, escribe una matrícula y elige un equipo.
 2. Genera llamada desde el centro: escribe matrícula, dirección o cliente;
    pulsa el resultado, revisa técnico y prioridad y guarda. Regresa al centro
    para ver el nuevo registro. Calendario > nuevo evento de visita bienal >
@@ -126,8 +185,8 @@ F. Admin/Assistant: Gestión de personal y actividad; consultar ausencia program
    Tecnico3. Assistant conserva las llamadas y los equipos; no ve Mappa percorso.
 
 LIMITACIONES DE BETA
-- Esta compilación reinicia los datos de demostración en claves 0612, aisladas de
-  las versiones anteriores. No importa ni borra las claves anteriores.
+- Esta compilación conserva las claves de la 0.6.13 (0613), aisladas de
+  otras versiones. La primera instalación prepara datos de demostración.
 - PWA local sin servidor; cambiar de usuario EN EL MISMO dispositivo permite
   probar las funciones compartidas. No sincroniza distintos móviles ni PCs.
   Los PIN y controles de roles son de demostración, no seguridad de producción.
@@ -140,6 +199,9 @@ LIMITACIONES DE BETA
 - Pruebas ejecutadas: sintaxis JS, escenarios automatizados de login y roles,
   filtros, transferencia, llamadas/paradas, reparación compartida, cierre,
   gastos e inventario por matrícula, aprobación/planificación, cálculo por técnico,
-  PDF válido con logotipo y almacenamiento de documentos. En 0.6.12 se añadieron\n  pruebas automatizadas de capas y marcadores (Leaflet simulado), búsqueda, QR y PDF\n  de ficha, calendario vinculado, ausencias y permisos. Se renderizó el PDF.\n  No se pudo arrancar
+  PDF válido con logotipo y almacenamiento de documentos. En 0.6.13 se comprobaron
+  las capas y marcadores (Leaflet simulado), búsqueda y selección aislada, vuelta
+  a filtros, contadores, permisos, llamadas preseleccionadas y generación de los
+  cinco PDF. Cada página se renderizó con el motor PDF.js incluido. No se pudo arrancar
   Chromium en el entorno de ejecución; falta revisión física de Safari/iPhone,
   cámara, interacción visual y actualización real de PWA.
