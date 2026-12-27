@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>EQ Cloud Test v2</title>
+
+<meta name="referrer" content="no-referrer">
+
+<meta http-equiv="Content-Security-Policy"
+content="default-src 'self';
+script-src 'unsafe-inline' https://cdn.jsdelivr.net;
+style-src 'unsafe-inline';
+connect-src https://bgqyvydirxxtghopqzxu.supabase.co
+wss://bgqyvydirxxtghopqzxu.supabase.co;
+worker-src 'self' blob:;
+form-action 'none';">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,sans-serif;
+  background:#f2f4f9;
+  color:#142238;
+}
+
+header{
+  background:#141e31;
+  color:white;
+  padding:24px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.stripe{
+  height:4px;
+  background:linear-gradient(
+    to right,#159447 33.33%,
+    white 33.33% 66.66%,
+    #d23142 66.66%
+  );
+}
+
+main{
+  max-width:540px;
+  margin:auto;
+  padding:20px;
+}
+
+section{
+  background:white;
+  border:1px solid #dfe4ee;
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:16px;
+}
+
+input,button{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  font-size:16px;
+  margin:6px 0;
+}
+
+input{
+  border:1px solid #c8d0dd;
+}
+
+button{
+  border:none;
+  background:#3055ce;
+  color:white;
+  font-weight:600;
+}
+
+button:disabled{
+  opacity:.5;
+}
+
+.secondary{
+  background:#e9edf6;
+  color:#263956;
+}
+
+.muted{
+  color:#68778a;
+  font-size:14px;
+}
+
+.notice{
+  border-bottom:1px solid #e6e9ef;
+  padding:12px 0;
+}
+
+#status{
+  padding:12px;
+  background:#e6edf9;
+  border-radius:12px;
+  overflow-wrap:anywhere;
+}
+
+[hidden]{
+  display:none!important;
+}
+</style>
+</head>
+
+<body>
+
+<header>EQ CLOUD · TEST v2</header>
+<div class="stripe"></div>
+
+<main>
+
+<p class="muted">
+Elevator Quality srl · Ambiente di prova
+</p>
+
+<section id="login">
+
+<h2>Accedi</h2>
+
+<form id="loginForm">
+
+<label for="email">Email</label>
+
+<input
+id="email"
+type="email"
+autocomplete="username"
+placeholder="Email registrata in Supabase"
+required>
+
+<label for="password">Password</label>
+
+<input
+id="password"
+type="password"
+autocomplete="current-password"
+required>
+
+<button id="loginButton" type="submit" disabled>
+Accedi a EQ Cloud
+</button>
+
+</form>
+</section>
+
+<section id="panel" hidden>
+
+<h2 id="profileName"></h2>
+
+<p id="profileRole" class="muted"></p>
+
+<p id="realtime">
+Connessione Realtime in corso...
+</p>
+
+<div id="officeTools" hidden>
+
+<button id="send">
+Invia notifica di prova a Sergio
+</button>
+
+</div>
+
+<button id="refresh" class="secondary">
+Aggiorna notifiche
+</button>
+
+<button id="logout" class="secondary">
+Esci
+</button>
+
+</section>
+
+<section id="notifications" hidden>
+
+<h2>Notifiche ricevute</h2>
+
+<div id="list"></div>
+
+</section>
+
+<p id="status">
+Caricamento del sistema EQ Cloud...
+</p>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+(function(){
+
+"use strict";
+
+const PROJECT_URL =
+  'https://bgqyvydirxxtghopqzxu.supabase.co';
+
+const PUBLIC_KEY =
+  'sb_publishable_Gx1AphZzu0hVx6QcvaTapA_RiCyDyOw';
+
+const el = id => document.getElementById(id);
+
+let api = null;
+let user = null;
+let channel = null;
+let sendCommand = null;
+
+function status(message){
+  el('status').textContent = message;
+}
+
+function errorMessage(error){
+  if(error && error.message){
+    return error.message;
+  }
+  return String(error);
+}
+
+el('loginForm').onsubmit = event => {
+  event.preventDefault();
+  status('Sistema non ancora disponibile.');
+};
+
+try{
+
+  if(
+    !window.supabase ||
+    typeof window.supabase.createClient !== 'function'
+  ){
+    throw new Error(
+      'Impossibile caricare SDK Supabase'
+    );
+  }
+
+  api = window.supabase.createClient(
+    PROJECT_URL,
+    PUBLIC_KEY,
+    {
+      auth:{
+        persistSession:false,
+        autoRefreshToken:true,
+        detectSessionInUrl:false
+      }
+    }
+  );
+
+  el('loginButton').disabled = false;
+
+  status(
+    'SDK Supabase caricato. Inserisci email e password.'
+  );
+
+}catch(error){
+
+  status(
+    'ERRORE INIZIALIZZAZIONE: '+
+    errorMessage(error)
+  );
+
+  return;
+}
+
+async function refresh(){
+
+  if(!user)return;
+
+  const uid = user.id;
+
+  try{
+
+    const {data,error} = await api
+      .from('eq_notifications')
+      .select(
+        'id,title,message,created_at,read_at'
+      )
+      .eq('recipient_id',uid)
+      .order('created_at',{ascending:false})
+      .limit(30);
+
+    if(error)throw error;
+
+    if(!user || user.id!==uid)return;
+
+    const list = el('list');
+
+    list.replaceChildren();
+
+    if(!data || !data.length){
+
+      list.textContent = 'Nessuna notifica.';
+
+      return;
+    }
+
+    data.forEach(n => {
+
+      const row = document.createElement('div');
+      row.className = 'notice';
+
+      const title =
+        document.createElement('strong');
+
+      title.textContent = n.title;
+
+      const message =
+        document.createElement('p');
+
+      message.textContent = n.message;
+
+      const state =
+        document.createElement('p');
+
+      state.className = 'muted';
+
+      state.textContent = n.read_at
+        ? 'Letta'
+        : 'Da leggere';
+
+      row.append(title,message,state);
+
+      if(!n.read_at){
+
+        const button =
+          document.createElement('button');
+
+        button.textContent = 'Conferma lettura';
+
+        button.onclick = async () => {
+
+          button.disabled = true;
+
+          try{
+
+            const {error} = await api.rpc(
+              'eq_cloud_ack_notification',
+              {
+                p_command:crypto.randomUUID(),
+                p_notification:n.id
+              }
+            );
+
+            if(error)throw error;
+
+            status('Lettura confermata.');
+
+            await refresh();
+
+          }catch(error){
+
+            status(
+              'ERRORE LETTURA: '+
+              errorMessage(error)
+            );
+
+            button.disabled = false;
+          }
+
+        };
+
+        row.append(button);
+      }
+
+      list.append(row);
+
+    });
+
+  }catch(error){
+
+    status(
+      'ERRORE NOTIFICHE: '+
+      errorMessage(error)
+    );
+  }
+}
+
+async function startRealtime(){
+
+  if(!user)return;
+
+  try{
+
+    if(channel){
+
+      await api.removeChannel(channel);
+      channel = null;
+    }
+
+    channel = api.channel(
+      'eq-test-'+crypto.randomUUID()
+    );
+
+    channel.on(
+      'postgres_changes',
+      {
+        event:'*',
+        schema:'public',
+        table:'eq_notifications',
+        filter:'recipient_id=eq.'+user.id
+      },
+      () => {
+
+        status(
+          'Aggiornamento ricevuto in tempo reale!'
+        );
+
+        refresh();
+      }
+    );
+
+    channel.subscribe(state => {
+
+      if(state==='SUBSCRIBED'){
+
+        el('realtime').textContent =
+          '🟢 Realtime collegato';
+
+        refresh();
+
+      }else{
+
+        el('realtime').textContent =
+          'Realtime: '+state;
+
+      }
+
+    });
+
+  }catch(error){
+
+    el('realtime').textContent =
+      'Realtime non disponibile.';
+
+    status(
+      'ERRORE REALTIME: '+
+      errorMessage(error)
+    );
+  }
+}
+
+el('loginForm').onsubmit = async event => {
+
+  event.preventDefault();
+
+  el('loginButton').disabled = true;
+
+  let stage = 'AUTENTICAZIONE';
+
+  try{
+
+    status('Contatto con EQ Cloud...');
+
+    const email = el('email').value.trim();
+    const password = el('password').value;
+
+    const {data,error} =
+      await api.auth.signInWithPassword({
+        email:email,
+        password:password
+      });
+
+    el('password').value = '';
+
+    if(error)throw error;
+
+    if(!data || !data.user){
+
+      throw new Error(
+        'Nessuna sessione ricevuta da Supabase'
+      );
+    }
+
+    user = data.user;
+
+    stage = 'PROFILO';
+
+    status(
+      'Autenticazione OK. Caricamento profilo...'
+    );
+
+    const {data:profile,error:profileError} =
+      await api
+        .from('eq_profiles')
+        .select('id,name,active,role_id')
+        .eq('id',user.id)
+        .single();
+
+    if(profileError)throw profileError;
+
+    if(!profile || !profile.active){
+
+      throw new Error(
+        'Profilo EQ Cloud non abilitato'
+      );
+    }
+
+    stage = 'RUOLO';
+
+    const {data:role,error:roleError} =
+      await api
+        .from('eq_roles')
+        .select('code')
+        .eq('id',profile.role_id)
+        .single();
+
+    if(roleError)throw roleError;
+
+    el('profileName').textContent =
+      profile.name;
+
+    const roleNames = {
+      admin:'Admin',
+      office:'Assistant',
+      technician:'Technician',
+      commercial:'Commercialist'
+    };
+
+    el('profileRole').textContent =
+      roleNames[role.code] || role.code;
+
+    el('login').hidden = true;
+    el('panel').hidden = false;
+    el('notifications').hidden = false;
+
+    el('officeTools').hidden =
+      !['admin','office'].includes(role.code);
+
+    status(
+      'Accesso a EQ Cloud riuscito!'
+    );
+
+    await refresh();
+
+    await startRealtime();
+
+  }catch(error){
+
+    el('password').value = '';
+
+    const detail =
+      'ERRORE '+stage+': '+errorMessage(error);
+
+    try{
+
+      if(channel){
+
+        await api.removeChannel(channel);
+        channel = null;
+      }
+
+      if(user){
+
+        await api.auth.signOut({
+          scope:'local'
+        });
+      }
+
+    }catch(cleanupError){
+
+      // La pagina non conserva sessioni su disco.
+
+    }
+
+    user = null;
+
+    el('login').hidden = false;
+    el('panel').hidden = true;
+    el('notifications').hidden = true;
+
+    status(detail);
+
+  }finally{
+
+    el('loginButton').disabled = false;
+
+  }
+};
+
+el('send').onclick = async () => {
+
+  el('send').disabled = true;
+
+  try{
+
+    status('Ricerca tecnico numero 1...');
+
+    const {data:tech,error} = await api
+      .from('eq_profiles')
+      .select('id,name')
+      .eq('technician_number',1)
+      .eq('active',true)
+      .single();
+
+    if(error)throw error;
+
+    sendCommand =
+      sendCommand || crypto.randomUUID();
+
+    const {error:sendError} = await api.rpc(
+      'eq_cloud_send_notice',
+      {
+        p_command:sendCommand,
+        p_recipient:tech.id,
+        p_title:'EQ Cloud - Prova',
+        p_message:
+          'Connessione di prova da Ufficio.'
+      }
+    );
+
+    if(sendError)throw sendError;
+
+    sendCommand = null;
+
+    status(
+      'Notifica inviata a '+tech.name+'!'
+    );
+
+  }catch(error){
+
+    status(
+      'ERRORE INVIO: '+errorMessage(error)
+    );
+
+  }finally{
+
+    el('send').disabled = false;
+
+  }
+};
+
+el('refresh').onclick = refresh;
+
+el('logout').onclick = async () => {
+
+  el('logout').disabled = true;
+
+  let message = 'Sessione terminata.';
+
+  try{
+
+    if(channel){
+
+      await api.removeChannel(channel);
+      channel = null;
+    }
+
+    const {error} = await api.auth.signOut({
+      scope:'local'
+    });
+
+    if(error)throw error;
+
+  }catch(error){
+
+    message =
+      'Chiudere la pagina: '+errorMessage(error);
+
+  }finally{
+
+    user = null;
+    sendCommand = null;
+
+    el('list').replaceChildren();
+
+    el('password').value = '';
+    el('email').value = '';
+
+    el('panel').hidden = true;
+    el('notifications').hidden = true;
+    el('login').hidden = false;
+
+    el('logout').disabled = false;
+
+    status(message);
+
+  }
+};
+
+})();
+</script>
+
+</body>
+</html>
