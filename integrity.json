@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "name": "app.js",
+      "sha256": "7aee0ed4c96cdd305e2c45f148fdb79a775fb87233592e38b3f929ebb0aed4b0"
+    },
+    {
+      "name": "cloud.js",
+      "sha256": "c336a51345ba47b3b9da03c410dd4752ec809799fe1ff10e0459b8d84bc52ad2"
+    },
+    {
+      "name": "common.js",
+      "sha256": "761b67d55dc21c5cfaf3af0da276d93f0e3f8073566a7173091d1c5bf2337d56"
+    },
+    {
+      "name": "component-catalogue.json",
+      "sha256": "554e5c5ef398fbc6f0ec14255f5e94d06f0df446cd084305a92444e4f4204085"
+    },
+    {
+      "name": "icon-192.png",
+      "sha256": "976f7e42ebe99619dbb65b1f446962f24faf4a93e9eeebc9761d7bcc33ff7ab8"
+    },
+    {
+      "name": "icon-512.png",
+      "sha256": "fc6c1c96162ea81e7eae2d8ef1274e61d0135028ef84fa3af9b7accdb3b73c93"
+    },
+    {
+      "name": "index.html",
+      "sha256": "403538476ea58e07a8f5da7468f1c630d997bf75a2b9c037481c9e5075414bb6"
+    },
+    {
+      "name": "leaflet.css",
+      "sha256": "bafbddc1f5364bf4c8932c7472afd94ad0934c68921706129b99ad87a90418de"
+    },
+    {
+      "name": "leaflet.js",
+      "sha256": "708cede4838c3fc3d668010bace1d695ee360568b8ff1918041f775b022adfa2"
+    },
+    {
+      "name": "logo-symbol.png",
+      "sha256": "976f7e42ebe99619dbb65b1f446962f24faf4a93e9eeebc9761d7bcc33ff7ab8"
+    },
+    {
+      "name": "manifest.webmanifest",
+      "sha256": "b109d1eb3512d9a456367088bb044416953a2ce90a62e04bc6ecb71e0cfe1536"
+    },
+    {
+      "name": "manual-index.json",
+      "sha256": "a90583d74b79e4e31e5531c4197a49ffba12f6526c329381d61aeb83456be7b8"
+    },
+    {
+      "name": "qrcode.js",
+      "sha256": "dae7d4f2e6d7b9504f75458d920587782583ae6ab76fa8b4474b74d66b599f5d"
+    },
+    {
+      "name": "ui.css",
+      "sha256": "35154c2fd64123512fb1a601091e801268acdabdf57f24af6dec4aaae275256e"
+    }
+  ]
+}
